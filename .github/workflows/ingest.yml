@@ -1,0 +1,28 @@
+name: 驗收 ChatGPT 的資料（唯讀資料倉庫，只寫 reports/）
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/ingest/**', '.github/workflows/ingest.yml']
+permissions:
+  contents: write
+concurrency: ingest
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 讀資料倉庫（唯讀，不需要權限）
+        run: git clone --depth 1 https://github.com/PETROCK4399/biology-rerun-pack /tmp/src
+      - name: 驗收 data/<科目>/
+        run: python3 src/ingest/validate.py /tmp/src/data reports || echo "有題目要修，見 reports/"
+      - name: 守門並提交（只准 reports/）
+        run: |
+          git add reports
+          if git diff --cached --name-only | grep -v '^reports/'; then echo "守門失敗"; exit 1; fi
+          git config user.name "claude-build[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "資料驗收報告" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || echo "沒有變更"
+          git push
