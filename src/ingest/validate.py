@@ -11,15 +11,19 @@ def calc(s):                                   # 只准數字、四則、次方�
         raise ValueError("不准的寫法")
     return ev(ast.parse(s.replace("×", "*").replace("÷", "/").replace("^", "**").replace("−", "-"), mode="eval").body)
 NEED = ["讀", "題", "選", "鎖", "誘", "旗"]
+SUBJ, MOTHER = ("chem6", "bio"), ("P1", "TT", "TSn")   # 只有 6 套母版：2 科 × 3 種
 os.makedirs(OUT, exist_ok=True); bad_total = 0
 for subj in sorted(os.listdir(SRC)):
     d = os.path.join(SRC, subj)
     if not os.path.isfile(os.path.join(d, "meta.json")): continue
+    if subj not in SUBJ:
+        open(os.path.join(OUT, f"data_{subj}.md"), "w").write(f"# 資料驗收｜{subj}\n\n✗ 科目 {subj} 不在 {SUBJ} 內，整包不收\n"); bad_total += 1; continue
     meta = json.load(open(os.path.join(d, "meta.json"))); items = json.load(open(os.path.join(d, "items.json")))
     L = [f"# 資料驗收｜{meta.get('title', subj)}", "", f"題數 {len(items)}（選擇題目標 {meta.get('n_choice')}）", ""]
     seen, bad = set(), 0
     for it in items:
         key = f"{it.get('母版', '?')}-Q{it.get('n', '?')}"; err = []
+        if it.get("母版") not in MOTHER: err.append(f"母版 {it.get('母版')} 不在 P1／TT／TSn 內")
         if key in seen: err.append("題號重複")
         seen.add(key)
         err += [f"缺 {k}" for k in NEED if k not in it]
@@ -38,7 +42,7 @@ for subj in sorted(os.listdir(SRC)):
             except Exception as e: err.append(f"式算不出來：{it['式']}")
         if it.get("讀") and not re.search(r"[？?]|幾|多少|什麼|哪", it["讀"]): err.append("讀法不是問句")
         bad += bool(err)
-        L.append(("✗ " if err else "✓ ") + key + ("　" + "；".join(err) if err else ""))
+        L.append(("- ✗ " if err else "- ✓ ") + key + ("　" + "；".join(err) if err else ""))
     L += ["", "全部通過" if not bad else f"{bad} 題要修"]
     open(os.path.join(OUT, f"data_{subj}.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L)); bad_total += bad
