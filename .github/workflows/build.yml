@@ -1,0 +1,38 @@
+name: 建置 Claude 檔案（不碰 ChatGPT 的檔案）
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'claude-inbox.zip', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 收件匣：解開 Claude 送來的原料包（claude-inbox.zip 只能含 src/ 與 .gitignore）
+        run: |
+          if [ -f claude-inbox.zip ]; then
+            if unzip -Z1 claude-inbox.zip | grep -vE '^(src/|\.gitignore$)'; then echo "原料包裡有 src/ 以外的檔案，拒收"; exit 1; fi
+            unzip -oq claude-inbox.zip
+            git rm -q claude-inbox.zip
+          fi
+      - name: 字型與工具
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-core fonts-noto-mono poppler-utils
+      - name: 重畫普化 Ch6（只寫白名單）
+        run: if [ -f src/chem6/build.py ]; then python3 src/chem6/build.py; else echo "還沒有原料包，略過"; fi
+      - name: 交卷檢查
+        run: python3 tools/check.py chem6 subjects/chem6/examples/chem6_P2_quiz.txt subjects/chem6/examples/chem6_P2_answers.txt
+      - name: 守門：只准動 Claude 的檔案
+        run: |
+          git add -A src .gitignore 2>/dev/null || true
+          git add subjects/chem6/templates/chem6_template_P1.pdf subjects/chem6/templates/chem6_template_TTa.pdf subjects/chem6/templates/chem6_template_TSn.pdf subjects/chem6/templates/chem6_templates_all.txt subjects/chem6/examples/chem6_P2_quiz.pdf subjects/chem6/examples/chem6_P2_quiz.txt subjects/chem6/examples/chem6_P2_answers.pdf subjects/chem6/examples/chem6_P2_answers.txt
+          if [ -f src/guard.py ]; then python3 src/guard.py; fi
+      - name: 提交
+        run: |
+          git config user.name "claude-build[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "自動建置：重畫普化 Ch6 的 Claude 檔案" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_019UYXRFX8dJEt5iFHoym1sT" || echo "沒有變更"
+          git push
