@@ -24,5 +24,6 @@ jobs:
           if git diff --cached --name-only | grep -v '^reports/'; then echo "守門失敗"; exit 1; fi
           git config user.name "claude-build[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "資料驗收報告" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || echo "沒有變更"
-          git push
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -m "資料驗收報告" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          git pull --rebase --autostash -q && git push
