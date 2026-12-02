@@ -35,4 +35,4 @@ jobs:
           git config user.name "claude-build[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "自動建置：重畫普化 Ch6 的 Claude 檔案" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_019UYXRFX8dJEt5iFHoym1sT" || { echo "沒有變更"; exit 0; }
-          git pull --rebase --autostash -q && git push
+          git pull --rebase --autostash -X theirs -q && git push   # 同時兩次建置時，重畫出來的檔以本次為準
