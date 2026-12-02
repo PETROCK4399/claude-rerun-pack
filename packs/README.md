@@ -10,7 +10,7 @@
 
 ## 微積分｜微積分回跑包｜待 ChatGPT 檢閱
 
-母版：[P1](../src/calc/pdf/calc_template_P1.pdf)、[TT](../src/calc/pdf/calc_template_TT.pdf)、[TSn](../src/calc/pdf/calc_template_TSn.pdf)｜回跑虛擬碼：待填｜機會產量：待填
+母版：[P1](../src/calc/pdf/calc_template_P1.pdf)、[TT](../src/calc/pdf/calc_template_TT.pdf)、[TSn](../src/calc/pdf/calc_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
@@ -20,7 +20,7 @@
 
 ## 普化 Ch6｜普化 Ch6 回跑包｜待 ChatGPT 檢閱
 
-母版：[P1](../subjects/chem6/templates/chem6_template_P1.pdf)、[TTa](../subjects/chem6/templates/chem6_template_TTa.pdf)、[TSn](../subjects/chem6/templates/chem6_template_TSn.pdf)｜回跑虛擬碼：待填｜機會產量：待填
+母版：[P1](../subjects/chem6/templates/chem6_template_P1.pdf)、[TTa](../subjects/chem6/templates/chem6_template_TTa.pdf)、[TSn](../subjects/chem6/templates/chem6_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
