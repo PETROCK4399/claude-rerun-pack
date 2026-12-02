@@ -1,13 +1,8 @@
 # 微積分母版（草稿區，尚未納入 6 套母版）
 
-目前倉庫正式只有 6 套母版：普化 Ch6／普生 × P1／TT／TSn。這個資料夾先放微積分三份母版的文字原始碼，等使用者決定是否加成第 7–9 套，才接進資料區（biology-rerun-pack）與驗收程式（src/ingest/validate.py）。在那之前，build.yml 不會自動重畫微積分 PDF，驗收也不會檢查它；目前的 PDF 是 Claude 手動產生後放在 pdf/。
+微積分已接進資料流程：ChatGPT 在 biology-rerun-pack 放 `data/calc/p2_NN.json`（一張卷一個檔），ingest 每小時驗收；通過的卷自動排版成 `subjects/calc/p2/calc_P2_NN.pdf`（全非選題Quiz，每題 0–4 行通式，偶數頁），報告在 `reports/data_calc.md`。卷的 JSON 格式見 `p2_01.json`（第一張，Claude 出的）。
 
-calcdata.py：三份母版資料。P1＝PR22 personal reality（22 題）、TT＝TTa KMU exercise 精選（20 題）、TSn＝TSn2 模擬（單選 20＋計算 2）。族碼 F1–F14 沿用 EE 62 筆，錯誤類型取自微積分錯因帳本。
+p2calc.py：讀一張卷的 JSON，排成 PDF 與 .txt。
+validate_calc.py：驗收規則（20 題非選＋計一計二、第 n 格的族＝TT 第 n 題、P₁／TT／TSn 供題 7／7／6、不准有選項、讀法是問句、錨點 1–2 個且在題幹裡、式 5 行且第 4 行以 ∴ 開頭、數式排得出來）。終值放在「答」，不印在卷上。
 
-mother_calc.py：產生器。讀 calcdata.py，輸出 calc_template_P1／TT／TSn.pdf 與 calc_templates_all.txt（含正解）。共用 ../chem6/pr5d_lib.py 的版面。
-
-katex_batch.js：用 node 的 katex 套件把 $…$ 數式先算成 HTML。
-
-本機執行：npm install katex，再 python3 mother_calc.py（需要 google-chrome 與 pdfinfo）。輸出在 out/。
-
-pdf/：calc_template_P1／TT／TSn.pdf（各 4 頁，A4 橫式）與 calc_templates_all.txt（含 TSn2 正解 DAEBBEBAEDAEBADCAEBB）。
+calcdata.py、mother_calc.py：三份母版（P₁＝PR22、TT＝TTa、TSn＝TSn2）的產生器，PDF 在 pdf/。katex_batch.js：把 $…$ 數式先算成 HTML。
