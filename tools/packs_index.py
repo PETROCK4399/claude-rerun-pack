@@ -5,7 +5,7 @@ NAME = {"bio": "普生", "chem6": "普化 Ch6", "calc": "微積分"}
 L = ["# 多重回跑包", "", "原有兩包：[突變引擎 DLC｜七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh)、[普生四卷圖文](../index.html)。以下每科一包：pack.json 記母版、回跑虛擬碼、機會產量；卷/ 由驗收流程自動堆入。", ""]
 for s in sorted(d for d in os.listdir(P) if os.path.isdir(os.path.join(P, d))):
     pj = os.path.join(P, s, "pack.json"); k = json.load(open(pj)) if os.path.exists(pj) else None
-    L.append(f"## {NAME.get(s, s)}" + (f"｜{k['名']}｜{k['狀態']}" if k else "｜（只有卷）")); L.append("")
+    L.append(f"## {NAME.get(s, s)}" + (f"｜[{k['名']}]({s}/README.md)｜{k['狀態']}" if k else "｜（只有卷）")); L.append("")
     if k:
         L.append("母版：" + "、".join(f"[{m['id']}](../{m['檔']})" for m in k["母版"]) + f"｜回跑虛擬碼：{'有' if k['回跑虛擬碼'] else '待填'}｜機會產量：{len(k['機會產量']) or '待填'}"); L.append("")
     d = os.path.join(P, s, "卷"); fs = os.listdir(d) if os.path.isdir(d) else []
