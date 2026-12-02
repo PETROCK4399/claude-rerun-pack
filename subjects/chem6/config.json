@@ -17,7 +17,10 @@
     "P1": {
       "n_choice": 26,
       "n_nonchoice": 2,
-      "trace": "CEBDACCDDDAABDDBACBCCBACAC"
+      "trace": "CEBDACCDDDAABDDBACBCCBACAC",
+      "figzones": [
+        "III"
+      ]
     },
     "TTa": {
       "n_choice": 44,

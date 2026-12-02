@@ -10,7 +10,16 @@
     "P1": {
       "n_choice": 50,
       "n_nonchoice": 0,
-      "trace": "ACECABCBBEACCCDBBECDDCBDCAABBCBDACBDAACCBBBACAABBD"
+      "trace": "ACECABCBBEACCCDBBECDDCBDCAABBCBDACBDAACCBBBACAABBD",
+      "figzones": [
+        "Ch9-B",
+        "Ch12-A",
+        "Ch13-A",
+        "Ch14-A",
+        "Ch15-B",
+        "Ch29-B",
+        "Ch30-A"
+      ]
     },
     "TTa": {
       "n_choice": 41,
