@@ -64,6 +64,27 @@ def check_full(p):  # 全卷三條：區照母版、zip、圖
         err += bad
     return err
 
+def zone_rules(p, it):  # 總則 2.0：每張 P₂ 都要有區、zip、圖
+    zs = p.get("zones", []); byn = {x.get("n"): x for x in it}; e = []
+    if not zs or not all(isinstance(z, dict) for z in zs):
+        return ['zones 要寫成 {"id", "名", "qs", "zip", "圖"}（總則 2.0：每張 P₂ 都要有區、zip、圖）']
+    if sorted(q for z in zs for q in z.get("qs", [])) != sorted(byn): e.append("zones 的 qs 要剛好涵蓋 1–20 各一次")
+    figs = 0
+    for z in zs:
+        qs = z.get("qs", []); zp = [tuple(x[:2]) for x in z.get("zip", [])]
+        if len(qs) >= 2 and not zp: e.append(f"區 {z.get('id')}：兩題以上的區至少一組 zip")
+        for a, b in zp:
+            if a not in qs or b not in qs: e.append(f"區 {z.get('id')}：zip {a}／{b} 要在本區內"); continue
+            if byn[a].get("讀") != byn[b].get("讀"): e.append(f"zip {a}／{b}：讀法要相同（同機制）")
+            if byn[a].get("錨") == byn[b].get("錨"): e.append(f"zip {a}／{b}：錨點要不同（換一個變數）")
+        g = z.get("圖")
+        if g:
+            figs += 1
+            if not g.get("y") or not g.get("x"): e.append(f"區 {z.get('id')}：圖要有 y 與 x")
+            if not any("如圖" in byn.get(q, {}).get("題", "") for q in qs): e.append(f"區 {z.get('id')}：有圖的區至少一題寫「如圖」")
+    if not figs: e.append("整張卷至少一區有圖")
+    return e
+
 def check(p):
     if p.get("全卷"): return check_full(p)
     err = []
@@ -72,6 +93,7 @@ def check(p):
     if [x.get("n") for x in it] != list(range(1, len(it) + 1)): err.append("題號要是 1–20 依序")
     if [x.get("族") for x in it] != TT[:len(it)]: err.append("第 n 格的族 ≠ TT 第 n 題的族（F1 F1 F2 F3 F4 F4 F5 F5 F7 F8 F8 F6 F9 F10 F10 F11 F11 F12 F13 F13）")
     if [x.get("n") for x in cc] != ["計一", "計二"]: err.append("計算題要剛好兩題：計一、計二")
+    err += zone_rules(p, it)
     cnt = {k: sum(1 for x in it if re.match(k + r"\d", str(x.get("母", "")))) for k in SRCN}
     if cnt != SRCN: err.append(f"供題比例要 P₁ 7／TT 7／TSn 6（母 欄位寫 PR01、TT02、TSn08…），現在 {cnt}")
     for x in it + cc:
