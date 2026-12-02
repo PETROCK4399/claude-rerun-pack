@@ -5,7 +5,7 @@ R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); sys.path.insert(
 plain = lambda s: re.sub(r"\s*≙\s*", "；", s)
 
 def latest_paper(s):
-    d = os.path.join(R, "packs", s, "卷"); fs = sorted(f for f in os.listdir(d) if f.endswith("_filled.json"))
+    d = os.path.join(R, "packs", s, "卷"); fs = sorted(f for f in os.listdir(d) if f.endswith("_filled.json")) if os.path.isdir(d) else []
     return (f[:-12], json.load(open(os.path.join(d, f)))) if (fs := fs[-1:]) and (f := fs[0]) else (None, None)
 
 def exam_section(s, stem, p):
@@ -70,4 +70,19 @@ def calc():
          f"程式預測你在這些題目會卡在第幾行：`{' '.join(s[i:i+5] for i in range(0, len(s), 5))}`", "", "| 題 | 區 | 預測卡住 | ⚑ |", "|---|---|---|---|", *rows, ""]
     write("calc", "微積分回跑包", A, X, {"串": s, "文": P}, os.path.join(R, "packs/calc/pack.json"))
 
-chem6(); calc(); print("ok")
+def bio():
+    M = open(os.path.join(R, "subjects/bio/manifest.md")).read()
+    ring = re.findall(r"^(Ch\d+)\s+＋?\[([^\]]*)\]", M, re.M)
+    rng = dict(re.findall(r"(Ch\d+) (Q\d+–\d+)", M))
+    names = json.load(open(os.path.join(R, "packs/bio/pack.json")))["機會產量"]
+    A = ["## 一、知識架構（機會產量＝章節）", "", "七章一章一區。錯法一圈一圈往外加：後一章沿用前面所有章的 ⚑，再加上自己的那一圈。", ""]
+    for i, (ch, flags) in enumerate(ring):
+        nm = next((n for n in names if n.split()[0] == ch), ch)
+        A += [f"**{nm}**" + (f"（{rng[ch]}）" if ch in rng else ""), f"- 這一章新加的錯法：{flags}", "- 沿用：" + ("前面各章全部的 ⚑" if i else "（第一章，起點）"), ""]
+    stem, p = latest_paper("bio")
+    X = exam_section("bio", stem, p) if p else ["## 二、元語言考卷（母版做出區、zip、圖）", "", "四卷圖文的 P₁ 全卷已在 [卷/](卷/)；等第一張 `data/bio/p2_01.json` 進來，驗收後這裡自動列出區、zip、圖。", "", f"四卷頁：[普生期末](../../index.html#bio)", ""]
+    P = ["## 三、錯誤預測（回跑虛擬碼）", "", "規則：每題預測你會錯配到「屬於這一章新加那一圈 ⚑」的錯選項（例如 Ch12 題預測計數錯、Ch13 題預測 MI／MII 互換）；沒有就退回前一圈。", "",
+         "錯配串要等第一張 bio P₂ JSON 進來、每個錯選項都標好 ⚑ 才能算出來。" if not p else "", ""]
+    write("bio", "普生四卷圖文回跑包", A, X, {"串": "", "文": P}, os.path.join(R, "packs/bio/pack.json"))
+
+chem6(); calc(); bio(); print("ok")

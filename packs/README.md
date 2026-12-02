@@ -2,7 +2,9 @@
 
 原有兩包：[突變引擎 DLC｜七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh)、[普生四卷圖文](../index.html)。以下每科一包：pack.json 記母版、回跑虛擬碼、機會產量；卷/ 由驗收流程自動堆入。
 
-## 普生｜（只有卷）
+## 普生｜[普生四卷圖文回跑包](bio/README.md)｜待 ChatGPT 檢閱
+
+母版：[P1](../subjects/bio/templates/bio_template_P1.pdf)、[TTa](../subjects/bio/templates/bio_template_TTa.pdf)、[TSn](../subjects/bio/templates/bio_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|

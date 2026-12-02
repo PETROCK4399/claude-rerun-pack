@@ -1,0 +1,58 @@
+{
+ "科": "bio",
+ "名": "普生四卷圖文回跑包",
+ "狀態": "待 ChatGPT 檢閱",
+ "檢閱": "biology-rerun-pack/data/review/bio_pack.md",
+ "四卷頁": "index.html#bio",
+ "母版": [
+  {
+   "id": "P1",
+   "檔": "subjects/bio/templates/bio_template_P1.pdf"
+  },
+  {
+   "id": "TTa",
+   "檔": "subjects/bio/templates/bio_template_TTa.pdf"
+  },
+  {
+   "id": "TSn",
+   "檔": "subjects/bio/templates/bio_template_TSn.pdf"
+  }
+ ],
+ "母版文字": "subjects/bio/templates/bio_templates_all.txt",
+ "機會產量": [
+  "Ch9 細胞訊息傳遞",
+  "Ch12 細胞週期",
+  "Ch13 減數分裂與生活史",
+  "Ch14 孟德爾遺傳",
+  "Ch15 遺傳的染色體基礎",
+  "Ch29 植物多樣性 I",
+  "Ch30 植物多樣性 II"
+ ],
+ "回跑虛擬碼": [
+  "# 回跑虛擬碼｜普生：讓 AI 自己試錯的 lambda",
+  "回跑 = lambda 題: (依機制推回正解(題) == 題.答, {⚑: 換成該 ⚑ 讀法後落在哪個選項 for ⚑ in 題.錯選項})",
+  "",
+  "def 作答即出題(母版):",
+  "    for 區 in 母版.區:                       # 一章一區：Ch9、12、13、14、15、29、30",
+  "        for 題 in 區.題:",
+  "            填好(題)                        # 錨點、讀法、正解、每個錯選項的 ⚑",
+  "            對, 落點 = 回跑(題)",
+  "            if not 對: 寫自動改版(區, '正解推不回來')",
+  "            if 落點 和卷面選項對不上: 寫自動改版(區, '⚑ 標錯')",
+  "        新題 = zip(區.題A, 只換一個變數)     # 同一個機制，換一個條件",
+  "        if 區.圖: 新題.從圖出()",
+  "    return 卷(學校真實規格：選擇 50), 填好的母版",
+  "",
+  "def 例行檢查(計算紙):",
+  "    for 題 in 計算紙:",
+  "        if 字跡 == 正解: 記下('成立')",
+  "        elif 字跡 落在某個 ⚑: 記下('預料中的錯，母版不用改')",
+  "        else: 寫自動改版(題.區, '新的錯法：下一張卷的 zip 換這個變數')",
+  "",
+  "預測 = lambda 題: 錯選項中 ⚑ 屬於該章新加那一圈的那個   # Ch12 計數錯、Ch13 MI／MII 互換……",
+  "錯配串 = ''.join(預測(題).字母 for 題 in 卷)"
+ ],
+ "卷": "packs/bio/卷/",
+ "自動改版": "packs/bio/自動改版.md",
+ "錯誤預測": ""
+}
