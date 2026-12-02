@@ -5,5 +5,22 @@
   "n_choice": 50,
   "n_nonchoice": 0,
   "ring": null,
-  "require_formula": false
+  "require_formula": false,
+  "full": {
+    "P1": {
+      "n_choice": 50,
+      "n_nonchoice": 0,
+      "trace": "ACECABCBBEACCCDBBECDDCBDCAABBCBDACBDAACCBBBACAABBD"
+    },
+    "TTa": {
+      "n_choice": 41,
+      "n_nonchoice": 0,
+      "trace": null
+    },
+    "TSn": {
+      "n_choice": 50,
+      "n_nonchoice": 0,
+      "trace": null
+    }
+  }
 }

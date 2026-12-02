@@ -17,11 +17,61 @@ def calc(expr):
     if re.search(r"[^0-9eE.+\-*/() ,min]", e): raise ValueError(expr)
     return eval(e, {"__builtins__": {}}, {"min": min})
 
+def full_of(Q, cfg):
+    """標題有「全卷」就是全卷：認出用哪份母版，回傳 config.json 的 full[母版]。"""
+    title = Q.strip().splitlines()[0] if Q.strip() else ""
+    if "全卷" not in title: return None
+    for key, pat in (("P1", r"P₁|P1"), ("TTa", r"TTa?"), ("TSn", r"TSn?")):
+        if re.search(pat + r"\s*全卷", title):
+            f = dict(cfg.get("full", {}).get(key, {})); f.setdefault("label", key)
+            if "n_choice" not in f: f["n_choice"] = cfg["n_choice"]; f["n_nonchoice"] = cfg["n_nonchoice"]
+            return f
+    return {"label": "?", "n_choice": cfg["n_choice"], "n_nonchoice": cfg["n_nonchoice"], "trace": cfg["trace"]}
+
+def full_rules(Q):
+    """全卷三條：區頭、zip、圖（格式照普生範本二）。"""
+    Q = re.sub(r"(?m)^(\s*Q?(?:\d+|計[一二]))\s*\n\s*(題Quiz｜)", r"\1 \2", Q)   # PDF 轉文字時題號會自成一行
+    lines = Q.splitlines(); zones, cur, pend = [], None, None
+    for ln in lines:
+        m = re.match(r"\s*# ─+ 區 ([^｜]+)｜[^｜]*｜for q in \[([^\]]*)\]", ln)
+        if m:
+            cur = dict(id=m.group(1).strip(), listed=re.findall(r"Q?(\d+|計[一二])", m.group(2)), items=[], zips=[]); zones.append(cur); continue
+        m = re.match(r"\s*# for A, B in zip\(\[[^\]]*?Q?(\d+|計[一二])\], \[[^\]]*?Q?(\d+|計[一二])\]\)", ln)
+        if m and cur is not None:
+            pend = [m.group(1).lstrip("0"), m.group(2).lstrip("0"), len(cur["items"])]; cur["zips"].append(pend); continue
+        m = re.match(r"\s*Q?(\d+|計[一二])\s+題Quiz｜", ln)
+        if m and cur is not None:
+            cur["items"].append(dict(n=m.group(1).lstrip("0"), text=ln))
+        elif cur is not None and cur["items"]:
+            cur["items"][-1]["text"] += "\n" + ln
+    R = []
+    loose = re.findall(r"(?:^|\n)\s*(?:Q?\d+)\s+題Quiz｜", Q.split(zones[0]["id"], 1)[0]) if zones else ["?"]
+    badz = [z["id"] for z in zones if [x.lstrip("0") for x in z["listed"]] != [i["n"] for i in z["items"]]]
+    R.append((12, "全卷：每題都在區裡，區頭 for q 依印出順序列題號", bool(zones) and not badz and not loose,
+              "沒有區頭" if not zones else ("區頭前有題目" if loose else "、".join(badz))))
+    bad = []
+    for z in zones:
+        if len(z["items"]) >= 2 and not z["zips"]: bad.append(f"區 {z['id']} 沒有 zip")
+        for a, b, k in z["zips"]:
+            pair = z["items"][k:k + 2]
+            if [i["n"] for i in pair] != [a, b]: bad.append(f"zip Q{a}／Q{b} 沒有緊接在註解下"); continue
+            rd = [re.search(r'@題\("([^"]+)"', re.sub(r"\s*\n\s*", " ", i["text"])) for i in pair]
+            an = [re.search(r'@題\("[^"]+",\s*\[([^\]]*)\]', re.sub(r"\s*\n\s*", " ", i["text"])) for i in pair]
+            if not all(rd) or rd[0].group(1) != rd[1].group(1): bad.append(f"zip Q{a}／Q{b} 讀法不同")
+            elif all(an) and an[0].group(1) == an[1].group(1): bad.append(f"zip Q{a}／Q{b} 錨點一樣（要換一個變數）")
+    R.append((13, "全卷：兩題以上的區都有 zip，zip 兩題緊接、讀法相同、錨點不同", not bad, "；".join(bad[:6])))
+    figs = [i["n"] for z in zones for i in z["items"] if re.search(r"In the figure|如圖", i["text"])]
+    R.append((14, "全卷：至少一題從判讀圖出（In the figure／如圖）", bool(figs), "沒有判讀圖題"))
+    return R
+
 def main(subj, quiz_path, ans_path):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     cfg = json.load(open(os.path.join(root, "subjects", subj, "config.json"), encoding="utf-8"))
     Q = open(quiz_path, encoding="utf-8").read()
     A = open(ans_path, encoding="utf-8").read()
+    full = full_of(Q, cfg)
+    if full:                                                     # 全卷：題數與作答串改用該母版
+        cfg = dict(cfg, n_choice=full["n_choice"], n_nonchoice=full.get("n_nonchoice", 0), trace=full.get("trace"))
     out, ok = [], True
     def rule(no, name, passed, detail=""):
         nonlocal ok
@@ -46,8 +96,11 @@ def main(subj, quiz_path, ans_path):
     byq = {}
     for qn, b in re.findall(r'@題\("P[₁₂] ?Q(\d+)".*?"答":\s*"([A-E])"', A, re.S): byq[int(qn)] = b
     rule(6, f"答案本選擇題 {cfg['n_choice']} 題", len(byq) == cfg["n_choice"], f"找到 {len(byq)} 題")
-    diff = [f"Q{n:02d} {byq.get(n, '?')}≠{t}" for n, t in enumerate(cfg["trace"], 1) if byq.get(n) != t]
-    rule(7, "第 n 題正解字母 == 作答串第 n 個字母", not diff, "；".join(diff[:8]))
+    if cfg["trace"]:
+        diff = [f"Q{n:02d} {byq.get(n, '?')}≠{t}" for n, t in enumerate(cfg["trace"], 1) if byq.get(n) != t]
+        rule(7, "第 n 題正解字母 == 作答串第 n 個字母", not diff, "；".join(diff[:8]))
+    else:
+        out.append("· 7 這份母版的原鍵不在 config，正解字母請人工對母版")
     qa = [sorted(re.findall(r'"([^"]+)"', h[1])) for h in heads]
     aa = [sorted(re.findall(r'"([^"]+)"', it[1])) for it in items]
     rule(8, "答案本錨點 == 考卷錨點", qa[:len(aa)] == aa and len(aa) == len(qa),
@@ -74,7 +127,10 @@ def main(subj, quiz_path, ans_path):
                     if w is None or abs(v - w) > 0.012 * max(abs(w), 1e-9) + 1e-9: bad.append(f"第{i+1}題誘答 {fl[0]}≠{v:.4g}")
                 except Exception: bad.append(f"第{i+1}題誘答式算不出")
         rule(11, "每題 + 式 算得出 值；每個誘答式算得出卷面數值", not bad, "；".join(bad[:8]))
-    print(f"科目：{cfg['name']}")
+    if full:
+        for no, name, passed, detail in full_rules(Q):
+            rule(no, name, passed, detail)
+    print(f"科目：{cfg['name']}" + (f"｜{full['label']} 全卷" if full else ""))
     print("\n".join(out))
     print("全部通過，可以交卷。" if ok else "有沒過的項目：修正後再跑一次，不准交卷。")
     return 0 if ok else 1

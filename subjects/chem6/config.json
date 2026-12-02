@@ -4,6 +4,30 @@
   "trace": "CEBDACCDDDAABDDBACBCCBACAC",
   "n_choice": 26,
   "n_nonchoice": 2,
-  "ring": ["對象", "方向", "層級", "條件", "必要", "手誤"],
-  "require_formula": true
+  "ring": [
+    "對象",
+    "方向",
+    "層級",
+    "條件",
+    "必要",
+    "手誤"
+  ],
+  "require_formula": true,
+  "full": {
+    "P1": {
+      "n_choice": 26,
+      "n_nonchoice": 2,
+      "trace": "CEBDACCDDDAABDDBACBCCBACAC"
+    },
+    "TTa": {
+      "n_choice": 44,
+      "n_nonchoice": 4,
+      "trace": null
+    },
+    "TSn": {
+      "n_choice": 26,
+      "n_nonchoice": 8,
+      "trace": "CEBDACCDDDAABDDBACBCCBACAC"
+    }
+  }
 }
