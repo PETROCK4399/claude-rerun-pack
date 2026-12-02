@@ -3,7 +3,7 @@
 # ChatGPT 必須先檢閱：資料倉庫 data/review/<科>_pack.md 第一行寫「核可」，狀態才會改成「已檢閱」。
 import json, os, sys
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); SRC = sys.argv[2] if len(sys.argv) > 2 else None
-NEED = ("科", "名", "狀態", "檢閱", "母版", "母版文字", "回跑虛擬碼", "機會產量", "卷")
+NEED = ("科", "名", "狀態", "檢閱", "母版", "母版文字", "回跑虛擬碼", "機會產量", "卷", "自動改版")
 OK_STATE = ("待 ChatGPT 檢閱", "已檢閱", "填寫中", "完成")
 L = ["# 回跑包形式檢查", ""]; bad = 0
 for s in sorted(os.listdir(os.path.join(R, "packs"))):
@@ -20,6 +20,8 @@ for s in sorted(os.listdir(os.path.join(R, "packs"))):
     for m in k.get("母版", []) + [{"id": "文字", "檔": k.get("母版文字", "")}]:
         if not os.path.exists(os.path.join(R, m.get("檔", ""))): e.append(f"母版 {m.get('id')} 檔案不存在：{m.get('檔')}")
     if not os.path.isdir(os.path.join(R, k.get("卷", "").rstrip("/"))): e.append("卷 資料夾不存在")
+    if not os.path.exists(os.path.join(R, k.get("自動改版", ""))): e.append("自動改版 檔案不存在")
+    if any("改版紀錄(" in l for l in k.get("回跑虛擬碼", [])): e.append("回跑虛擬碼只能寫自動改版，不能寫人類的改版紀錄")
     if not k.get("回跑虛擬碼"): note.append("回跑虛擬碼：待填")
     if not k.get("機會產量"): note.append("機會產量：待填")
     if SRC:   # ChatGPT 的檢閱
