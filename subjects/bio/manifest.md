@@ -58,6 +58,7 @@ Ch30  ＋[胚珠／子房互換]
 | [範本一答案本 PDF](examples/bio_P2_50_answers.pdf) · [文字版](examples/bio_P2_50_answers.txt) | Claude，4 頁 |
 | [範本二考卷 PDF](examples/bio_P2_P1_quiz.pdf) · [逐欄文字版](examples/bio_P2_P1_quiz.txt) | ChatGPT，P₁ 全卷 50 題，含判讀圖，4 頁 |
 | [範本二答案本 PDF](examples/bio_P2_P1_answers.pdf) · [文字版](examples/bio_P2_P1_answers.txt) | ChatGPT，4 頁 |
+| [範本三：Gemini 恢復風格](examples/bio_gemini_restore_Ch9.md) | Gemini，Ch9 Q01–Q08 解題：① 區頭＋全區總覽表＋逐題 ②–⑤ 拆解；答案本與解題講義可照這個風格寫 |
 | [config.json](config.json) | check.py 參數 |
 
 雙欄考卷的文字版依左欄、右欄接續，各欄保留原題序。
