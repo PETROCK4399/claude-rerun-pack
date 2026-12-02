@@ -4,7 +4,7 @@
 
 ## 普生｜[普生四卷圖文回跑包](bio/README.md)｜待 ChatGPT 檢閱
 
-母版：[P1](../subjects/bio/templates/bio_template_P1.pdf)、[TTa](../subjects/bio/templates/bio_template_TTa.pdf)、[TSn](../subjects/bio/templates/bio_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7
+母版：[P1](../subjects/bio/templates/bio_template_P1.pdf)、[TTa](../subjects/bio/templates/bio_template_TTa.pdf)、[TSn](../subjects/bio/templates/bio_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7｜最小場景：9 站
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
@@ -12,7 +12,7 @@
 
 ## 微積分｜[微積分回跑包](calc/README.md)｜待 ChatGPT 檢閱
 
-母版：[P1](../src/calc/pdf/calc_template_P1.pdf)、[TT](../src/calc/pdf/calc_template_TT.pdf)、[TSn](../src/calc/pdf/calc_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7
+母版：[P1](../src/calc/pdf/calc_template_P1.pdf)、[TT](../src/calc/pdf/calc_template_TT.pdf)、[TSn](../src/calc/pdf/calc_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7｜最小場景：9 站
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
@@ -22,7 +22,7 @@
 
 ## 普化 Ch6｜[普化 Ch6 回跑包](chem6/README.md)｜待 ChatGPT 檢閱
 
-母版：[P1](../subjects/chem6/templates/chem6_template_P1.pdf)、[TTa](../subjects/chem6/templates/chem6_template_TTa.pdf)、[TSn](../subjects/chem6/templates/chem6_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7
+母版：[P1](../subjects/chem6/templates/chem6_template_P1.pdf)、[TTa](../subjects/chem6/templates/chem6_template_TTa.pdf)、[TSn](../subjects/chem6/templates/chem6_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7｜最小場景：待填
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|

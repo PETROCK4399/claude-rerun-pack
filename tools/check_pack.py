@@ -24,6 +24,24 @@ for s in sorted(os.listdir(os.path.join(R, "packs"))):
     if any("改版紀錄(" in l for l in k.get("回跑虛擬碼", [])): e.append("回跑虛擬碼只能寫自動改版，不能寫人類的改版紀錄")
     if not k.get("回跑虛擬碼"): note.append("回跑虛擬碼：待填")
     if not k.get("機會產量"): note.append("機會產量：待填")
+    sc = k.get("最小場景")   # 總則 2.0.3：每題剛好落在一站、角色合法
+    if not isinstance(sc, dict): note.append("最小場景：待填")
+    else:
+        for f in ("世界", "卷", "站", "結果"):
+            if not sc.get(f): e.append(f"最小場景 缺 {f}")
+        seen = []
+        for st in sc.get("站", []):
+            for f in ("站", "題", "角色", "▶", "動作"):
+                if not st.get(f): e.append(f"最小場景 {st.get('站', '?')} 缺 {f}")
+            if st.get("角色") not in ("場景", "引擎"): e.append(f"最小場景 {st.get('站', '?')} 角色只能是 場景／引擎（介入題另列在 介入）")
+            if not set(st.get("介入", [])) <= set(st.get("題", [])): e.append(f"最小場景 {st.get('站', '?')} 介入題要在本站的題裡")
+            seen += st.get("題", [])
+        if len(seen) != len(set(seen)): e.append("最小場景 有題目落在兩站")
+        fj = os.path.join(R, k.get("卷", ""), f"{sc.get('卷', '')}_filled.json")
+        if os.path.exists(fj):
+            want = {f"Q{q:02d}" for z in json.load(open(fj)).get("zones", []) for q in z["qs"]}
+            if set(seen) != want: e.append(f"最小場景 沒有涵蓋整份卷：少 {sorted(want - set(seen))}，多 {sorted(set(seen) - want)}")
+        note.append(f"最小場景：{len(sc.get('站', []))} 站、{len(seen)} 題（介入 {sum(len(st.get('介入', [])) for st in sc.get('站', []))}）")
     if SRC:   # ChatGPT 的檢閱
         rv = os.path.join(SRC, "data", "review", f"{s}_pack.md")
         first = open(rv).readline().strip() if os.path.exists(rv) else ""

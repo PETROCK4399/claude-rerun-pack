@@ -7,7 +7,7 @@ for s in sorted(d for d in os.listdir(P) if os.path.isdir(os.path.join(P, d))):
     pj = os.path.join(P, s, "pack.json"); k = json.load(open(pj)) if os.path.exists(pj) else None
     L.append(f"## {NAME.get(s, s)}" + (f"｜[{k['名']}]({s}/README.md)｜{k['狀態']}" if k else "｜（只有卷）")); L.append("")
     if k:
-        L.append("母版：" + "、".join(f"[{m['id']}](../{m['檔']})" for m in k["母版"]) + f"｜回跑虛擬碼：{'有' if k['回跑虛擬碼'] else '待填'}｜機會產量：{len(k['機會產量']) or '待填'}"); L.append("")
+        L.append("母版：" + "、".join(f"[{m['id']}](../{m['檔']})" for m in k["母版"]) + f"｜回跑虛擬碼：{'有' if k['回跑虛擬碼'] else '待填'}｜機會產量：{len(k['機會產量']) or '待填'}｜最小場景：{(str(len(k['最小場景']['站'])) + ' 站') if isinstance(k.get('最小場景'), dict) else '待填'}"); L.append("")
     d = os.path.join(P, s, "卷"); fs = os.listdir(d) if os.path.isdir(d) else []
     stems = sorted({f[:-4] for f in fs if f.endswith(".pdf") and not f.endswith("_answers.pdf")}, reverse=True)
     if stems:

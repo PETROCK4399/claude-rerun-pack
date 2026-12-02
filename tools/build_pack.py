@@ -15,10 +15,20 @@ def exam_section(s, stem, p):
         g = z.get("圖"); L.append(f"| {z['id']} | {z['名']} | " + ", ".join(f"Q{q:02d}" for q in qs) + f" | {zp} | " + (f"縱軸 {g['y']}，橫軸 " + "、".join(g['x']) if g else "—") + " |")
     return L + [""]
 
+def scene_section(sc):   # 總則 2.0.3：考卷修飾現實
+    L = ["## 四、最小場景（考卷修飾現實）", "", "整份卷的題目共用一個世界。每一站是一個 ▶ 呼叫點：在現實裡看到它，就呼叫那幾題，取回動作。", ""]
+    if not isinstance(sc, dict): return L + ["待填。", ""]
+    L += [f"**世界**：{sc['世界']}", "", f"卷：{sc['卷']}", "", "| 站 | 題 | 角色 | ▶ 呼叫點 | 動作 |", "|---|---|---|---|---|"]
+    for st in sc["站"]:
+        iv = set(st.get("介入", []))
+        qs = "、".join(q + ("（介入）" if q in iv else "") for q in st["題"])
+        L.append(f"| {st['站']} | {qs} | {st['角色']}題 | {st['▶']} | {st['動作']}" + (f"（{st['備註']}）" if st.get("備註") else "") + " |")
+    return L + ["", f"**結果**：{sc['結果']}", ""]
+
 def write(s, title, arch, exam, pred, pk):
     k = json.load(open(pk)); k["錯誤預測"] = pred["串"]; json.dump(k, open(pk, "w"), ensure_ascii=False, indent=1)
     L = [f"# {title}", "", "這一包用文字建三件事：機會產量做出知識架構，母版做出有區、有 zip、有圖的元語言考卷，回跑虛擬碼讓 AI 預測你會在哪裡錯。", ""]
-    L += arch + exam + pred["文"] + ["## 回跑虛擬碼", "", "```", *k["回跑虛擬碼"], "```", "", "AI 的自動改版記在 [自動改版.md](自動改版.md)；人類在對話裡的決定記在 [改版紀錄.md](../../改版紀錄.md)。", ""]
+    L += arch + exam + pred["文"] + scene_section(k.get("最小場景")) + ["## 回跑虛擬碼", "", "```", *k["回跑虛擬碼"], "```", "", "AI 的自動改版記在 [自動改版.md](自動改版.md)；人類在對話裡的決定記在 [改版紀錄.md](../../改版紀錄.md)。", ""]
     open(os.path.join(os.path.dirname(pk), "README.md"), "w").write("\n".join(L))
 
 # ───────── 普化 Ch6 ─────────
