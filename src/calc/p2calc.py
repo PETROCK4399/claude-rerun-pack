@@ -68,6 +68,7 @@ h1{font-family:"Noto Serif CJK TC";font-size:14pt;margin:0 0 .6mm;border-bottom:
          '題幹錨點挖成 …（數式內為 ⋯），依序填回 @題 方括號裡的原字。每題 0–4 行只掛通式：在計算紙上逐行代入本題、算差商與導數，寫到第 4 行的 ∴。卷面不寫字。</div>'
          f'<div class="cols">{"".join(B)}</div><div class="foot">{E(title)}｜元語言考卷</div></body></html>')
     os.makedirs(out_dir, exist_ok=True)
+    out_dir = os.path.abspath(out_dir)
     hp, pp = os.path.join(out_dir, stem + ".html"), os.path.join(out_dir, stem + ".pdf")
     for z in (1, 0.9, 1.1, 0.82, 1.2, 0.75):   # 頁數要偶數：奇數頁就縮放重排
         open(hp, "w").write(H.replace("</style>", f".cols{{zoom:{z}}}</style>", 1))
