@@ -34,7 +34,7 @@ def prepare(paper):  # 挖錨、收集數式、回傳 KaTeX 表與錯誤
     return KX, [f"數式排不出來：{k}（{v[4:]}）" for k, v in KX.items() if v.startswith("ERR")]
 
 def zones_of(paper):  # 兩種卷都轉成 [{id, 名, qs(印出順序), zip[(a,b)], 圖}]
-    if paper.get("全卷"):
+    if paper.get("全卷") or (paper["zones"] and isinstance(paper["zones"][0], dict)):
         return [dict(id=z["id"], 名=z["名"], qs=z["qs"], zip=[tuple(x[:2]) for x in z.get("zip", [])], 圖=z.get("圖")) for z in paper["zones"]]
     return [dict(id=a, 名=b, qs=[s["n"] for s in paper["items"] if lo <= s["n"] <= hi], zip=[], 圖=None) for a, b, lo, hi in paper["zones"]]
 
@@ -80,7 +80,7 @@ def render(paper, out_dir, stem):
         return "".join(KX[p] if i % 2 else E(p).replace("\x00", "<b>…</b>") for i, p in enumerate(parts))
     def qhtml(s):
         lines = "".join(f'<div class="l"><span class="k">{i}</span><span class="f">{R(x)}</span></div>' for i, x in enumerate(s["式"]))
-        return (f'<div class="q"><div class="t"><b>{qn(s["n"]) if paper.get("全卷") else tag(s)}</b>　<b>題Quiz</b>｜{R(s["挖"])}</div>'
+        return (f'<div class="q"><div class="t"><b>{qn(s["n"]) if (paper.get("全卷") or isinstance(paper["zones"][0], dict)) else tag(s)}</b>　<b>題Quiz</b>｜{R(s["挖"])}</div>'
                 f'<div class="c"><b>@題</b>("{E(s["讀"])}", [' + ", ".join(f'"{R(a)}"' for a in s["示"]) +
                 f'], "{s["族"]} {FAM[s["族"]]}", "{E(s["母"])}")<br><b>def</b> 讀法(): <b>yield</b> {{"值": "□"}}</div>'
                 f'<div class="d">{lines}</div></div>')
@@ -92,7 +92,7 @@ def render(paper, out_dir, stem):
         if z["圖"]: B.append(f'<div class="fig">{figsvg(z["圖"])}</div>')
         zp = {a: b for a, b in z["zip"]}
         for n in seq:
-            if n in zp: B.append(f'<div class="zp"># for A, B in zip([{mo} {qn(n)}], [{mo} {qn(zp[n])}])：同機制、換一個變數</div>')
+            if n in zp: B.append(f'<div class="zp"># for A, B in zip([{(mo + " ") if mo else ""}{qn(n)}], [{(mo + " ") if mo else ""}{qn(zp[n])}])：同機制、換一個變數</div>')
             B.append(qhtml(byn[n]))
     if paper.get("calc") and not full:
         B.append('<div class="zh"># ─── 計算｜分小題寫出推導與判定依據 ───</div>')
@@ -100,8 +100,10 @@ def render(paper, out_dir, stem):
     KCSS = "file://" + os.path.join(HERE, "node_modules/katex/dist/katex.min.css")
     title = paper.get("title", "微積分 P₂")
     nq = len(paper["items"]) + (len(paper.get("calc", [])) if full else 0)
-    head = f"非選 {nq} 題" if full else "非選 20＋計算 2"
+    zipmode = isinstance(paper["zones"][0], dict)
+    head = f"非選 {nq} 題" if full else (f"非選 {len(paper['items'])} 題" if zipmode else "非選 20＋計算 2")
     sub = (f"母版 {mo} 全卷：每題各出一題，區照母版；zip 兩題同機制、換一個變數；有圖的區從圖出。" if full else
+           paper.get("sub", "") if zipmode else
            "母版 P₁ 7・TT 7・TSn 6，計算取自 TSn 計一、計二；第 n 格的族 ＝ TT 第 n 題的族，鎖沿公式鏈移一站。")
     css = '''@page{size:A4;margin:7mm 7mm 8mm}body{margin:0;font-family:"Noto Sans","Noto Sans CJK TC";color:#000}
 h1{font-family:"Noto Serif CJK TC";font-size:14pt;margin:0 0 .6mm;border-bottom:1pt solid #000;padding-bottom:.6mm}.sub{font-size:8pt;margin-bottom:1mm;line-height:1.35}
@@ -136,7 +138,7 @@ h1{font-family:"Noto Serif CJK TC";font-size:14pt;margin:0 0 .6mm;border-bottom:
         if z["圖"]: T.append(f'# 圖：縱軸 {z["圖"].get("y", "")}｜橫軸 ' + "、".join(z["圖"].get("x", [])))
         zp = {a: b for a, b in z["zip"]}
         for s in (byn[n] for n in seq):
-            if s["n"] in zp: T.append(f'# for A, B in zip([{mo} {qn(s["n"])}], [{mo} {qn(zp[s["n"]])}])：同機制、換一個變數')
+            if s["n"] in zp: T.append(f'# for A, B in zip([{(mo + " ") if mo else ""}{qn(s["n"])}], [{(mo + " ") if mo else ""}{qn(zp[s["n"]])}])：同機制、換一個變數')
             T += [f'{qn(s["n"]) if full else tag(s)} 題Quiz｜' + s["挖"].replace("\x00", "…"),
                   f'@題("{s["讀"]}", [' + ", ".join(f'"{x}"' for x in s["示"]) + f'], "{s["族"]}", "{s["母"]}")',
                   'def 讀法(): yield {"值": "□"}'] + [f"  {i}  {x}" for i, x in enumerate(s["式"])]
