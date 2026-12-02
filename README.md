@@ -15,7 +15,19 @@
 | `bio` | 普生期末（Ch9、12、13、14、15、29、30） | [普生規格](subjects/bio/manifest.md) |
 | `chem6` | 普化 Ch6 熱化學（Zumdahl 6A–6G） | [第六章規格](subjects/chem6/manifest.md) |
 
-[掃碼入口](https://petrock4399.github.io/biology-rerun-pack/) · [Claude 分科版](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [交接給 ChatGPT](HANDOFF_ChatGPT.md)
+[掃碼入口](https://petrock4399.github.io/biology-rerun-pack/) · [Claude 分科版](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [交接給 ChatGPT](HANDOFF_ChatGPT.md) · [改版紀錄](改版紀錄.md)
+
+### 主結構：五件
+
+| 件 | 角色 |
+|---|---|
+| **Template（母版）** | 唯一會被改寫的東西。四種思維模式、區、zip、圖都定義在這裡。 |
+| **ChatGPT** | 照 Template 出資料（新題）。 |
+| **Claude** | 照 Template 驗算、排版；讀使用者拍的計算紙，判斷 Template 哪裡該改。 |
+| **GitHub** | 唯一正本：只放 Template 與作品的 PDF。 |
+| **作品的 PDF** | 印給使用者落筆的卷。 |
+
+**改版紀錄取代錯因帳本：學生變成工程師。** 使用者的錯不再記成帳，而是直接改成 Template 的一次改版，寫進 [改版紀錄.md](改版紀錄.md)，提交訊息以「改版：」開頭。下一張卷的方向只從改版紀錄來，所以 AI 不會繞著自己的題目打轉。
 
 ---
 
