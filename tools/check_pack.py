@@ -1,0 +1,36 @@
+# 回跑包形式檢查：packs/<科>/pack.json
+# 規則：欄位齊全、母版檔案存在、狀態合法；內容（回跑虛擬碼、機會產量）可以先空著，標「待填」。
+# ChatGPT 必須先檢閱：資料倉庫 data/review/<科>_pack.md 第一行寫「核可」，狀態才會改成「已檢閱」。
+import json, os, sys
+R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); SRC = sys.argv[2] if len(sys.argv) > 2 else None
+NEED = ("科", "名", "狀態", "檢閱", "母版", "母版文字", "回跑虛擬碼", "機會產量", "卷")
+OK_STATE = ("待 ChatGPT 檢閱", "已檢閱", "填寫中", "完成")
+L = ["# 回跑包形式檢查", ""]; bad = 0
+for s in sorted(os.listdir(os.path.join(R, "packs"))):
+    p = os.path.join(R, "packs", s, "pack.json")
+    if not os.path.exists(p): continue
+    e, note = [], []
+    try: k = json.load(open(p))
+    except Exception as ex: e.append(f"pack.json 讀不進來：{ex}"); k = {}
+    for f in NEED:
+        if f not in k: e.append(f"缺 {f}")
+    if k.get("科") != s: e.append(f"科 要寫 {s}")
+    if k.get("狀態") not in OK_STATE: e.append("狀態 只能是 " + "／".join(OK_STATE))
+    if len(k.get("母版", [])) != 3: e.append("母版要三份（P₁、TT、TSn）")
+    for m in k.get("母版", []) + [{"id": "文字", "檔": k.get("母版文字", "")}]:
+        if not os.path.exists(os.path.join(R, m.get("檔", ""))): e.append(f"母版 {m.get('id')} 檔案不存在：{m.get('檔')}")
+    if not os.path.isdir(os.path.join(R, k.get("卷", "").rstrip("/"))): e.append("卷 資料夾不存在")
+    if not k.get("回跑虛擬碼"): note.append("回跑虛擬碼：待填")
+    if not k.get("機會產量"): note.append("機會產量：待填")
+    if SRC:   # ChatGPT 的檢閱
+        rv = os.path.join(SRC, "data", "review", f"{s}_pack.md")
+        first = open(rv).readline().strip() if os.path.exists(rv) else ""
+        if first.startswith("核可"):
+            if k.get("狀態") == "待 ChatGPT 檢閱": k["狀態"] = "已檢閱"; json.dump(k, open(p, "w"), ensure_ascii=False, indent=1)
+            note.append("ChatGPT：核可")
+        elif first: note.append(f"ChatGPT：{first}")
+        else: note.append("ChatGPT：還沒檢閱")
+    bad += bool(e)
+    L += [f"## {'✗' if e else '✓'} {k.get('名', s)}｜{k.get('狀態', '?')}", *[f"- ✗ {x}" for x in e], *[f"- {x}" for x in note], ""]
+os.makedirs(os.path.join(R, "reports"), exist_ok=True); open(os.path.join(R, "reports", "packs.md"), "w").write("\n".join(L))
+print("\n".join(L)); sys.exit(1 if bad else 0)

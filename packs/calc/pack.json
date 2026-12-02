@@ -1,0 +1,24 @@
+{
+ "科": "calc",
+ "名": "微積分回跑包",
+ "狀態": "待 ChatGPT 檢閱",
+ "檢閱": "biology-rerun-pack/data/review/calc_pack.md",
+ "母版": [
+  {
+   "id": "P1",
+   "檔": "src/calc/pdf/calc_template_P1.pdf"
+  },
+  {
+   "id": "TT",
+   "檔": "src/calc/pdf/calc_template_TT.pdf"
+  },
+  {
+   "id": "TSn",
+   "檔": "src/calc/pdf/calc_template_TSn.pdf"
+  }
+ ],
+ "母版文字": "src/calc/pdf/calc_templates_all.txt",
+ "回跑虛擬碼": "",
+ "機會產量": [],
+ "卷": "packs/calc/卷/"
+}

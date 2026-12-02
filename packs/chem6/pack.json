@@ -1,0 +1,24 @@
+{
+ "科": "chem6",
+ "名": "普化 Ch6 回跑包",
+ "狀態": "待 ChatGPT 檢閱",
+ "檢閱": "biology-rerun-pack/data/review/chem6_pack.md",
+ "母版": [
+  {
+   "id": "P1",
+   "檔": "subjects/chem6/templates/chem6_template_P1.pdf"
+  },
+  {
+   "id": "TTa",
+   "檔": "subjects/chem6/templates/chem6_template_TTa.pdf"
+  },
+  {
+   "id": "TSn",
+   "檔": "subjects/chem6/templates/chem6_template_TSn.pdf"
+  }
+ ],
+ "母版文字": "subjects/chem6/templates/chem6_templates_all.txt",
+ "回跑虛擬碼": "",
+ "機會產量": [],
+ "卷": "packs/chem6/卷/"
+}

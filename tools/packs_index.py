@@ -1,17 +1,19 @@
-# 重寫 packs/README.md：列出所有回跑包（卷、答案、填好的母版）
-import os, re, sys
+# 重寫 packs/README.md：每科一個回跑包（pack.json）＋卷（卷 PDF、答案、填好的母版）
+import json, os, re, sys
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); P = os.path.join(R, "packs")
 NAME = {"bio": "普生", "chem6": "普化 Ch6", "calc": "微積分"}
-L = ["# 多重回跑包", "", "每一包＝一張照學校真實規格的卷＋答案＋填好的母版（AI 作答即出題的中間產物）。新包由驗收流程自動堆進來。", ""]
-for subj in sorted(os.listdir(P)) if os.path.isdir(P) else []:
-    d = os.path.join(P, subj)
-    if not os.path.isdir(d): continue
-    stems = sorted({re.sub(r"\.pdf$", "", f) for f in os.listdir(d) if f.endswith(".pdf") and not f.endswith("_answers.pdf")}, reverse=True)
-    L += [f"## {NAME.get(subj, subj)}（{len(stems)} 包）", "", "| 卷 | 答案 | 填好的母版 |", "|---|---|---|"]
-    for s in stems:
-        ans = next((f for f in (s + "_key.txt", s + "_answers.pdf") if os.path.exists(os.path.join(d, f))), None)
-        fil = s + "_filled.json" if os.path.exists(os.path.join(d, s + "_filled.json")) else None
-        L.append(f"| [{s}]({subj}/{s}.pdf) | " + (f"[{ans}]({subj}/{ans})" if ans else "—") + " | " + (f"[json]({subj}/{fil})" if fil else "—") + " |")
-    L.append("")
-open(os.path.join(P, "README.md"), "w").write("\n".join(L))
-print("\n".join(L))
+L = ["# 多重回跑包", "", "原有兩包：[突變引擎 DLC｜七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh)、[普生四卷圖文](../index.html)。以下每科一包：pack.json 記母版、回跑虛擬碼、機會產量；卷/ 由驗收流程自動堆入。", ""]
+for s in sorted(d for d in os.listdir(P) if os.path.isdir(os.path.join(P, d))):
+    pj = os.path.join(P, s, "pack.json"); k = json.load(open(pj)) if os.path.exists(pj) else None
+    L.append(f"## {NAME.get(s, s)}" + (f"｜{k['名']}｜{k['狀態']}" if k else "｜（只有卷）")); L.append("")
+    if k:
+        L.append("母版：" + "、".join(f"[{m['id']}](../{m['檔']})" for m in k["母版"]) + f"｜回跑虛擬碼：{'有' if k['回跑虛擬碼'] else '待填'}｜機會產量：{len(k['機會產量']) or '待填'}"); L.append("")
+    d = os.path.join(P, s, "卷"); fs = os.listdir(d) if os.path.isdir(d) else []
+    stems = sorted({f[:-4] for f in fs if f.endswith(".pdf") and not f.endswith("_answers.pdf")}, reverse=True)
+    if stems:
+        L += ["| 卷 | 答案 | 填好的母版 |", "|---|---|---|"]
+        for t in stems:
+            ans = next((f for f in (t + "_key.txt", t + "_answers.pdf") if f in fs), None); fil = t + "_filled.json" if t + "_filled.json" in fs else None
+            L.append(f"| [{t}]({s}/卷/{t}.pdf) | " + (f"[答案]({s}/卷/{ans})" if ans else "—") + " | " + (f"[json]({s}/卷/{fil})" if fil else "—") + " |")
+        L.append("")
+open(os.path.join(P, "README.md"), "w").write("\n".join(L)); print("\n".join(L))

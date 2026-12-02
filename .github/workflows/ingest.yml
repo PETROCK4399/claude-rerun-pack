@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['src/ingest/**', 'src/calc/**', 'src/p2mc/**', 'subjects/*/config.json', '.github/workflows/ingest.yml']
+    paths: ['src/ingest/**', 'src/calc/**', 'src/p2mc/**', 'subjects/*/config.json', 'packs/*/pack.json', 'tools/**', '.github/workflows/ingest.yml']
 permissions:
   contents: write
 concurrency: ingest
@@ -37,6 +37,7 @@ jobs:
           python3 src/p2mc/p2mc.py /tmp/src/data . --render || true
       - name: 守門並提交（只准 reports/ 與 packs/）
         run: |
+          python3 tools/check_pack.py . /tmp/src || echo "回跑包形式有誤，見 reports/packs.md"
           python3 tools/packs_index.py .
           git add reports packs 2>/dev/null || git add reports
           if git diff --cached --name-only | grep -vE '^(reports/|packs/)'; then echo "守門失敗"; exit 1; fi

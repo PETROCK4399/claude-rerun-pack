@@ -145,7 +145,7 @@ if __name__ == "__main__":
             raw = open(os.path.join(d, f), "rb").read()
             try: p = json.loads(raw); err = check(subj, p)
             except Exception as ex: err = [f"JSON 讀不進來：{ex}"]
-            stem = f"{subj}_P2_{f[3:5]}"; od = os.path.join(R, "packs", subj); sha = hashlib.sha1(raw).hexdigest()
+            stem = f"{subj}_P2_{f[3:5]}"; od = os.path.join(R, "packs", subj, "卷"); sha = hashlib.sha1(raw).hexdigest()
             shaf = os.path.join(od, stem + ".sha")
             if err:
                 bad += 1; rep += [f"## ✗ {subj}/{f}", *[f"- {e}" for e in err], ""]; continue
