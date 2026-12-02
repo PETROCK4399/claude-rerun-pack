@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1010" viewBox="0 0 1040 1010" font-family="Noto Sans CJK TC, Noto Sans, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#bdbdbd" stroke-width="1.4"/></marker></defs>
+<rect width="1040" height="1010" fill="#1f1f1f"/>
+<rect x="341" y="51" width="398" height="103" rx="6" fill="#474747" stroke="#6b6b6b" stroke-width="1.5"/>
+<text x="540" y="86" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">題胚</text>
+<text x="540" y="113" text-anchor="middle" fill="#cfcfcf" font-size="15">P₁：筆順發生困難</text>
+<text x="540" y="138" text-anchor="middle" fill="#cfcfcf" font-size="15">落筆只有一次：陌生題先用觸覺碰</text>
+<line x1="540" y1="154" x2="540" y2="258" stroke="#bdbdbd" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="745" y="90" fill="#cfcfcf" font-size="15">F+：錯題與共同想法，回報修判準</text>
+<path d="M944 398 H990 V102 H745" fill="none" stroke="#9a9a9a" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="318" y="210" width="650" height="470" fill="none" stroke="#1d9e75" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="347" y="243" fill="#cfcfcf" font-size="15">裝飾器定義一次｜契約 PR → TB → TS</text>
+<text x="944" y="243" text-anchor="end" fill="#cfcfcf" font-size="15">巢狀容器・Claude</text>
+<rect x="341" y="261" width="398" height="101" rx="6" fill="#0c5443" stroke="#1d9e75" stroke-width="1.5"/>
+<text x="540" y="296" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">「遮罩」</text>
+<text x="540" y="324" text-anchor="middle" fill="#9fe1cb" font-size="15">回想從這裡進場：遮住，提取疑問詞</text>
+<text x="540" y="349" text-anchor="middle" fill="#9fe1cb" font-size="15">Gemini：先解題，只當對照</text>
+<path d="M739 312 H857 V356" fill="none" stroke="#bdbdbd" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="769" y="359" width="176" height="78" rx="6" fill="#0c5443" stroke="#1d9e75" stroke-width="1.5"/>
+<text x="857" y="393" text-anchor="middle" fill="#fff" font-size="18">Tarski 對應</text>
+<text x="857" y="418" text-anchor="middle" fill="#9fe1cb" font-size="14">把你的句子展開成推導</text>
+<line x1="540" y1="362" x2="540" y2="477" stroke="#bdbdbd" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M857 437 V531 H743" fill="none" stroke="#bdbdbd" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="341" y="481" width="398" height="101" rx="6" fill="#772a18" stroke="#c0532f" stroke-width="1.5"/>
+<text x="540" y="516" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">連貫性提升書寫感</text>
+<text x="540" y="544" text-anchor="middle" fill="#f5c4b3" font-size="15">舊計算紙：寫成題Quiz 句</text>
+<text x="540" y="569" text-anchor="middle" fill="#f5c4b3" font-size="15">照著 Claude 的展開抄寫推導</text>
+<rect x="768" y="575" width="178" height="80" rx="4" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="857" y="607" text-anchor="middle" fill="#e0e0e0" font-size="17">LIFE DLC</text>
+<text x="857" y="634" text-anchor="middle" fill="#cfcfcf" font-size="14">import 主程式</text>
+<path d="M273 291 Q246 431 273 571" fill="none" stroke="#e0e0e0" stroke-width="1.4"/>
+<text x="296" y="321" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">P</text>
+<text x="296" y="342" text-anchor="middle" fill="#cfcfcf" font-size="13">提取</text><text x="296" y="358" text-anchor="middle" fill="#cfcfcf" font-size="13">偏好</text>
+<text x="296" y="541" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">S</text>
+<text x="296" y="562" text-anchor="middle" fill="#cfcfcf" font-size="13">觸覺</text><text x="296" y="578" text-anchor="middle" fill="#cfcfcf" font-size="13">技巧</text>
+<text x="170" y="437" text-anchor="middle" fill="#cfcfcf" font-size="15">b-gene</text>
+<line x1="540" y1="582" x2="540" y2="719" stroke="#bdbdbd" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="341" y="723" width="398" height="102" rx="6" fill="#3a2d8a" stroke="#6b5bd2" stroke-width="1.5"/>
+<text x="540" y="758" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">觸覺鞏固</text>
+<text x="540" y="786" text-anchor="middle" fill="#cecbf6" font-size="15">P₂：同一個想法，換一個條件出新題</text>
+<text x="540" y="811" text-anchor="middle" fill="#cecbf6" font-size="15">手心抓字・錨點接回題幹</text>
+<text x="296" y="783" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">A</text>
+<text x="296" y="804" text-anchor="middle" fill="#cfcfcf" font-size="13">提筆</text><text x="296" y="820" text-anchor="middle" fill="#cfcfcf" font-size="13">練習</text>
+<text x="170" y="781" text-anchor="middle" fill="#cfcfcf" font-size="15">a-gene</text>
+<text x="775" y="769" fill="#cfcfcf" font-size="15">cloud-like</text>
+<text x="775" y="797" fill="#cfcfcf" font-size="15">trial &amp; error</text>
+<line x1="540" y1="825" x2="540" y2="862" stroke="#bdbdbd" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="341" y="866" width="398" height="78" rx="4" fill="#474747" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="540" y="899" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">重述計算紙</text>
+<text x="540" y="926" text-anchor="middle" fill="#cfcfcf" font-size="15">P₂.CED&amp;DAG.P₁：主體間可檢驗性在問題清單上作接通</text>
+<text x="540" y="979" text-anchor="middle" fill="#cfcfcf" font-size="15">↻ 回想可以很多次，每次從遮罩重新進場；沒有多寫出推導，就只是刷過</text>
+</svg>
