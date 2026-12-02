@@ -6,7 +6,7 @@ import p2calc, calcdata
 FULL = {"P1": calcdata.P1, "TT": calcdata.TT, "TSn": calcdata.TS}   # 全卷：一份母版全部題號各出一題
 PFX = {"P1": ("PR",), "TT": ("TTa", "TT"), "TSn": ("TSn", "TS")}
 SRC, ROOT = sys.argv[1], sys.argv[2]; RENDER = "--render" in sys.argv
-D, OUT, REP = os.path.join(SRC, "calc"), os.path.join(ROOT, "subjects", "calc", "p2"), os.path.join(ROOT, "reports")
+D, OUT, REP = os.path.join(SRC, "calc"), os.path.join(ROOT, "packs", "calc"), os.path.join(ROOT, "reports")
 TT = "F1 F1 F2 F3 F4 F4 F5 F5 F7 F8 F8 F6 F9 F10 F10 F11 F11 F12 F13 F13".split()
 SRCN = {"PR": 7, "TT": 7, "TSn": 6}           # P₁、TT、TSn 輪流供題 7／7／6
 os.makedirs(REP, exist_ok=True); os.makedirs(OUT, exist_ok=True)
@@ -129,13 +129,13 @@ for f in files:
         bad_total += 1; L.append(f"- ✗ {f}"); L += [f"  - {x}" for x in err]; continue
     shaf = os.path.join(OUT, stem + ".sha")
     same = os.path.exists(shaf) and open(shaf).read().strip() == h and os.path.exists(os.path.join(OUT, stem + ".pdf"))
-    if same: L.append(f"- ✓ {f}　已印：subjects/calc/p2/{stem}.pdf"); continue
+    if same: L.append(f"- ✓ {f}　已印：packs/calc/{stem}.pdf"); continue
     todo.append((f, p, stem, h))
     if not RENDER: L.append(f"- ✓ {f}　通過，等待排版")
 for f, p, stem, h in (todo if RENDER else []):
     pages = p2calc.render(p, OUT, stem)
-    open(os.path.join(OUT, stem + ".sha"), "w").write(h + "\n")
-    L.append(f"- ✓ {f}　已印：subjects/calc/p2/{stem}.pdf（{pages} 頁{'' if pages % 2 == 0 else '，⚠ 奇數頁'}）")
+    open(os.path.join(OUT, stem + ".sha"), "w").write(h + "\n"); open(os.path.join(OUT, stem + "_filled.json"), "wb").write(raw)
+    L.append(f"- ✓ {f}　已印：packs/calc/{stem}.pdf（{pages} 頁{'' if pages % 2 == 0 else '，⚠ 奇數頁'}）")
 L += ["", "全部通過" if not bad_total else f"{bad_total} 張卷要修"]
 open(os.path.join(REP, "data_calc.md"), "w").write("\n".join(L) + "\n")
 print("\n".join(L))

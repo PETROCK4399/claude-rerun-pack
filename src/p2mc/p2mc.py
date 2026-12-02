@@ -43,22 +43,7 @@ def check(subj, p):
         if zid not in figz: err.append(f"全卷：母版區 {zid} 有圖規格，這區要畫圖")
     trace = F.get("trace") if full else None
     for x in items:
-        n = x.get("n"); e = []; face = x.get("面", "選擇")
-        if face in ("非選", "申論"):
-            for f in ("母", "讀", "錨", "題", "核", "要點"):
-                if f not in x: e.append(f"缺 {f}")
-            if "選" in x: e.append(f"{face}題不放 選")
-            if not ASK.search(x.get("讀", "")): e.append("讀法不是問句")
-            for a in x.get("錨", []):
-                if a not in x.get("題", ""): e.append(f"錨點「{a}」不在題幹裡")
-            k = x.get("要點", [])
-            if not 2 <= len(k) <= 4: e.append("要點要 2–4 條")
-            if any(not re.match(r"^(序列|增長|樞紐|對立)｜", t) for t in k): e.append("每條要點以 序列｜／增長｜／樞紐｜／對立｜ 開頭")
-            if face == "申論" and not any(t.startswith("增長｜") for t in k): e.append("申論題至少一條 增長｜（換一個條件推到結論）")
-            if face == "非選" and not any(t.startswith("樞紐｜") for t in k): e.append("非選題至少一條 樞紐｜（推到 ∴ 的那幾步）")
-            if e: err.append(f"Q{n}：" + "；".join(e))
-            continue
-        if face != "選擇": err.append(f"Q{n}：面 只能是 選擇／非選／申論"); continue
+        n = x.get("n"); e = []
         for f in ("母", "讀", "錨", "題", "選", "答"):
             if f not in x: e.append(f"缺 {f}")
         if e: err.append(f"Q{n}：" + "；".join(e)); continue
@@ -115,10 +100,6 @@ def render(subj, p, out_dir, stem):
             if n in zp:
                 zl = f"# for A, B in zip([Q{n:02d}], [Q{zp[n]:02d}])：同機制、換一個變數"; B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
             at = f'@題("{x["讀"]}", [' + ", ".join(f'"{a}"' for a in an) + f'], "{x["母"]}")'
-            if x.get("面", "選擇") != "選擇":
-                B.append(f'<div class="q"><div class="t"><b>Q{n:02d}</b>　<b>{x["面"]}</b>｜{st}</div><div class="c">{E(at)}</div></div>')
-                T += [f'Q{n:02d} {x["面"]}｜' + html.unescape(re.sub("<[^>]+>", "", st)), at]
-                key.append((n, x["面"], "；".join(x["要點"]), x["母"] + "｜核 " + x["核"])); continue
             B.append(f'<div class="q"><div class="t"><b>Q{n:02d}</b>　<b>題Quiz</b>｜{st}</div><div class="c">{E(at)}<br><b>def</b> 讀法(): <b>yield</b> {{"值": "□"}}</div>'
                      '<div class="o">' + "".join(f"<span>{L[i]}) {E(o)}</span>" for i, o in enumerate(x["選"])) + "</div></div>")
             T += [f"Q{n:02d} 題Quiz｜" + html.unescape(re.sub("<[^>]+>", "", st)), at, "  ".join(f"{L[i]}) {o}" for i, o in enumerate(x["選"]))]
@@ -146,7 +127,7 @@ h1{font-family:"Noto Serif CJK TC";font-size:12.5pt;margin:0 0 .6mm;border-botto
         pages = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pp], capture_output=True, text=True).stdout).group(1))
         if pages % 2 == 0: break
     os.remove(hp)
-    ans = "".join(k[1] if len(k[1]) == 1 else "·" for k in sorted(key))
+    ans = "".join(k[1] for k in sorted(key))
     open(os.path.join(out_dir, stem + ".txt"), "w").write("\n".join(T) + "\n")
     open(os.path.join(out_dir, stem + "_key.txt"), "w").write("答案串 " + " ".join(ans[i:i+5] for i in range(0, len(ans), 5)) + "\n\n" +
         "\n".join(f"Q{n:02d} {a}　{v}　{m}" for n, a, v, m in sorted(key)) + "\n" + "".join(f'{c["n"]}　{c.get("答","")}\n' for c in p.get("nonchoice", [])))
@@ -164,14 +145,14 @@ if __name__ == "__main__":
             raw = open(os.path.join(d, f), "rb").read()
             try: p = json.loads(raw); err = check(subj, p)
             except Exception as ex: err = [f"JSON 讀不進來：{ex}"]
-            stem = f"{subj}_P2_{f[3:5]}"; od = os.path.join(R, "subjects", subj, "p2"); sha = hashlib.sha1(raw).hexdigest()
+            stem = f"{subj}_P2_{f[3:5]}"; od = os.path.join(R, "packs", subj); sha = hashlib.sha1(raw).hexdigest()
             shaf = os.path.join(od, stem + ".sha")
             if err:
                 bad += 1; rep += [f"## ✗ {subj}/{f}", *[f"- {e}" for e in err], ""]; continue
             done = os.path.exists(shaf) and open(shaf).read().strip() == sha
             if not done: todo += 1
             if do and not done:
-                pg = render(subj, p, od, stem); open(shaf, "w").write(sha); rep += [f"## ✓ {subj}/{f}｜排版 {pg} 頁", ""]
+                pg = render(subj, p, od, stem); open(shaf, "w").write(sha); open(os.path.join(od, stem + "_filled.json"), "wb").write(raw); rep += [f"## ✓ {subj}/{f}｜排版 {pg} 頁", ""]
             else: rep += [f"## ✓ {subj}/{f}" + ("" if done else "｜待排版"), ""]
     if len(rep) == 4: rep.append("（還沒有 P₂ 資料）")
     os.makedirs(os.path.join(R, "reports"), exist_ok=True); open(os.path.join(R, "reports", "data_p2mc.md"), "w").write("\n".join(rep) + "\n")

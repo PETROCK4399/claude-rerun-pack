@@ -35,10 +35,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-core fonts-noto-mono poppler-utils
           python3 src/calc/validate_calc.py /tmp/src/data . --render || true
           python3 src/p2mc/p2mc.py /tmp/src/data . --render || true
-      - name: 守門並提交（只准 reports/ 與 subjects/<科>/p2/）
+      - name: 守門並提交（只准 reports/ 與 packs/）
         run: |
-          git add reports subjects/calc/p2 subjects/bio/p2 subjects/chem6/p2 2>/dev/null || git add reports
-          if git diff --cached --name-only | grep -vE '^(reports/|subjects/(calc|bio|chem6)/p2/)'; then echo "守門失敗"; exit 1; fi
+          python3 tools/packs_index.py .
+          git add reports packs 2>/dev/null || git add reports
+          if git diff --cached --name-only | grep -vE '^(reports/|packs/)'; then echo "守門失敗"; exit 1; fi
           git config user.name "claude-build[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
