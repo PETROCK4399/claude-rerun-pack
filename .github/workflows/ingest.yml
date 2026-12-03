@@ -43,7 +43,7 @@ jobs:
           python3 tools/master_call.py . || echo "總呼叫有題沒對上，見 packs/總呼叫.md"
           python3 tools/tap.py .   # 水龍頭：packs/index.html
           git add reports packs 2>/dev/null || git add reports
-          if git diff --cached --name-only | grep -vE '^(reports/|packs/)'; then echo "守門失敗"; exit 1; fi
+          if git -c core.quotepath=false diff --cached --name-only | grep -vE '^(reports/|packs/)'; then echo "守門失敗"; exit 1; fi
           git config user.name "claude-build[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
