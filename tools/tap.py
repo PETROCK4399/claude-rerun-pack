@@ -32,7 +32,7 @@ def row(p, first, s=None, k=None):
         from scene_fmt import scene_for_paper, scene_code
         sp = scene_for_paper(k["最小場景"], R, s, p["名"])
         if sp:
-            extra += (f'<details><summary>最小場景｜這張卷｜{len(sp["站"])} 個 @ 模組</summary>'
+            extra += (f'<details><summary>最小場景（理想化互動）｜這張卷｜{len(sp["站"])} 個 @ 模組</summary>'
                       f'<pre class="code">{E(scene_code(sp))}</pre><p class="muted">{E(sp["結果"])}</p></details>')
         fx = os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt")
         extra += (f'<div class="ls"><a class="btn" href="{U(s + "/卷/" + p["名"] + "_修飾現實.txt")}">考卷修飾現實（這張卷）</a></div>' if os.path.exists(fx)
