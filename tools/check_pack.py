@@ -47,6 +47,14 @@ for s in sorted(os.listdir(os.path.join(R, "packs"))):
         if os.path.exists(fj):
             fd = json.load(open(fj)); want = {f"Q{q:02d}" for z in fd.get("zones", []) for q in z["qs"]} | {str(x.get("n")) for x in fd.get("nonchoice", [])}
             if set(seen) != want: e.append(f"最小場景 沒有涵蓋整份卷：少 {sorted(want - set(seen))}，多 {sorted(set(seen) - want)}")
+        names = {st.get("站") for st in sc.get("站", [])}; dd = os.path.join(R, k.get("卷", ""))
+        for fn in sorted(os.listdir(dd)) if os.path.isdir(dd) else []:
+            if fn.endswith("_場景.json"):
+                ov = json.load(open(os.path.join(dd, fn)))
+                for n, o in ov.get("站", {}).items():
+                    if n not in names: e.append(f"{fn}：沒有這一站「{n}」")
+                    for x in ("▶", "普通人", "問AI", "AI說", "差距"):
+                        if not o.get(x): e.append(f"{fn}：{n} 缺 {x}")
         note.append(f"最小場景：{len(sc.get('站', []))} 站、{len(seen)} 題（介入 {sum(len(st.get('介入', [])) for st in sc.get('站', []))}）")
     if SRC:   # ChatGPT 的檢閱
         rv = os.path.join(SRC, "data", "review", f"{s}_pack.md")

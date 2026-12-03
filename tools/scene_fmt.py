@@ -1,10 +1,12 @@
 # 最小場景排成 @ 模組（總則 2.0.3）：人類在 ▶ 呼叫點呼叫 @決策點；@程式 由程式呼叫
 def scene_code(sc):
-    L = [f"# 世界：{sc['世界']}", f"# 卷：{sc['卷']}"] + ([f"# 形式：{sc['形式']}"] if sc.get("形式") else []) + [""]
+    L = [f"# 世界：{sc['世界']}", f"# 卷：{sc['卷']}"] + ([f"# 形式：{sc['形式']}"] if sc.get("形式") else []) + ([f"# 互動：{sc['互動來源']}"] if sc.get("互動來源") else []) + [""]
     for st in sc["站"]:
         name = st["站"].split("：")[-1]
         qs = ", ".join(st["題"])
         L.append(f"{st['@']}" + (f"    # ▶ {st['▶']}" if st["▶"] != "—" else "    # 程式呼叫") + (f"｜總呼叫 {st['總呼叫']}" if st.get("總呼叫") else ""))
+        if not st["題"] and st["角色"] != "引擎" and st.get("機制"):
+            L[-1] += "｜這張卷沒有題落在這站"; L.append(""); continue
         it = st.get("互動")
         if it:
             L += [f"普通人：{it['普通人']}", f"訓練有素：問 AI「{it['問AI']}」",
@@ -69,15 +71,25 @@ def map_paper(sc, items, subj, zones=None):
 # ── 每張卷自己的最小場景：同一組站，題號換成這張卷的 ──
 def scene_for_paper(sc, R, subj, stem):
     import copy, json as _j
-    if sc.get("卷") == stem: return sc
+    ov = os.path.join(R, "packs", subj, "卷", stem + "_場景.json")
+    if sc.get("卷") == stem and not os.path.exists(ov): return dict(sc, 互動來源="參考卷")
     p = os.path.join(R, "packs", subj, "卷", stem + "_filled.json")
-    if not os.path.exists(p): return None
-    d = _j.load(open(p)); m, miss = map_paper(sc, d["items"] + d.get("nonchoice", []), subj, d.get("zones"))
+    if sc.get("卷") != stem and not os.path.exists(p): return None
+    if os.path.exists(p):
+        d = _j.load(open(p)); m, miss = map_paper(sc, d["items"] + d.get("nonchoice", []), subj, d.get("zones"))
+    else:
+        m, miss = {st["站"]: st["題"] for st in sc["站"]}, []
     out = copy.deepcopy(sc); out["卷"] = stem
+    O = _j.load(open(ov))["站"] if os.path.exists(ov) else {}
+    out["互動來源"] = "這張卷專屬" if O else "共同骨架（這張卷的互動待寫）"
     for st in out["站"]:
         st["題"] = m.get(st["站"], [])
         st.pop("介入", None)                                    # 介入題號屬於參考卷，換卷就不沿用
         if re.search(r"Q\d", st.get("備註", "")): st.pop("備註")
+        o = O.get(st["站"])
+        if o:
+            st["▶"] = o["▶"]; st["動作"] = o.get("動作", st["動作"])
+            st["互動"] = {x: o[x] for x in ("普通人", "問AI", "AI說", "差距")}
     n = sum(len(v) for v in m.values()); ne = sum(len(st["題"]) for st in out["站"] if st["角色"] == "引擎")
     out["結果"] = f"這張卷 {n} 題落在 {sum(1 for st in out['站'] if st['題'])} 站：{n - ne} 題場景題、{ne} 題引擎題" + (f"；沒有站的題：{'、'.join(miss)}（寫自動改版）" if miss else "") + "。"
     return out
