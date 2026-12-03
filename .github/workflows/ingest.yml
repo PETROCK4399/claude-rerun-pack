@@ -39,6 +39,7 @@ jobs:
         run: |
           python3 tools/check_pack.py . /tmp/src || echo "回跑包形式有誤，見 reports/packs.md"
           python3 tools/packs_index.py .
+          python3 tools/tap.py .   # 水龍頭：packs/index.html
           git add reports packs 2>/dev/null || git add reports
           if git diff --cached --name-only | grep -vE '^(reports/|packs/)'; then echo "守門失敗"; exit 1; fi
           git config user.name "claude-build[bot]"

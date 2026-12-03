@@ -15,7 +15,7 @@
 | `bio` | 普生期末（Ch9、12、13、14、15、29、30） | [普生規格](subjects/bio/manifest.md) |
 | `chem6` | 普化 Ch6 熱化學（Zumdahl 6A–6G） | [第六章規格](subjects/chem6/manifest.md) |
 
-[掃碼入口](https://petrock4399.github.io/biology-rerun-pack/) · [Claude 分科版](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [交接給 ChatGPT](HANDOFF_ChatGPT.md) · [改版紀錄](改版紀錄.md)
+[水龍頭（拿卷）](https://petrock4399.github.io/claude-rerun-pack/packs/) · [掃碼入口](https://petrock4399.github.io/biology-rerun-pack/) · [Claude 分科版](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [交接給 ChatGPT](HANDOFF_ChatGPT.md) · [改版紀錄](改版紀錄.md)
 
 ### 主結構：五件
 

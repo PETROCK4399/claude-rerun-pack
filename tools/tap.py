@@ -1,0 +1,75 @@
+# 水龍頭：重寫 packs/index.html —— 打開就能拿卷，不用進倉庫的資料夾撈
+# 每次驗收（ingest）排完新卷後重跑；GitHub Pages 網址：https://petrock4399.github.io/claude-rerun-pack/packs/
+import datetime, html, json, os, re, sys, urllib.parse
+R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); P = os.path.join(R, "packs")
+E = html.escape; U = lambda p: urllib.parse.quote(p)
+NAME = {"bio": "普生", "chem6": "普化 Ch6", "calc": "微積分"}
+ORDER = ["bio", "chem6", "calc"]
+
+def papers(s):
+    d = os.path.join(P, s, "卷"); fs = set(os.listdir(d)) if os.path.isdir(d) else set()
+    stems = {f[:-4] for f in fs if f.endswith(".pdf") and not f.endswith("_answers.pdf")}
+    def key(t):   # ChatGPT 的 P2_NN 由新到舊排前面，其次是帶日期的卷
+        m = re.search(r"_P2_(\d+)$", t); d8 = re.search(r"(\d{8})", t)
+        return (0, -int(m.group(1))) if m else (1, -int(d8.group(1)) if d8 else 0)
+    out = []
+    for t in sorted(stems, key=key):
+        ans = next((f for f in (t + "_answers.pdf", t + "_key.txt") if f in fs), None)
+        out.append({"名": t, "卷": f"{s}/卷/{t}.pdf", "答": f"{s}/卷/{ans}" if ans else None,
+                    "母": f"{s}/卷/{t}_filled.json" if t + "_filled.json" in fs else None,
+                    "文": f"{s}/卷/{t}.txt" if t + ".txt" in fs else None})
+    return out
+
+def row(p, first):
+    links = [f'<a class="btn{" main" if first else ""}" href="{U(p["卷"])}">考卷 PDF</a>']
+    if p["答"]: links.append(f'<a class="btn" href="{U(p["答"])}">答案</a>')
+    if p["文"]: links.append(f'<a class="btn" href="{U(p["文"])}">純文字</a>')
+    if p["母"]: links.append(f'<a class="btn" href="{U(p["母"])}">填好的母版</a>')
+    return f'<li><div class="nm">{E(p["名"])}</div><div class="ls">{"".join(links)}</div></li>'
+
+def scene(sc):
+    if not isinstance(sc, dict): return '<p class="muted">最小場景：待填</p>'
+    rows = "".join(f'<tr><td>{E(st["站"])}</td><td>{E("、".join(st["題"]))}</td><td>{E(st["▶"])}</td><td>{E(st["動作"])}</td></tr>' for st in sc["站"])
+    return (f'<details><summary>最小場景｜{len(sc["站"])} 站</summary><p>{E(sc["世界"])}</p>'
+            f'<div class="tw"><table><tr><th>站</th><th>題</th><th>▶ 呼叫點</th><th>動作</th></tr>{rows}</table></div>'
+            f'<p class="muted">{E(sc["結果"])}</p></details>')
+
+cards = []
+for s in ORDER + sorted(set(os.listdir(P)) - set(ORDER)):
+    if not os.path.isdir(os.path.join(P, s)): continue
+    pj = os.path.join(P, s, "pack.json"); k = json.load(open(pj)) if os.path.exists(pj) else {}
+    ps = papers(s)
+    if not ps and not k: continue
+    head = f'<h2>{E(NAME.get(s, s))}</h2><p class="muted">{E(k.get("名", ""))}{"｜" + E(k["狀態"]) if k.get("狀態") else ""}</p>'
+    lst = "".join(row(p, i == 0) for i, p in enumerate(ps[:3]))
+    more = "".join(row(p, False) for p in ps[3:])
+    more = f'<details><summary>更早的卷（{len(ps) - 3}）</summary><ul>{more}</ul></details>' if more else ""
+    tpl = "".join(f'<a class="btn" href="{U("../" + m["檔"])}">{E(m["id"])}</a>' for m in k.get("母版", []))
+    tpl = f'<p class="tp">母版：{tpl}</p>' if tpl else ""
+    cards.append(f'<section>{head}<ul>{lst or "<li class=muted>還沒有卷</li>"}</ul>{more}{tpl}{scene(k.get("最小場景"))}'
+                 f'<p class="muted"><a href="{U(s + "/README.md")}">這一包的說明</a></p></section>')
+
+now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+page = f'''<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回跑包水龍頭</title>
+<style>
+body{{font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;margin:0;background:#fafafa;color:#1a1a1a;line-height:1.55}}
+main{{max-width:760px;margin:0 auto;padding:18px 14px 48px}}
+h1{{font-size:1.45rem;margin:4px 0}} h2{{font-size:1.15rem;margin:0}}
+section{{background:#fff;border:1px solid #e4e4e4;border-radius:12px;padding:14px;margin:14px 0}}
+ul{{list-style:none;padding:0;margin:10px 0}} li{{padding:8px 0;border-top:1px solid #f0f0f0}} li:first-child{{border-top:0}}
+.nm{{font-size:.92rem;font-weight:600;word-break:break-all}} .ls{{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}}
+.btn{{display:inline-block;padding:7px 12px;border:1px solid #cfcfcf;border-radius:8px;text-decoration:none;color:#1a1a1a;font-size:.9rem;background:#fff}}
+.btn.main{{background:#1a1a1a;color:#fff;border-color:#1a1a1a}}
+.muted{{color:#666;font-size:.85rem;margin:4px 0}} .tp{{font-size:.88rem;margin:8px 0}} .tp .btn{{padding:4px 9px;margin-left:4px}}
+details{{margin-top:8px}} summary{{cursor:pointer;font-size:.9rem}}
+.tw{{overflow-x:auto}} table{{border-collapse:collapse;font-size:.8rem;margin:6px 0}} td,th{{border:1px solid #e4e4e4;padding:4px 6px;vertical-align:top;text-align:left}}
+</style></head><body><main>
+<h1>回跑包水龍頭</h1>
+<p class="muted">打開就能拿卷：每一科最上面那張是最新的。ChatGPT 交資料、Claude 驗收排版之後，這頁每小時自動更新。最後更新：{now}（台北）</p>
+{"".join(cards)}
+<p class="muted"><a href="../index.html">出題總則</a>｜<a href="../改版紀錄.md">改版紀錄</a>｜<a href="https://github.com/PETROCK4399/claude-rerun-pack">GitHub</a></p>
+</main></body></html>
+'''
+open(os.path.join(P, "index.html"), "w").write(page); print("寫入 packs/index.html，", len(cards), "科")
