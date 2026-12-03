@@ -155,6 +155,7 @@
     "@": "@離開草叢",
     "總呼叫": "@離開草叢",
     "機制": [
+     "!*:seed coat|integument|storage tissue|種皮",
      "*:fruit wall|果皮|germination|seedling|hooked"
     ],
     "互動": {

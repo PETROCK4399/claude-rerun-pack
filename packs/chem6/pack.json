@@ -76,7 +76,7 @@
     "動作": "走省力的那條路；兩條路的 ΔE 一樣，出力不一樣",
     "@": "@推車",
     "機制": [
-     "*:two different paths|second path|第二條路徑|兩條路|動能|kinetic|cart|m/s",
+     "*:two different paths|second path|第二條路徑|兩條路|動能|kinetic|cart|m/s|Both paths|same states|路徑 B",
      "6A"
     ],
     "總呼叫": "@進機車行",
@@ -123,6 +123,7 @@
     "備註": "Q26（Na 與 Cl₂ 生成 NaCl）在機車行裡找不到位置，最牽強",
     "@": "@程式",
     "機制": [
+     "!*:model steps|target is|中間物",
      "*:赫斯|Hess|循環|cycle|反轉|reversal",
      "6E"
     ],
@@ -255,6 +256,7 @@
     "備註": "瓦斯爐假設接天然氣，主成分 CH₄",
     "@": "@選燃料",
     "機制": [
+     "!*:fuel burns|benzoic|苯甲酸",
      "*:燃料|fuel|燃燒|burn|CH₄|ethanol|glucose|acetylene|butane",
      "6G",
      "6D"
@@ -281,6 +283,7 @@
     "動作": "打完氣等氣嘴冷了再量胎壓（壓縮做功會發熱）",
     "@": "@打氣",
     "機制": [
+     "!*:adiabatic|vacuum|絕熱|真空",
      "*:功|work|體積|volume|外壓|expand|compress",
      "6B"
     ],

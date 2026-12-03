@@ -51,19 +51,24 @@ def face(subj, it):
     return ""
 
 def map_paper(sc, items, subj, zones=None):
-    """回傳 {站: [題號]} 與沒有站的題。機制寫法：'F10'、'6B'，或 '*:字|字'（題幹或讀法含其中一字）。先比含字的，再比面。"""
+    """回傳 {站: [題號]} 與沒有站的題。機制寫法：'F10'、'6B'，或 '*:字|字'（題幹或讀法含其中一字）；'!*:字|字' 是優先規則，最先比。先比優先規則，再比含字的，最後比面。"""
     out = {st["站"]: [] for st in sc["站"]}; miss = []
     for it in items:
         q = f"Q{it['n']:02d}" if isinstance(it["n"], int) else str(it["n"])
         text = f"{it.get('題', '')} {it.get('讀', '')}"; f = face(subj, it) or next((z['id'] for z in (zones or []) if it['n'] in z.get('qs', [])), ''); hit = None
-        for st in sc["站"]:
+        for st in sc["站"]:                                     # 先比「!」優先規則：專門搶回會被前面的站先吃掉的題
             for m in st.get("機制", []):
+                if m.startswith("!") and any(w and w in text for w in m[1:].split(":", 1)[1].split("|")): hit = st["站"]; break
+            if hit: break
+        for st in ([] if hit else sc["站"]):
+            for m in st.get("機制", []):
+                if m.startswith("!"): continue
                 if ":" in m:
                     fc, kws = m.split(":", 1)
                     if fc in ("*", f) and any(w and w in text for w in kws.split("|")): hit = st["站"]; break
             if hit: break
         if not hit:
-            hit = next((st["站"] for st in sc["站"] for m in st.get("機制", []) if ":" not in m and m == f), None)
+            hit = next((st["站"] for st in sc["站"] for m in st.get("機制", []) if ":" not in m and not m.startswith("!") and m == f), None)
         (out[hit].append(q) if hit else miss.append(q))
     return out, miss
 
