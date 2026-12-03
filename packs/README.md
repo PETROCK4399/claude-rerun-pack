@@ -4,6 +4,8 @@
 
 原有兩包：[突變引擎 DLC｜七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh)、[普生四卷圖文](../index.html)。以下每科一包：pack.json 記母版、回跑虛擬碼、機會產量；卷/ 由驗收流程自動堆入。
 
+卷冊、最小場景跟著段考換、@ 紀錄與 AI 樣本的規則：見[卷冊與場景規則](卷冊與場景規則.md)。
+
 ## 普生｜[普生四卷圖文回跑包](bio/README.md)｜已檢閱
 
 母版：[P1](../subjects/bio/templates/bio_template_P1.pdf)、[TTa](../subjects/bio/templates/bio_template_TTa.pdf)、[TSn](../subjects/bio/templates/bio_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7｜最小場景：9 站
