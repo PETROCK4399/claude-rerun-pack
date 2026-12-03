@@ -41,6 +41,7 @@ try:
     _M, _code, _miss, _orph = build()
     top = (f'<section><h2>總呼叫</h2><p class="muted">三科最新一卷排進同一個早上的 @ 決策點；各科最小場景是掛在這些 @ 底下的子模組。{E(_M["偏序"]["說明"])}。</p>'
            f'<details open><summary>@ 決策點與模組</summary><pre class="code">{E(_code)}</pre></details>'
+           f'<p class="tp"><a class="btn main" href="總呼叫.txt">純文字版（給 AI 讀）</a> <a class="btn" href="總呼叫.md">說明</a></p>'
            f'<p class="muted">分對話展開，一個對話只展開一個 @：{E(_M["開場句"].replace("{@}", "@停車"))}</p></section>')
 except Exception as ex:
     top = f'<p class="muted">總呼叫暫時排不出來：{E(str(ex))}</p>'
@@ -76,7 +77,7 @@ ul{{list-style:none;padding:0;margin:10px 0}} li{{padding:8px 0;border-top:1px s
 .btn.dl{{border-style:dashed}}
 .muted{{color:#666;font-size:.85rem;margin:4px 0}} .tp{{font-size:.88rem;margin:8px 0}} .tp .btn{{padding:4px 9px;margin-left:4px}}
 details{{margin-top:8px}} summary{{cursor:pointer;font-size:.9rem}}
-.code{{white-space:pre;overflow-x:auto;font:12.5px/1.55 ui-monospace,"Noto Sans Mono CJK TC",monospace;background:#f6f6f6;padding:10px;border-radius:8px}}
+.code{{white-space:pre-wrap;overflow-x:auto;font:12.5px/1.55 ui-monospace,"Noto Sans Mono CJK TC",monospace;background:#f6f6f6;padding:10px;border-radius:8px}}
 .tw{{overflow-x:auto}} table{{border-collapse:collapse;font-size:.8rem;margin:6px 0}} td,th{{border:1px solid #e4e4e4;padding:4px 6px;vertical-align:top;text-align:left}}
 </style></head><body><main>
 <h1>回跑包水龍頭</h1>

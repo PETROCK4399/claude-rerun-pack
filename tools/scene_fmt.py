@@ -4,7 +4,7 @@ def scene_code(sc):
     for st in sc["站"]:
         name = st["站"].split("：")[-1]
         qs = ", ".join(st["題"])
-        L.append(f"{st['@']}" + (f"    # ▶ {st['▶']}" if st["▶"] != "—" else "    # 程式呼叫"))
+        L.append(f"{st['@']}" + (f"    # ▶ {st['▶']}" if st["▶"] != "—" else "    # 程式呼叫") + (f"｜總呼叫 {st['總呼叫']}" if st.get("總呼叫") else ""))
         L.append(f'def {name}({qs}): return {{"動作": "{st["動作"]}"}}')
         notes = []
         if st.get("介入"): notes.append("介入：" + "、".join(st["介入"]))

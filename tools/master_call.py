@@ -52,4 +52,22 @@ if __name__ == "__main__":
           "```python", code, "```", "", "## 偏序", "", M["偏序"]["說明"] + "。", "", "## 分對話展開", "", "一個對話只展開一個 @，開場句：", "", "> " + M["開場句"].replace("{@}", "@停車"), ""]
     if miss: md += [f"**沒有站的題（寫自動改版）**：{'、'.join(miss)}", ""]
     if orphan: md += [f"**有題但沒掛進總呼叫的站**：{'、'.join(orphan)}", ""]
-    open(os.path.join(R, "packs", "總呼叫.md"), "w").write("\n".join(md)); print(code); print("沒有站：", miss, "｜沒掛進總呼叫：", orphan)
+    open(os.path.join(R, "packs", "總呼叫.md"), "w").write("\n".join(md))
+    from scene_fmt import scene_code
+    PAGES = "https://petrock4399.github.io/claude-rerun-pack/packs/"
+    T = ["回跑包｜總呼叫與最小場景（純文字版，給 AI 讀）", "",
+         "這份檔案是 AI 的讀本：一份總呼叫（三科合一的 @ 決策點），加上三科各自的最小場景（掛在總呼叫的 @ 底下的子模組）。",
+         "規則：人類在 ▶ 呼叫點呼叫 @決策點，取回動作；@程式 由程式呼叫。動作一題一句：寫本題的值讓那一站的動作多了什麼差別；寫不出差別就寫自動改版。",
+         "題目依機制對應到站（微積分看族 F1–F14，普化看知識面 6A–6G 與題幹關鍵字，普生看章與關鍵字），題號由程式依最新一卷排好。", "",
+         "== 一、總呼叫 ==", "", code, "", "偏序：" + M["偏序"]["說明"] + "。", "開場句（一個對話只展開一個 @）：" + M["開場句"], ""]
+    if miss: T += ["沒有站的題（寫自動改版）：" + "、".join(miss), ""]
+    for i, (s, nm) in enumerate((("calc", "微積分"), ("chem6", "普化 Ch6"), ("bio", "普生")), 2):
+        k = json.load(open(os.path.join(R, "packs", s, "pack.json"))); sc = k["最小場景"]
+        T += [f"== {'二三四'[i-2]}、{nm}最小場景（子模組；每站的總呼叫：" + "、".join(sorted({st.get('總呼叫', '?') for st in sc['站']})) + "）==", "",
+              scene_code(sc), "", "結果：" + sc["結果"]]
+        t, _ = latest(s)
+        if t: T.append(f"最新一卷：{t}｜題本純文字：{PAGES}{s}/%E5%8D%B7/{t}.txt")
+        if k.get("回跑包頁"): T.append(f"回跑包頁：{k['回跑包頁']}")
+        T.append("")
+    open(os.path.join(R, "packs", "總呼叫.txt"), "w").write("\n".join(T))
+    print(code); print("沒有站：", miss, "｜沒掛進總呼叫：", orphan)
