@@ -8,7 +8,7 @@
 
 [![普化 Ch6 回跑包 QR](packs/chem6/chem6_qr_strip.png)](https://claude.ai/artifact/JZmwrQjrQLkERQY6KxnTHd)
 
-[總呼叫（三科合一的 @ 決策點）](packs/總呼叫.md)（[純文字版，給 AI 讀](packs/總呼叫.txt)） · [微積分回跑包](https://claude.ai/artifact/FRCaiUEUWZkHbbDbatvjEQ) · [普化 Ch6 回跑包](https://claude.ai/artifact/JZmwrQjrQLkERQY6KxnTHd) · [普生四卷圖文](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh) · [水龍頭（拿卷）](https://petrock4399.github.io/claude-rerun-pack/packs/) · 列印用封面：[微積分](packs/calc/calc_qr_cover.png)、[普化 Ch6](packs/chem6/chem6_qr_cover.png)
+[決策考卷交接（先讀）](HANDOFF_ChatGPT.md) · [總呼叫（三科合一的 @ 決策點）](packs/總呼叫.md)（[純文字版，給 AI 讀](packs/總呼叫.txt)） · [微積分回跑包](https://claude.ai/artifact/FRCaiUEUWZkHbbDbatvjEQ) · [普化 Ch6 回跑包](https://claude.ai/artifact/JZmwrQjrQLkERQY6KxnTHd) · [普生四卷圖文](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh) · [水龍頭（拿卷）](https://petrock4399.github.io/claude-rerun-pack/packs/) · 列印用封面：[微積分](packs/calc/calc_qr_cover.png)、[普化 Ch6](packs/chem6/chem6_qr_cover.png)
 
 ---
 
