@@ -1,5 +1,17 @@
 # 回跑包｜總則（倉管手冊）
 
+## 掃碼作答｜回跑包封面
+
+掃 QR 進來的那一格就是你的任務：**作答｜ChatGPT**（預填提示，點開回跑包初次作答最新一卷）、**意外｜Claude**（傳計算紙照片，回覆意外／模組／後果）、**回跑包｜本頁**（直接打開）。
+
+[![微積分回跑包 QR](packs/calc/calc_qr_strip.png)](https://claude.ai/artifact/FRCaiUEUWZkHbbDbatvjEQ)
+
+[![普化 Ch6 回跑包 QR](packs/chem6/chem6_qr_strip.png)](https://claude.ai/artifact/JZmwrQjrQLkERQY6KxnTHd)
+
+[微積分回跑包](https://claude.ai/artifact/FRCaiUEUWZkHbbDbatvjEQ) · [普化 Ch6 回跑包](https://claude.ai/artifact/JZmwrQjrQLkERQY6KxnTHd) · [普生四卷圖文](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh) · [水龍頭（拿卷）](https://petrock4399.github.io/claude-rerun-pack/packs/) · 列印用封面：[微積分](packs/calc/calc_qr_cover.png)、[普化 Ch6](packs/chem6/chem6_qr_cover.png)
+
+---
+
 > 這個倉庫可以讓 AI 作答即出題，然後出題即作答！
 > EE 卷不是普通的考卷，而是給 AI 自我調整用的增長點。
 > 母版（Template）被設計為攜帶了四種思維模式：增長分析／樞紐分析／對立分析／序列分析。
@@ -166,11 +178,13 @@ P₂ 一律交資料、不交 PDF：普生、普化交 `data/<bio|chem6>/p2_NN.j
 
 - **▶ 呼叫點**：現實裡看得到的觸發，也就是 ③ 增長寫成題幹看得到的那個條件。
 - **0 行**：前提檢查，符合才呼叫。
-- **回傳**：值，加上**動作**（知道答案之後，下一個動作改成什麼）。答案本的 `return {...}` 可以多寫一格 `"動作": "…"`，check.py 不擋。
+- **回傳**：值，加上**動作**。動作一題一句：寫**這一題的值**讓那一站的動作多了什麼差別，不准照抄站的動作；同一站兩題的值不同，動作就要不同；寫不出差別就寫自動改版（這題沒有修飾到現實）。答案本的 `return {...}` 可以多寫一格 `"動作": "…"`，check.py 不擋。
 
 **元語言與對象語言**：區、zip、圖是元語言（寫在卷上、關於題目），照舊留在標頭，由程式保證（2.0）；題幹是對象語言，寫成現實裡看得到的情境。標頭告訴你「這兩題是一組對照」，題幹告訴你「在現實的哪一刻呼叫它」。
 
-每一包的最小場景寫在 `packs/<科>/pack.json` 的 `最小場景` 欄：`世界`、`卷`、`站`（每站：`站`、`題`、`角色`、`@`、可選 `介入`、`▶`、`動作`、可選 `備註`）、`結果`。`tools/check_pack.py` 檢查每題剛好落在一站、角色合法；`tools/build_pack.py` 把它排進該包 README 的第四節。
+題目落在哪一站，看每站的 `機制`，不看題號：微積分看族（F1–F14），普化看知識面（6A–6G）與題幹關鍵字（`*:字|字`）。`tools/scene_fmt.py` 的 `map_paper` 對任何一張卷排出對應表，回跑包頁直接印出來，AI 不用自己猜。
+
+每一包的最小場景寫在 `packs/<科>/pack.json` 的 `最小場景` 欄：`世界`、`卷`、`站`（每站：`站`、`題`、`角色`、`@`、`機制`（普生暫無）、可選 `介入`、`▶`、`動作`、可選 `備註`）、`結果`。`tools/check_pack.py` 檢查每題剛好落在一站、角色合法；`tools/build_pack.py` 把它排進該包 README 的第四節。
 
 ### 2.1　全卷（9 套共用：bio、chem6、calc × P₁、TT、TSn）
 

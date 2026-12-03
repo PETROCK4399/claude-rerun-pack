@@ -12,3 +12,50 @@ def scene_code(sc):
         if notes: L.append("    # " + "；".join(notes))
         L.append("")
     return "\n".join(L).rstrip()
+
+
+# ── 依機制對應：任何一張卷的題目落在哪一站（題號只對參考卷，別張卷照區名／族／知識面對應）──
+import os, re, sys, importlib
+_R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+_C6 = None
+def _chem6_faces():
+    global _C6
+    if _C6 is None:
+        sys.path.insert(0, os.path.join(_R, "src", "chem6"))
+        CMAP = {"P1": {"I": "6A", "II": "6F", "III": "6B", "IV": "6D", "V": "6E", "VI": "6C"},
+                "TTa": {k: k for k in ["6A", "6B", "6C", "6D", "6E", "6F", "6G"]},
+                "TSn": {"I": "6B", "II": "6C", "III": "6C", "IV": "6D", "V": "6D", "VI": "6E", "VII": "6G"}}
+        _C6 = {"P1": {"II-1": "6E", "II-2": "6D"}, "TTa": {}, "TSn": {}}
+        for tag, mod in (("P1", "p1data"), ("TTa", "ttadata"), ("TSn", "tsndata")):
+            M = importlib.import_module(mod)
+            for z in M.ZONES:
+                ids = z.get("ids") or list(range(z["qs"][0], z["qs"][1] + 1))
+                for i in ids: _C6[tag][str(i)] = CMAP[tag][z["id"]]
+    return _C6
+
+def face(subj, it):
+    if subj == "calc": return it.get("族", "")
+    if subj == "chem6":
+        m = re.match(r"(P₁|P1|TTa|TSn)\s*(?:Q)?\s*([α\w-]+?)′?$", str(it.get("母", "")).strip())
+        if not m: return ""
+        tag = {"P₁": "P1"}.get(m.group(1), m.group(1)); n = m.group(2)
+        n = n if n.startswith(("α", "II")) else str(int(n))
+        return _chem6_faces()[tag].get(n, "")
+    return ""
+
+def map_paper(sc, items, subj):
+    """回傳 {站: [題號]} 與沒有站的題。機制寫法：'F10'、'6B'，或 '*:字|字'（題幹或讀法含其中一字）。先比含字的，再比面。"""
+    out = {st["站"]: [] for st in sc["站"]}; miss = []
+    for it in items:
+        q = f"Q{it['n']:02d}" if isinstance(it["n"], int) else str(it["n"])
+        text = f"{it.get('題', '')} {it.get('讀', '')}"; f = face(subj, it); hit = None
+        for st in sc["站"]:
+            for m in st.get("機制", []):
+                if ":" in m:
+                    fc, kws = m.split(":", 1)
+                    if fc in ("*", f) and any(w and w in text for w in kws.split("|")): hit = st["站"]; break
+            if hit: break
+        if not hit:
+            hit = next((st["站"] for st in sc["站"] for m in st.get("機制", []) if ":" not in m and m == f), None)
+        (out[hit].append(q) if hit else miss.append(q))
+    return out, miss
