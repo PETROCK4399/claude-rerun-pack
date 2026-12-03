@@ -43,12 +43,12 @@ def face(subj, it):
         return _chem6_faces()[tag].get(n, "")
     return ""
 
-def map_paper(sc, items, subj):
+def map_paper(sc, items, subj, zones=None):
     """回傳 {站: [題號]} 與沒有站的題。機制寫法：'F10'、'6B'，或 '*:字|字'（題幹或讀法含其中一字）。先比含字的，再比面。"""
     out = {st["站"]: [] for st in sc["站"]}; miss = []
     for it in items:
         q = f"Q{it['n']:02d}" if isinstance(it["n"], int) else str(it["n"])
-        text = f"{it.get('題', '')} {it.get('讀', '')}"; f = face(subj, it); hit = None
+        text = f"{it.get('題', '')} {it.get('讀', '')}"; f = face(subj, it) or next((z['id'] for z in (zones or []) if it['n'] in z.get('qs', [])), ''); hit = None
         for st in sc["站"]:
             for m in st.get("機制", []):
                 if ":" in m:

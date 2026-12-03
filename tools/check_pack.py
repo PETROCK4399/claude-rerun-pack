@@ -6,6 +6,7 @@ R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); SRC = sys.argv[2
 NEED = ("科", "名", "狀態", "檢閱", "母版", "母版文字", "回跑虛擬碼", "機會產量", "卷", "自動改版")
 OK_STATE = ("待 ChatGPT 檢閱", "已檢閱", "填寫中", "完成")
 L = ["# 回跑包形式檢查", ""]; bad = 0
+_tp = os.path.join(R, "packs", "總呼叫.json"); TOP = {d["@"] for d in json.load(open(_tp))["決策點"]} if os.path.exists(_tp) else set()
 for s in sorted(os.listdir(os.path.join(R, "packs"))):
     p = os.path.join(R, "packs", s, "pack.json")
     if not os.path.exists(p): continue
@@ -37,6 +38,7 @@ for s in sorted(os.listdir(os.path.join(R, "packs"))):
             if st.get("角色") not in ("場景", "引擎"): e.append(f"最小場景 {st.get('站', '?')} 角色只能是 場景／引擎（介入題另列在 介入）")
             if (st.get("角色") == "引擎") != (st.get("@") == "@程式"): e.append(f"最小場景 {st.get('站', '?')} 引擎站用 @程式，場景站用人類的 @決策點")
             if not set(st.get("介入", [])) <= set(st.get("題", [])): e.append(f"最小場景 {st.get('站', '?')} 介入題要在本站的題裡")
+            if TOP and st.get("總呼叫") not in TOP: e.append(f"最小場景 {st.get('站', '?')} 的總呼叫要是 packs/總呼叫.json 裡的 @：{st.get('總呼叫')}")
             seen += st.get("題", [])
         if len(seen) != len(set(seen)): e.append("最小場景 有題目落在兩站")
         fj = os.path.join(R, k.get("卷", ""), f"{sc.get('卷', '')}_filled.json")

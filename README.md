@@ -8,7 +8,7 @@
 
 [![普化 Ch6 回跑包 QR](packs/chem6/chem6_qr_strip.png)](https://claude.ai/artifact/JZmwrQjrQLkERQY6KxnTHd)
 
-[微積分回跑包](https://claude.ai/artifact/FRCaiUEUWZkHbbDbatvjEQ) · [普化 Ch6 回跑包](https://claude.ai/artifact/JZmwrQjrQLkERQY6KxnTHd) · [普生四卷圖文](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh) · [水龍頭（拿卷）](https://petrock4399.github.io/claude-rerun-pack/packs/) · 列印用封面：[微積分](packs/calc/calc_qr_cover.png)、[普化 Ch6](packs/chem6/chem6_qr_cover.png)
+[總呼叫（三科合一的 @ 決策點）](packs/總呼叫.md) · [微積分回跑包](https://claude.ai/artifact/FRCaiUEUWZkHbbDbatvjEQ) · [普化 Ch6 回跑包](https://claude.ai/artifact/JZmwrQjrQLkERQY6KxnTHd) · [普生四卷圖文](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh) · [水龍頭（拿卷）](https://petrock4399.github.io/claude-rerun-pack/packs/) · 列印用封面：[微積分](packs/calc/calc_qr_cover.png)、[普化 Ch6](packs/chem6/chem6_qr_cover.png)
 
 ---
 
@@ -183,6 +183,8 @@ P₂ 一律交資料、不交 PDF：普生、普化交 `data/<bio|chem6>/p2_NN.j
 **元語言與對象語言**：區、zip、圖是元語言（寫在卷上、關於題目），照舊留在標頭，由程式保證（2.0）；題幹是對象語言，寫成現實裡看得到的情境。標頭告訴你「這兩題是一組對照」，題幹告訴你「在現實的哪一刻呼叫它」。
 
 題目落在哪一站，看每站的 `機制`，不看題號：微積分看族（F1–F14），普化看知識面（6A–6G）與題幹關鍵字（`*:字|字`）。`tools/scene_fmt.py` 的 `map_paper` 對任何一張卷排出對應表，回跑包頁直接印出來，AI 不用自己猜。
+
+**總呼叫**（`packs/總呼叫.json`、`packs/總呼叫.md`）把三科最新一卷排進同一個早上：從家門口發動機車，騎過一個路口，停在水溝邊走進草叢，再騎到機車行；之後一週換藥，明年回到原地。8 個人類 @ 決策點（@發動、@過路口、@停車、@走進草叢、@離開草叢、@進機車行、@換藥、@回原地）加上 @程式。各科的最小場景降一級，成為掛在這些 @ 底下的子模組：每一站多一欄 `總呼叫`。偏序：前五個照順序，@離開草叢 之後分成 @進機車行 與 @換藥／@回原地 兩支，不分先後；一個對話只展開一個 @。`tools/master_call.py` 依各包最新一卷自動排題號，驗收後隨水龍頭更新。
 
 每一包的最小場景寫在 `packs/<科>/pack.json` 的 `最小場景` 欄：`世界`、`卷`、`站`（每站：`站`、`題`、`角色`、`@`、`機制`（普生暫無）、可選 `介入`、`▶`、`動作`、可選 `備註`）、`結果`。`tools/check_pack.py` 檢查每題剛好落在一站、角色合法；`tools/build_pack.py` 把它排進該包 README 的第四節。
 

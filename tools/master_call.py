@@ -1,0 +1,55 @@
+# 總呼叫：把三科最新一卷的題目，排進同一個早上的 @ 決策點（packs/總呼叫.json）
+#   python3 tools/master_call.py [倉庫根目錄]   ↵ 寫 packs/總呼叫.md；印出沒對上的題
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from scene_fmt import map_paper
+R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, ".."))
+TAG = {"calc": "微", "chem6": "化", "bio": "生"}
+
+def latest(s):
+    d = os.path.join(R, "packs", s, "卷")
+    fs = [f for f in os.listdir(d) if re.search(r"_P2_\d+_filled\.json$", f)] if os.path.isdir(d) else []
+    if not fs: return None, None
+    f = max(fs, key=lambda x: int(re.search(r"_P2_(\d+)_", x).group(1)))
+    return f[:-12], json.load(open(os.path.join(d, f)))
+
+def squeeze(tag, qs):   # 連號縮成 Q35–Q42
+    out, run = [], []
+    def flush():
+        if not run: return
+        out.append(f"{tag}{run[0]}" if len(run) < 3 else f"{tag}{run[0]}–{run[-1]}");
+        if 1 < len(run) < 3: out.extend(f"{tag}{q}" for q in run[1:])
+    num = lambda q: int(q[1:]) if re.fullmatch(r"Q\d+", q) else None
+    for q in qs:
+        if run and num(q) is not None and num(run[-1]) is not None and num(q) == num(run[-1]) + 1: run.append(q); continue
+        flush(); run = [q]
+    flush(); return out
+
+def build():
+    M = json.load(open(os.path.join(R, "packs", "總呼叫.json")))
+    maps, papers, miss, orphan = {}, {}, [], []
+    for s in TAG:
+        sc = json.load(open(os.path.join(R, "packs", s, "pack.json")))["最小場景"]
+        t, d = latest(s)
+        if not d: continue
+        papers[s] = t
+        m, ms = map_paper(sc, d["items"] + d.get("nonchoice", []), s, d.get("zones"))
+        maps[s] = m; miss += [f"{TAG[s]}{q}" for q in ms]
+        used = {mod[1] for dp in M["決策點"] for mod in dp["模組"] if mod[0] == s}
+        orphan += [f"{TAG[s]}：{n}" for n, v in m.items() if v and n not in used]
+    L = [f"# 世界：{M['世界']}", "# 卷：" + "、".join(papers.values()), ""]
+    for dp in M["決策點"]:
+        L.append(f"{dp['@']}" + (f"    # ▶ {dp['▶']}" if dp["▶"] != "—" else "    # 不由人呼叫"))
+        for s, st, name, act in dp["模組"]:
+            qs = ", ".join(squeeze(TAG[s], maps.get(s, {}).get(st, [])))
+            L.append(f"def {name}({qs}): ..." if dp["@"] == "@程式" else f'def {name}({qs}): return {{"動作": "{act}"}}')
+        L.append("")
+    return M, "\n".join(L).rstrip(), miss, orphan
+
+if __name__ == "__main__":
+    M, code, miss, orphan = build()
+    md = ["# 總呼叫", "", "三科最新一卷的題目，排進同一個早上的 @ 決策點。人類在 ▶ 呼叫點呼叫 @，取回動作；@程式 由程式呼叫。各科的最小場景是掛在這些 @ 底下的子模組（見各包 pack.json 的 `總呼叫` 欄）。", "",
+          "```python", code, "```", "", "## 偏序", "", M["偏序"]["說明"] + "。", "", "## 分對話展開", "", "一個對話只展開一個 @，開場句：", "", "> " + M["開場句"].replace("{@}", "@停車"), ""]
+    if miss: md += [f"**沒有站的題（寫自動改版）**：{'、'.join(miss)}", ""]
+    if orphan: md += [f"**有題但沒掛進總呼叫的站**：{'、'.join(orphan)}", ""]
+    open(os.path.join(R, "packs", "總呼叫.md"), "w").write("\n".join(md)); print(code); print("沒有站：", miss, "｜沒掛進總呼叫：", orphan)

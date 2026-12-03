@@ -35,6 +35,15 @@ def scene(sc):
     return (f'<details><summary>最小場景｜{len(sc["站"])} 個 @ 模組</summary>'
             f'<pre class="code">{E(scene_code(sc))}</pre><p class="muted">{E(sc["結果"])}</p></details>')
 
+top = ""
+try:
+    from master_call import build
+    _M, _code, _miss, _orph = build()
+    top = (f'<section><h2>總呼叫</h2><p class="muted">三科最新一卷排進同一個早上的 @ 決策點；各科最小場景是掛在這些 @ 底下的子模組。{E(_M["偏序"]["說明"])}。</p>'
+           f'<details open><summary>@ 決策點與模組</summary><pre class="code">{E(_code)}</pre></details>'
+           f'<p class="muted">分對話展開，一個對話只展開一個 @：{E(_M["開場句"].replace("{@}", "@停車"))}</p></section>')
+except Exception as ex:
+    top = f'<p class="muted">總呼叫暫時排不出來：{E(str(ex))}</p>'
 cards = []
 for s in ORDER + sorted(set(os.listdir(P)) - set(ORDER)):
     if not os.path.isdir(os.path.join(P, s)): continue
@@ -72,7 +81,7 @@ details{{margin-top:8px}} summary{{cursor:pointer;font-size:.9rem}}
 </style></head><body><main>
 <h1>回跑包水龍頭</h1>
 <p class="muted">打開就能拿卷：每一科最上面那張是最新的；虛線按鈕直接下載。ChatGPT 交資料、Claude 驗收排版之後，這頁每小時自動更新。最後更新：{now}（台北）</p>
-{"".join(cards)}
+{top}{"".join(cards)}
 <p class="muted"><a href="../index.html">出題總則</a>｜<a href="../改版紀錄.md">改版紀錄</a>｜<a href="https://github.com/PETROCK4399/claude-rerun-pack">GitHub</a></p>
 </main></body></html>
 '''
