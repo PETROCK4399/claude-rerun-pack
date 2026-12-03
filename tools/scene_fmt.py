@@ -76,7 +76,7 @@ def scene_for_paper(sc, R, subj, stem):
     p = os.path.join(R, "packs", subj, "卷", stem + "_filled.json")
     if sc.get("卷") != stem and not os.path.exists(p): return None
     if os.path.exists(p):
-        d = _j.load(open(p)); m, miss = map_paper(sc, d["items"] + d.get("nonchoice", []), subj, d.get("zones"))
+        d = _j.load(open(p)); m, miss = map_paper(sc, d["items"] + d.get("nonchoice", []) + d.get("calc", []), subj, d.get("zones"))
     else:
         m, miss = {st["站"]: st["題"] for st in sc["站"]}, []
     out = copy.deepcopy(sc); out["卷"] = stem
