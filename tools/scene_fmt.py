@@ -59,3 +59,20 @@ def map_paper(sc, items, subj, zones=None):
             hit = next((st["站"] for st in sc["站"] for m in st.get("機制", []) if ":" not in m and m == f), None)
         (out[hit].append(q) if hit else miss.append(q))
     return out, miss
+
+
+# ── 每張卷自己的最小場景：同一組站，題號換成這張卷的 ──
+def scene_for_paper(sc, R, subj, stem):
+    import copy, json as _j
+    if sc.get("卷") == stem: return sc
+    p = os.path.join(R, "packs", subj, "卷", stem + "_filled.json")
+    if not os.path.exists(p): return None
+    d = _j.load(open(p)); m, miss = map_paper(sc, d["items"] + d.get("nonchoice", []), subj, d.get("zones"))
+    out = copy.deepcopy(sc); out["卷"] = stem
+    for st in out["站"]:
+        st["題"] = m.get(st["站"], [])
+        st.pop("介入", None)                                    # 介入題號屬於參考卷，換卷就不沿用
+        if re.search(r"Q\d", st.get("備註", "")): st.pop("備註")
+    n = sum(len(v) for v in m.values()); ne = sum(len(st["題"]) for st in out["站"] if st["角色"] == "引擎")
+    out["結果"] = f"這張卷 {n} 題落在 {sum(1 for st in out['站'] if st['題'])} 站：{n - ne} 題場景題、{ne} 題引擎題" + (f"；沒有站的題：{'、'.join(miss)}（寫自動改版）" if miss else "") + "。"
+    return out

@@ -2,7 +2,7 @@
 #   python3 tools/master_call.py [倉庫根目錄]   ↵ 寫 packs/總呼叫.md；印出沒對上的題
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from scene_fmt import map_paper
+from scene_fmt import map_paper, scene_for_paper
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, ".."))
 TAG = {"calc": "微", "chem6": "化", "bio": "生"}
 
@@ -65,15 +65,13 @@ if __name__ == "__main__":
     if miss: T += ["沒有站的題（寫自動改版）：" + "、".join(miss), ""]
     T += ["== 考卷修飾現實：每卷兩段，第一句就是結果（正解的增益：錯配的後果＝3:2），題號見下方程式碼 ==", ""]
     for s in ("calc", "chem6", "bio"):
-        p = os.path.join(R, "packs", s, "最小場景_敘述.txt")
-        if not os.path.exists(p): continue
-        txt = open(p).read().strip(); t, _ = latest(s)
-        if t and t not in txt.split("\n", 1)[0]: txt += f"\n（這段敘述寫的是舊卷；最新一卷是 {t}，待重寫）"
-        T += [txt, ""]
+        t, _ = latest(s)
+        p = os.path.join(R, "packs", s, "卷", f"{t}_修飾現實.txt") if t else ""
+        T += [open(p).read().strip() if p and os.path.exists(p) else f"{s}：最新一卷 {t} 的考卷修飾現實待寫", ""]
     for i, (s, nm) in enumerate((("calc", "微積分"), ("chem6", "普化 Ch6"), ("bio", "普生")), 2):  # 程式碼版
         k = json.load(open(os.path.join(R, "packs", s, "pack.json"))); sc = k["最小場景"]
         T += [f"== {'二三四'[i-2]}、{nm}最小場景（子模組；每站的總呼叫：" + "、".join(sorted({st.get('總呼叫', '?') for st in sc['站']})) + "）==", "",
-              scene_code(sc), "", "結果：" + sc["結果"]]
+              scene_code(scene_for_paper(sc, R, s, latest(s)[0]) or sc), "", "結果：" + (scene_for_paper(sc, R, s, latest(s)[0]) or sc)["結果"]]
         t, _ = latest(s)
         if t: T.append(f"最新一卷：{t}｜題本純文字：{PAGES}{s}/%E5%8D%B7/{t}.txt")
         if k.get("回跑包頁"): T.append(f"回跑包頁：{k['回跑包頁']}")

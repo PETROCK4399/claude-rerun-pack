@@ -21,13 +21,23 @@ def papers(s):
                     "文": f"{s}/卷/{t}.txt" if t + ".txt" in fs else None})
     return out
 
-def row(p, first):
+def row(p, first, s=None, k=None):
     dl = lambda path, label: f'<a class="btn dl" href="{U(path)}" download="{E(os.path.basename(path))}">下載{label}</a>'
     links = [f'<a class="btn{" main" if first else ""}" href="{U(p["卷"])}">考卷 PDF</a>', dl(p["卷"], "考卷")]
     if p["答"]: links += [f'<a class="btn" href="{U(p["答"])}">答案</a>', dl(p["答"], "答案")]
     if p["文"]: links.append(f'<a class="btn" href="{U(p["文"])}">純文字</a>')
     if p["母"]: links.append(f'<a class="btn" href="{U(p["母"])}">填好的母版</a>')
-    return f'<li><div class="nm">{E(p["名"])}</div><div class="ls">{"".join(links)}</div></li>'
+    extra = ""
+    if s and isinstance((k or {}).get("最小場景"), dict):
+        from scene_fmt import scene_for_paper, scene_code
+        sp = scene_for_paper(k["最小場景"], R, s, p["名"])
+        if sp:
+            extra += (f'<details><summary>最小場景｜這張卷｜{len(sp["站"])} 個 @ 模組</summary>'
+                      f'<pre class="code">{E(scene_code(sp))}</pre><p class="muted">{E(sp["結果"])}</p></details>')
+        fx = os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt")
+        extra += (f'<div class="ls"><a class="btn" href="{U(s + "/卷/" + p["名"] + "_修飾現實.txt")}">考卷修飾現實（這張卷）</a></div>' if os.path.exists(fx)
+                  else '<p class="muted">考卷修飾現實（這張卷）：待寫</p>')
+    return f'<li><div class="nm">{E(p["名"])}</div><div class="ls">{"".join(links)}</div>{extra}</li>'
 
 def scene(sc):
     if not isinstance(sc, dict): return '<p class="muted">最小場景：待填</p>'
@@ -51,15 +61,14 @@ for s in ORDER + sorted(set(os.listdir(P)) - set(ORDER)):
     pj = os.path.join(P, s, "pack.json"); k = json.load(open(pj)) if os.path.exists(pj) else {}
     ps = papers(s)
     if not ps and not k: continue
-    head = f'<h2>{E(NAME.get(s, s))}</h2><p class="hint">做題前，先展開下方的「最小場景」讀一遍。</p><p class="muted">{E(k.get("名", ""))}{"｜" + E(k["狀態"]) if k.get("狀態") else ""}</p>'
-    lst = "".join(row(p, i == 0) for i, p in enumerate(ps[:3]))
-    more = "".join(row(p, False) for p in ps[3:])
+    head = f'<h2>{E(NAME.get(s, s))}</h2><p class="hint">做題前，先展開那張卷下方的「最小場景」讀一遍。</p><p class="muted">{E(k.get("名", ""))}{"｜" + E(k["狀態"]) if k.get("狀態") else ""}</p>'
+    lst = "".join(row(p, i == 0, s, k) for i, p in enumerate(ps[:3]))
+    more = "".join(row(p, False, s, k) for p in ps[3:])
     more = f'<details><summary>更早的卷（{len(ps) - 3}）</summary><ul>{more}</ul></details>' if more else ""
     tpl = "".join(f'<a class="btn" href="{U("../" + m["檔"])}" download>{E(m["id"])}</a>' for m in k.get("母版", []))
     tpl = f'<p class="tp">母版：{tpl}</p>' if tpl else ""
     if k.get("回跑包頁"): tpl += f'<p class="tp">回跑包（點開作答）：<a class="btn main" href="{E(k["回跑包頁"])}">打開回跑包</a>' + (f' <a class="btn dl" href="{U(s + "/" + os.path.basename(k["QR封面"]))}" download>QR 封面</a>' if k.get("QR封面") else "") + '</p>'
-    if os.path.exists(os.path.join(P, s, "最小場景_敘述.txt")): tpl += f'<p class="tp"><a class="btn" href="{U(s + "/最小場景_敘述.txt")}">考卷修飾現實（正解增益與錯配後果）</a></p>'
-    cards.append(f'<section>{head}<ul>{lst or "<li class=muted>還沒有卷</li>"}</ul>{more}{tpl}{scene(k.get("最小場景"))}'
+    cards.append(f'<section>{head}<ul>{lst or "<li class=muted>還沒有卷</li>"}</ul>{more}{tpl}'
                  f'<p class="muted"><a href="{U(s + "/README.md")}">這一包的說明</a></p></section>')
 
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
@@ -83,7 +92,7 @@ details{{margin-top:8px}} summary{{cursor:pointer;font-size:.9rem}}
 .tw{{overflow-x:auto}} table{{border-collapse:collapse;font-size:.8rem;margin:6px 0}} td,th{{border:1px solid #e4e4e4;padding:4px 6px;vertical-align:top;text-align:left}}
 </style></head><body><main>
 <h1>回跑包水龍頭</h1>
-<p class="hint"><b>做題前，先展開並閱讀最小場景</b>：先讀最上面的總呼叫，再展開該科卡片下方的「最小場景」，知道每一題在現實裡由哪個 @ 呼叫，再開始作答。</p>
+<p class="hint"><b>做題前，先展開並閱讀最小場景</b>：先讀最上面的總呼叫，再展開那張卷下方的「最小場景」，知道每一題在現實裡由哪個 @ 呼叫，再開始作答。</p>
 <p class="muted">打開就能拿卷：每一科最上面那張是最新的；虛線按鈕直接下載。ChatGPT 交資料、Claude 驗收排版之後，這頁每小時自動更新。最後更新：{now}（台北）</p>
 {top}{"".join(cards)}
 <p class="muted"><a href="../index.html">出題總則</a>｜<a href="../改版紀錄.md">改版紀錄</a>｜<a href="https://github.com/PETROCK4399/claude-rerun-pack">GitHub</a></p>
