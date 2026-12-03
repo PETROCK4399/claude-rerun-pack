@@ -1,0 +1,95 @@
+普化 Ch6 P₂（選擇 26 題＋非選 2 題）
+
+# ─── 區 I｜內能、狀態函數與功｜for q in [Q03, Q04, Q01, Q02, Q05] ───
+# for A, B in zip([Q03], [Q04])：同機制、換一個變數
+Q03 題Quiz｜At constant pressure and 300.0 K, an ideal-gas reaction absorbs 8.00 kJ of heat, and only PV work occurs. For the reaction as run, …. The internal-energy change is ___.
+@題("用 Δn(g)RT 修正後內能變化是多少？", ["Δn(g) = +1.00 mol"], "TSn α03")
+A) −2.49 kJ  B) +5.51 kJ  C) +10.49 kJ  D) +8.00 kJ
+Q04 題Quiz｜At constant pressure and 300.0 K, an ideal-gas reaction absorbs 8.00 kJ of heat, and only PV work occurs. For the reaction as run, …. The internal-energy change is ___.
+@題("用 Δn(g)RT 修正後內能變化是多少？", ["Δn(g) = −1.00 mol"], "P₁ Q04")
+A) +5.51 kJ  B) +8.00 kJ  C) +2.49 kJ  D) +10.49 kJ
+Q01 題Quiz｜A closed system takes either path from one state to the …. In path A, it absorbs 92 J of heat and does 24 J of work. In path B, it …. The work w on the system in path B is ___.
+@題("第二條路徑的系統功是多少？", ["same final state", "absorbs 40 J of heat"], "P₁ Q01")
+A) −28 J  B) +76 J  C) +28 J  D) +68 J
+Q02 題Quiz｜A cart of mass … travels at …. Its kinetic energy in joules is ___.
+@題("換成 m/s 後的動能是多少？", ["1.80 kg", "72.0 km/h"], "TTa Q02")
+A) 720 J  B) 18.0 J  C) 0.360 J  D) 4.67 × 10³ J  E) 360 J
+Q05 題Quiz｜A gas … and does 405.2 J of work against a constant external pressure of … as it expands. Its final volume is ___.
+@題("氣體做功換出 ΔV 後末體積是多少？", ["starts at 0.400 L", "0.800 atm"], "TTa Q09")
+A) 5.40 L  B) 3.60 L  C) 507 L  D) 5.00 L
+# ─── 區 II｜功、赫斯循環與熱交換｜for q in [Q08, Q09, Q06, Q07, Q10] ───
+# for A, B in zip([Q08], [Q09])：同機制、換一個變數
+Q08 題Quiz｜A hot metal sample loses heat only to …. The water warms from 22.00 °C to 26.00 °C. The heat q of the metal is ___.
+@題("由吸熱水樣算出金屬的熱量是多少？", ["120.0 g of water"], "TTa Q30")
+A) −2.01 × 10³ kJ  B) −13.0 kJ  C) +2.01 kJ  D) −2.01 kJ
+Q09 題Quiz｜A hot metal sample loses heat only to …. The water warms from 22.00 °C to 26.00 °C. The heat q of the metal is ___.
+@題("由吸熱水樣算出金屬的熱量是多少？", ["90.0 g of water"], "TSn α09")
+A) −9.78 kJ  B) +1.50 kJ  C) −1.50 × 10³ kJ  D) −1.50 kJ
+Q06 題Quiz｜A gas expands by 12.0 L at a constant external pressure of … and into a …. The work on the gas in trials I and II, in L·atm, is ___.
+@題("固定外壓與真空膨脹的系統功各是多少？", ["1.25 atm in trial I", "vacuum in trial II"], "TSn α06")
+A) (0, −15.0)  B) (+15.0, 0)  C) (−15.0, 0)  D) (−15.0, −15.0)
+Q07 題Quiz｜The enthalpy change A to B is +35.0 kJ and B to C is −80.0 kJ. A final step …. The enthalpy change for that final step is ___.
+@題("閉合循環最後一步的反應焓是多少？", ["returns to state A"], "P₁ Q07")
+A) −45.0 kJ  B) +115.0 kJ  C) +45.0 kJ  D) 0.0 kJ
+Q10 題Quiz｜The reaction 2Mg(s) + O₂(g) → 2MgO(s) … from elements in their standard states. Its ΔH° as written is −1203.2 kJ. The standard enthalpy of formation of MgO(s) is ___.
+@題("生成一莫耳 MgO 的標準生成焓是多少？", ["forms two moles of MgO"], "P₁ Q10")
+A) +601.6 kJ/mol  B) −1203.2 kJ/mol  C) −2406.4 kJ/mol  D) −601.6 kJ/mol
+# ─── 區 III｜量熱與壓力體積功｜for q in [Q14, Q15, Q11, Q12, Q13] ───
+# 圖：縱軸 P_ext (atm)｜橫軸 V₁ = 3.00 L、V₂ = 7.00 L
+# for A, B in zip([Q14], [Q15])：同機制、換一個變數
+Q14 題Quiz｜A bomb calorimeter contains 500.0 g of water and the empty calorimeter has a heat capacity of 0.120 kJ/°C. During combustion, their common temperature …. The magnitude of heat released by the sample is ___.
+@題("水與空量熱計合計吸收多少熱量？", ["rises by 4.00 °C"], "TTa Q44")
+A) 0.480 kJ  B) −8.84 kJ  C) 8.36 kJ  D) 8.84 kJ
+Q15 題Quiz｜A bomb calorimeter contains 500.0 g of water and the empty calorimeter has a heat capacity of 0.120 kJ/°C. During combustion, their common temperature …. The magnitude of heat released by the sample is ___.
+@題("水與空量熱計合計吸收多少熱量？", ["rises by 6.00 °C"], "TSn α15")
+A) −13.3 kJ  B) 12.5 kJ  C) 0.720 kJ  D) 13.3 kJ
+Q11 題Quiz｜In an insulated vessel, … is mixed with …. The water reaches a common final temperature of ___.
+@題("兩份水完全混合的平衡溫度是多少？", ["60.0 g of water at 290.0 K", "40.0 g at 320.0 K"], "TTa Q34")
+A) 302.0 K  B) 308.0 K  C) 12.0 K  D) 305.0 K
+Q12 題Quiz｜At 1 atm, … starts at 25.0 °C and absorbs …. The final temperature and phase are ___.
+@題("水只升溫還是會進入汽化？末態是多少？", ["40.0 g of liquid water", "8.36 kJ"], "TSn α12")
+A) 75.0 °C, liquid  B) 100 °C, partly vaporized  C) 50.0 °C, liquid  D) 25.05 °C, liquid
+Q13 題Quiz｜In the figure of P_ext (atm), the gas expands … along the plotted path. The work on the gas in joules is ___.
+@題("讀出外壓與體積差後，系統功是多少？", ["from V₁ to V₂"], "P₁ Q13")
+A) +8.10 × 10² J  B) −8.10 × 10² J  C) −8.00 J  D) −1.42 × 10³ J
+# ─── 區 IV｜反應熱與生成焓｜for q in [Q17, Q18, Q16, Q19] ───
+# for A, B in zip([Q17], [Q18])：同機制、換一個變數
+Q17 題Quiz｜Complete combustion releases 1.37 × 10³ kJ/mol of ethanol and 891 kJ/mol of methane. When 0.300 mol of … is burned completely, the heat released is ___.
+@題("這份燃料完全燃燒所放出的熱量是多少？", ["the ethanol sample"], "TTa Q47")
+A) 411 kJ  B) −411 kJ  C) 1370 kJ  D) 267 kJ
+Q18 題Quiz｜Complete combustion releases 1.37 × 10³ kJ/mol of ethanol and 891 kJ/mol of methane. When 0.300 mol of … is burned completely, the heat released is ___.
+@題("這份燃料完全燃燒所放出的熱量是多少？", ["the methane sample"], "TSn α18")
+A) 891 kJ  B) 411 kJ  C) 267 kJ  D) −267 kJ
+Q16 題Quiz｜In an insulated coffee-cup calorimeter, … reacts with 40.0 mL of 0.750 M NaOH. The 80.0 g solution …; take its specific heat as that of water. The enthalpy change per mole of water formed is ___.
+@題("每生成一莫耳水的反應焓是多少？", ["40.0 mL of 0.750 M HCl", "warms by 5.00 °C"], "P₁ Q16")
+A) +55.7 kJ/mol  B) −55.7 kJ/mol  C) −1.67 kJ/mol  D) −27.9 kJ/mol
+Q19 題Quiz｜At standard conditions, … → CO₂(g) + 2H₂O(l). The ΔH°f values in kJ/mol are CH₄(g) −74.8, CO₂(g) −393.5, and …. The reaction ΔH° as written is ___.
+@題("生成焓依係數加總後反應 ΔH° 是多少？", ["CH₄(g) + 2O₂(g)", "H₂O(l) −285.8"], "P₁ Q19")
+A) +890.3 kJ  B) −890.3 kJ  C) −604.5 kJ  D) −1039.9 kJ
+# ─── 區 V｜反應進行量、燃料與赫斯定律｜for q in [Q20, Q21, Q22, Q23, Q24] ───
+# for A, B in zip([Q20], [Q21])：同機制、換一個變數
+Q20 題Quiz｜Reaction A releases 111.6 kJ per 2 mol of KOH consumed. Reaction B releases 822 kJ per 2 mol of Na consumed. Other reactants are in excess. When 0.0200 mol of the … is consumed, the heat released is ___.
+@題("換成反應進行量後放出的熱量是多少？", ["reactant listed for reaction A"], "TTa Q53")
+A) 2.23 kJ  B) −1.12 kJ  C) 1.12 kJ  D) 8.22 kJ
+Q21 題Quiz｜Reaction A releases 111.6 kJ per 2 mol of KOH consumed. Reaction B releases 822 kJ per 2 mol of Na consumed. Other reactants are in excess. When 0.0200 mol of the … is consumed, the heat released is ___.
+@題("換成反應進行量後放出的熱量是多少？", ["reactant listed for reaction B"], "TSn α21")
+A) −8.22 kJ  B) 1.12 kJ  C) 8.22 kJ  D) 16.4 kJ
+Q22 題Quiz｜Burning … in a bomb calorimeter of total heat capacity 7.50 kJ/°C …. The sample's internal-energy change per gram is ___.
+@題("在定容下每克樣品的 ΔE 是多少？", ["0.600 g of a sample", "raises its temperature by 2.40 °C"], "P₁ Q22")
+A) +30.0 kJ/g  B) −30.0 kJ/g  C) −18.0 kJ/g  D) −10.8 kJ/g
+Q23 題Quiz｜… contain gaseous acetylene or gaseous butane. They release 48.0 kJ/g and 50.0 kJ/g respectively; their molar masses are 26.0 and 58.0 g/mol. The ratio of heat released, …, is ___.
+@題("等體積時兩種燃料放熱的比值是多少？", ["Equal volumes at the same temperature and pressure", "acetylene to butane"], "TTa Q95")
+A) 0.430  B) 2.32  C) 0.448  D) 0.960
+Q24 題Quiz｜For the steps 2A + B → C, ΔH = −40.0 kJ; …; D → 2F is −15.0 kJ. The enthalpy change for … is ___.
+@題("赫斯組合需要反轉幾倍？最後 ΔH 是多少？", ["C → D + E is +30.0 kJ", "2E + 4F → 4A + 2B"], "TSn α24")
+A) +170.0 kJ  B) +25.0 kJ  C) +50.0 kJ  D) −50.0 kJ
+# ─── 區 VI｜熱化學方程式的莫耳基準｜for q in [Q25, Q26] ───
+# for A, B in zip([Q25], [Q26])：同機制、換一個變數
+Q25 題Quiz｜Two thermochemical equations each consume two moles of the named reactant: (H) 2H₂ + O₂ → 2H₂O, ΔH = −572.0 kJ; (F) 2ClF + 2F₂ → 2ClF₃, ΔH = −217.4 kJ. For …, the enthalpy change per mole of the named reactant is ___.
+@題("換成每莫耳指定反應物的焓變是多少？", ["equation H"], "P₁ Q25")
+A) −286.0 kJ/mol  B) −572.0 kJ/mol  C) +286.0 kJ/mol  D) −108.7 kJ/mol
+Q26 題Quiz｜Two thermochemical equations each consume two moles of the named reactant: (H) 2H₂ + O₂ → 2H₂O, ΔH = −572.0 kJ; (F) 2ClF + 2F₂ → 2ClF₃, ΔH = −217.4 kJ. For …, the enthalpy change per mole of the named reactant is ___.
+@題("換成每莫耳指定反應物的焓變是多少？", ["equation F"], "TTa Q63")
+A) +108.7 kJ/mol  B) −286.0 kJ/mol  C) −108.7 kJ/mol  D) −217.4 kJ/mol
+II-1 題Quiz｜Use Hess's law to find ΔH for 4C(s) + 2H₂(g) → 2C₂H₂(g). Given (1) C₂H₂(g) + 5/2 O₂(g) → 2CO₂(g) + H₂O(l), ΔH = −1299.6 kJ; (2) C(s) + O₂(g) → CO₂(g), ΔH = −393.5 kJ; (3) H₂(g) + 1/2 O₂(g) → H₂O(l), ΔH = −285.8 kJ. Show the reversal and multiples. ΔH = ___.
+II-2 題Quiz｜In an insulated coffee-cup calorimeter, 0.200 g of magnesium (24.31 g/mol) reacts fully with excess HCl. A 100.0 g solution warms from 22.00 °C to 31.20 °C. Use c = 4.18 J/g·°C and neglect the cup's heat capacity. Show the heat absorbed by the solution and the amount of Mg. The reaction enthalpy per mole of Mg is ___.

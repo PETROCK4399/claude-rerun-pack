@@ -1,0 +1,1762 @@
+{
+  "title": "普生期末 P₂ 七章卷（50 題）",
+  "sub": "母版 P₁／TTa／TSn；七章 50 題；正解字母照實考作答串（Trace Aligned）。作答只寫在計算紙：讀法 ≙ 值。",
+  "zones": [
+    {
+      "id": "Ch9",
+      "名": "細胞訊息傳遞",
+      "qs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "zip": [
+        [
+          5,
+          6
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "Ch12",
+      "名": "細胞週期",
+      "qs": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "zip": [
+        [
+          13,
+          14
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "Ch13",
+      "名": "減數分裂與生活史",
+      "qs": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "zip": [
+        [
+          15,
+          17
+        ]
+      ],
+      "圖": {
+        "y": "number per cell",
+        "x": [
+          "G1",
+          "after S",
+          "after meiosis I",
+          "after meiosis II"
+        ],
+        "series": [
+          {
+            "name": "chromosomes",
+            "v": [
+              8,
+              8,
+              4,
+              4
+            ]
+          },
+          {
+            "name": "chromatids",
+            "v": [
+              8,
+              16,
+              8,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Ch14",
+      "名": "孟德爾遺傳",
+      "qs": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "zip": [
+        [
+          21,
+          23
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "Ch15",
+      "名": "遺傳的染色體基礎",
+      "qs": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "zip": [
+        [
+          30,
+          31
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "Ch29",
+      "名": "植物多樣性 I",
+      "qs": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "zip": [
+        [
+          41,
+          42
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "Ch30",
+      "名": "植物多樣性 II",
+      "qs": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "zip": [
+        [
+          46,
+          47
+        ]
+      ],
+      "圖": null
+    }
+  ],
+  "items": [
+    {
+      "n": 1,
+      "母": "P₁ Q01",
+      "讀": "哪一種改變直接限制細胞辨認訊號？",
+      "錨": [
+        "lacks the hormone receptor"
+      ],
+      "題": "A peptide hormone circulates to both tissues. A liver cell lacks the hormone receptor, although a nearby muscle cell still expresses it. The first step the liver cell cannot carry out for this hormone is ___.",
+      "選": [
+        "signal reception",
+        "secretion by the endocrine cells",
+        "transport of the hormone in blood",
+        "phosphorylation of a nuclear target by the receptor"
+      ],
+      "答": "A",
+      "推": "訊號可以抵達，但肝細胞缺少特異性受體，接收在胞外訊號傳入之前就中斷。",
+      "錯選項": {
+        "B": {
+          "⚑": "對象錯",
+          "由": "分泌發生在釋放激素的內分泌細胞"
+        },
+        "C": {
+          "⚑": "層級錯",
+          "由": "激素仍可經血液抵達兩種組織"
+        },
+        "D": {
+          "⚑": "鄰節",
+          "由": "要先接收訊號才談得到下游反應"
+        }
+      }
+    },
+    {
+      "n": 2,
+      "母": "TTa Q02",
+      "讀": "停止刺激後 G 蛋白的活化會持續多久？",
+      "錨": [
+        "hydrolyzes bound GTP slowly"
+      ],
+      "題": "A receptor stimulates its G protein briefly and is then switched off. The mutant G protein hydrolyzes bound GTP slowly. Compared with the normal G protein, the mutant remains active for ___.",
+      "選": [
+        "the same time because receptor shutoff removes all bound GTP immediately",
+        "no time because the mutant cannot bind the stimulating hormone",
+        "a longer time",
+        "a shorter time because GDP accumulates faster"
+      ],
+      "答": "C",
+      "推": "GTP 水解才讓 G 蛋白回到 GDP 結合的失活狀態。",
+      "錯選項": {
+        "A": {
+          "⚑": "鄰節",
+          "由": "受體關閉停止新活化，已結合的 GTP 仍須水解"
+        },
+        "B": {
+          "⚑": "對象錯",
+          "由": "刺激激素結合受體，題幹修改的是 G 蛋白的水解"
+        },
+        "D": {
+          "⚑": "方向倒",
+          "由": "水解速率變慢，GDP 不會累積得更快"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "母": "TSn Q03",
+      "讀": "每個受體最終會磷酸化幾個標靶？",
+      "錨": [
+        "3 adenylyl cyclase molecules",
+        "4 targets"
+      ],
+      "題": "In a simplified signaling model, one active receptor turns on 3 adenylyl cyclase molecules. Each cyclase makes 20 cAMP molecules, each cAMP counts as one activated kinase in this model, and each kinase phosphorylates 4 targets. The number of phosphorylated targets per receptor is ___.",
+      "選": [
+        "27",
+        "12",
+        "60",
+        "80",
+        "240"
+      ],
+      "答": "E",
+      "推": "沿題定放大鏈相乘，3 × 20 × 4 = 240。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "三站的放大倍數相乘，不能把 3、20、4 相加"
+        },
+        "B": {
+          "⚑": "鄰節",
+          "由": "跳過每個 cyclase 所產生的 20 個 cAMP"
+        },
+        "C": {
+          "⚑": "鄰節",
+          "由": "算到 cAMP 或激酶便停止，漏掉最後一次放大"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "只用一個 cyclase 的產量，漏掉受體共啟動三個"
+        }
+      }
+    },
+    {
+      "n": 4,
+      "母": "P₁ Q04",
+      "讀": "下游轉錄因子會不會被活化？",
+      "錨": [
+        "K2 cannot phosphorylate"
+      ],
+      "題": "K1 activates K2, and K2 is the only kinase that activates a certain transcription factor. K1 is active, but mutant K2 cannot phosphorylate the factor. The factor therefore ___.",
+      "選": [
+        "is activated directly by K1",
+        "activates K2 by reversing the pathway",
+        "stays inactive",
+        "replaces the membrane receptor"
+      ],
+      "答": "C",
+      "推": "上游 K1 正常，直接催化標靶活化的 K2 卻無法完成磷酸化。",
+      "錯選項": {
+        "A": {
+          "⚑": "鄰節",
+          "由": "題幹指定 K2 是唯一能活化該因子的激酶"
+        },
+        "B": {
+          "⚑": "方向倒",
+          "由": "活化順序由 K2 到轉錄因子"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "轉錄因子與受體的角色不同"
+        }
+      }
+    },
+    {
+      "n": 5,
+      "母": "TTa Q05",
+      "讀": "哪一個終止訊號的步驟直接受阻？",
+      "錨": [
+        "cAMP phosphodiesterase"
+      ],
+      "題": "After a brief signal ends, a cell normally degrades cAMP and removes phosphate from its active relay protein. A drug selectively inhibits cAMP phosphodiesterase. The termination step directly slowed by the drug is ___.",
+      "選": [
+        "hydrolysis of cAMP",
+        "synthesis of cAMP by adenylyl cyclase",
+        "binding of the extracellular ligand to its receptor",
+        "dephosphorylation of the relay protein"
+      ],
+      "答": "A",
+      "推": "磷酸二酯酶水解 cAMP，直接抑制該酶會使 cAMP 的移除減慢。",
+      "錯選項": {
+        "B": {
+          "⚑": "方向倒",
+          "由": "環化酶生成 cAMP，磷酸二酯酶降解 cAMP"
+        },
+        "C": {
+          "⚑": "鄰節",
+          "由": "那是上游接收，而且題意是刺激停止之後"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "這是磷酸酶直接催化的步驟"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "母": "TSn Q06",
+      "讀": "哪一個終止訊號的步驟直接受阻？",
+      "錨": [
+        "the relay-protein phosphatase"
+      ],
+      "題": "After a brief signal ends, a cell normally degrades cAMP and removes phosphate from its active relay protein. A drug selectively inhibits the relay-protein phosphatase. The termination step directly slowed by the drug is ___.",
+      "選": [
+        "release of the original ligand from its source cell",
+        "dephosphorylation of the relay protein",
+        "hydrolysis of cAMP",
+        "addition of phosphate by the relay-protein kinase"
+      ],
+      "答": "B",
+      "推": "磷酸酶移去 relay protein 上的磷酸基。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "藥物作用在接收細胞內部的 relay protein"
+        },
+        "C": {
+          "⚑": "對象錯",
+          "由": "cAMP 的水解直接依賴磷酸二酯酶"
+        },
+        "D": {
+          "⚑": "方向倒",
+          "由": "被抑制的是移除磷酸基，非加上磷酸基"
+        }
+      }
+    },
+    {
+      "n": 7,
+      "母": "P₁ Q07",
+      "讀": "磷酸化偏高後酵素的活性如何？",
+      "錨": [
+        "active in its phosphorylated form",
+        "phosphatase is inhibited"
+      ],
+      "題": "A target enzyme is active in its phosphorylated form. Its kinase still works while its phosphatase is inhibited. The target enzyme will tend to be ___.",
+      "選": [
+        "dephosphorylated and inactive",
+        "phosphorylated and inactive",
+        "phosphorylated and active",
+        "an extracellular signaling ligand"
+      ],
+      "答": "C",
+      "推": "激酶仍加磷酸，磷酸酶停工，題幹規定帶磷酸的型態為活化型。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向倒",
+          "由": "抑制去磷酸化不會使去磷酸態增加"
+        },
+        "B": {
+          "⚑": "對象錯",
+          "由": "忽略本題明定該 target 的磷酸化態有活性"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "細胞內酵素不因帶磷酸而變成胞外配體"
+        }
+      }
+    },
+    {
+      "n": 8,
+      "母": "TTa Q08",
+      "讀": "這種被吞噬清除的死亡方式是什麼？",
+      "錨": [
+        "activated caspases",
+        "membrane-bound fragments"
+      ],
+      "題": "A damaged cell with activated caspases condenses its nucleus and forms membrane-bound fragments that are cleared by phagocytes. This process is ___.",
+      "選": [
+        "mitotic cytokinesis",
+        "apoptosis",
+        "differentiation into a phagocyte",
+        "uncontrolled necrotic lysis"
+      ],
+      "答": "B",
+      "推": "Caspase 活化、核凝縮及膜包覆碎片共同指向有序的細胞凋亡。",
+      "錯選項": {
+        "A": {
+          "⚑": "鄰節",
+          "由": "此處沒有分裂造成的兩個子細胞"
+        },
+        "C": {
+          "⚑": "方向倒",
+          "由": "是鄰近吞噬細胞清除碎片，死亡細胞沒有轉型"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "失控破裂會外漏胞內容物"
+        }
+      }
+    },
+    {
+      "n": 9,
+      "母": "TSn Q09",
+      "讀": "以著絲點計數此時整個細胞有幾條染色體？",
+      "錨": [
+        "2n = 10",
+        "before cytokinesis"
+      ],
+      "題": "A cell of a species with 2n = 10 has entered mitotic anaphase. Sister centromeres have separated but the cell is still undivided before cytokinesis. The chromosome count in the entire cell is ___.",
+      "選": [
+        "40 chromosomes",
+        "20 chromosomes",
+        "10 chromosomes",
+        "5 chromosomes"
+      ],
+      "答": "B",
+      "推": "姐妹染色分體分離後各自計為一條，胞質尚未分裂故兩極都要算。",
+      "錯選項": {
+        "A": {
+          "⚑": "計數錯",
+          "由": "把分離後每條染色體再乘二"
+        },
+        "C": {
+          "⚑": "計數錯",
+          "由": "把已分開的姐妹仍當作一條或只數單極"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "有絲分裂沒有減半成單倍體"
+        }
+      }
+    },
+    {
+      "n": 10,
+      "母": "P₁ Q10",
+      "讀": "最直接卡住哪一個週期轉換？",
+      "錨": [
+        "fails to initiate DNA replication"
+      ],
+      "題": "A synchronized cell population completes G₁ growth but fails to initiate DNA replication after a treatment. The transition that the treatment directly prevents is ___.",
+      "選": [
+        "M to G₁",
+        "S to G₂",
+        "G₁ to M without an S phase",
+        "G₂ to M",
+        "G₁ to S"
+      ],
+      "答": "E",
+      "推": "DNA 合成在 S 期開始。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向倒",
+          "由": "細胞已完成 G₁ 生長，卡在其後"
+        },
+        "B": {
+          "⚑": "鄰節",
+          "由": "無法開始 S 與無法完成 S 是不同的檢查位置"
+        },
+        "C": {
+          "⚑": "層級錯",
+          "由": "正常週期不能跳過複製直接進入 M"
+        },
+        "D": {
+          "⚑": "鄰節",
+          "由": "這個轉換在 DNA 已複製之後"
+        }
+      }
+    },
+    {
+      "n": 11,
+      "母": "TSn Q11",
+      "讀": "失去微管組裝後直接缺少哪個分裂裝置？",
+      "錨": [
+        "no spindle microtubules assemble"
+      ],
+      "題": "In treated root-tip cells, chromosomes condense but no spindle microtubules assemble. As a result, the structure normally required to align these chromosomes at metaphase is absent. That structure is the ___.",
+      "選": [
+        "mitotic spindle",
+        "contractile actin ring",
+        "replication fork",
+        "cell plate"
+      ],
+      "答": "A",
+      "推": "中期需要有絲分裂紡錘體的微管與動粒連結。",
+      "錯選項": {
+        "B": {
+          "⚑": "對象錯",
+          "由": "收縮環和染色體排列使用的紡錘體不同"
+        },
+        "C": {
+          "⚑": "層級錯",
+          "由": "複製叉在 S 期複製 DNA"
+        },
+        "D": {
+          "⚑": "鄰節",
+          "由": "細胞板是植物胞質分裂裝置"
+        }
+      }
+    },
+    {
+      "n": 12,
+      "母": "TTa Q12",
+      "讀": "植物胞質分裂先缺少哪個結構？",
+      "錨": [
+        "Golgi vesicles cannot fuse in the center"
+      ],
+      "題": "In a dividing plant cell, chromosomes separate normally but Golgi vesicles cannot fuse in the center of the cell. The cytokinetic structure first lost is the ___.",
+      "選": [
+        "new kinetochore",
+        "cleavage furrow",
+        "cell plate",
+        "spindle midzone"
+      ],
+      "答": "C",
+      "推": "高基氏囊泡在兩子核之間聚合形成細胞板。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "動粒屬染色體裝置，並非囊泡融合的產物"
+        },
+        "B": {
+          "⚑": "對象錯",
+          "由": "動物細胞以分裂溝收縮，植物形成細胞板"
+        },
+        "D": {
+          "⚑": "鄰節",
+          "由": "本題已完成染色體分離，指的是中央囊泡融合的直接產物"
+        }
+      }
+    },
+    {
+      "n": 13,
+      "母": "P₁ Q13",
+      "讀": "哪種增殖控制能解釋觀察到的停分裂？",
+      "錨": [
+        "loss of attachment to the dish"
+      ],
+      "題": "Fibroblasts have adequate nutrients and growth factors. In a controlled experiment, the only change that stops their division is loss of attachment to the dish. This observation demonstrates ___.",
+      "選": [
+        "density-dependent inhibition",
+        "loss of growth-factor signaling",
+        "anchorage dependence",
+        "irreversible loss of the DNA replication machinery"
+      ],
+      "答": "C",
+      "推": "唯一改變是附著狀態，停分裂對應錨著依賴。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象錯",
+          "由": "題目沒改細胞間擁擠程度"
+        },
+        "B": {
+          "⚑": "層級錯",
+          "由": "有足量生長因子，唯一實驗變數是附著"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "單一停分裂現象不支持複製機構被永久破壞"
+        }
+      }
+    },
+    {
+      "n": 14,
+      "母": "TTa Q14",
+      "讀": "哪種增殖控制能解釋觀察到的停分裂？",
+      "錨": [
+        "crowding by neighboring cells while still attached"
+      ],
+      "題": "Fibroblasts have adequate nutrients and growth factors. In a controlled experiment, the only change that stops their division is crowding by neighboring cells while still attached. This observation demonstrates ___.",
+      "選": [
+        "growth-factor starvation",
+        "nondisjunction of sister chromatids",
+        "density-dependent inhibition",
+        "anchorage dependence"
+      ],
+      "答": "C",
+      "推": "維持附著與生長因子，唯一改變的是擁擠或細胞接觸。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "題幹控制因素有足量生長因子"
+        },
+        "B": {
+          "⚑": "鄰節",
+          "由": "無分裂時紡錘體異常的證據"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "細胞在兩種條件都附著"
+        }
+      }
+    },
+    {
+      "n": 15,
+      "母": "TSn Q15",
+      "讀": "如圖這個時點每細胞有幾條染色體和染色分體？",
+      "錨": [
+        "after meiosis I"
+      ],
+      "題": "In the figure of number per cell, the measurement is taken after meiosis I. The corresponding counts in one cell are ___.",
+      "選": [
+        "8 chromosomes and 8 chromatids",
+        "8 chromosomes and 16 chromatids",
+        "4 chromosomes and 4 chromatids",
+        "4 chromosomes and 8 chromatids"
+      ],
+      "答": "D",
+      "推": "圖在 meiosis I 後的兩條線為 4 與 8，同源已分離，姐妹仍相連。",
+      "錯選項": {
+        "A": {
+          "⚑": "計數錯",
+          "由": "兩數同為 8 是複製前 G1 的讀值"
+        },
+        "B": {
+          "⚑": "計數錯",
+          "由": "兩個數值是 S 期後、第一次分裂前"
+        },
+        "C": {
+          "⚑": "MI／MII 互換",
+          "由": "這是第二次分裂完成後的同細胞計數"
+        }
+      }
+    },
+    {
+      "n": 16,
+      "母": "P₁ Q16",
+      "讀": "單次交換後有幾條重組染色分體？",
+      "錨": [
+        "two sister chromatids",
+        "between A and B"
+      ],
+      "題": "An AB/ab tetrad undergoes one reciprocal exchange between two sister chromatids at a point between A and B. The number of chromatids with recombinant A–B allele combinations is ___.",
+      "選": [
+        "2",
+        "0",
+        "1",
+        "4"
+      ],
+      "答": "B",
+      "推": "姐妹原有相同的 A–B 組合，互換不會產生 Ab 或 aB。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象錯",
+          "由": "把姐妹交換讀成非姐妹交換"
+        },
+        "C": {
+          "⚑": "計數錯",
+          "由": "互惠交換不能只計其中一條，且本題沒有重組組合"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "一個交換也不會改變四條分體的所有型別"
+        }
+      }
+    },
+    {
+      "n": 17,
+      "母": "TTa Q17",
+      "讀": "如圖這個時點每細胞有幾條染色體和染色分體？",
+      "錨": [
+        "after meiosis II"
+      ],
+      "題": "In the figure of number per cell, the measurement is taken after meiosis II. The corresponding counts in one cell are ___.",
+      "選": [
+        "8 chromosomes and 16 chromatids",
+        "4 chromosomes and 4 chromatids",
+        "8 chromosomes and 4 chromatids",
+        "4 chromosomes and 8 chromatids"
+      ],
+      "答": "B",
+      "推": "MII 後姐妹已分開，每個單倍體子細胞有四條單分體染色體。",
+      "錯選項": {
+        "A": {
+          "⚑": "計數錯",
+          "由": "讀到 S 期之後、兩次分裂之前的值"
+        },
+        "C": {
+          "⚑": "計數錯",
+          "由": "不能把兩個子細胞的染色體和單一子細胞分體數混算"
+        },
+        "D": {
+          "⚑": "MI／MII 互換",
+          "由": "把減二後讀成減一後"
+        }
+      }
+    },
+    {
+      "n": 18,
+      "母": "TSn Q18",
+      "讀": "單一親本的配子能有幾種染色體組合？",
+      "錨": [
+        "five homologous pairs",
+        "ignoring crossing over"
+      ],
+      "題": "An organism has five homologous pairs that orient independently at meiosis I. Among its gametes, ignoring crossing over, the number of possible whole-chromosome combinations is ___.",
+      "選": [
+        "1024",
+        "16",
+        "25",
+        "10",
+        "32"
+      ],
+      "答": "E",
+      "推": "每對同源只有二選一，五對獨立相乘為 2⁵。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "把兩個親本配子的組合數套到單一親本"
+        },
+        "B": {
+          "⚑": "計數錯",
+          "由": "只算四對同源染色體"
+        },
+        "C": {
+          "⚑": "層級錯",
+          "由": "把同源對數當成每個親本可提供的配子種類再平方"
+        },
+        "D": {
+          "⚑": "計數錯",
+          "由": "把五個獨立二選一改作加法"
+        }
+      }
+    },
+    {
+      "n": 19,
+      "母": "P₁ Q19",
+      "讀": "無配子融合的芽體和母體基因組如何？",
+      "錨": [
+        "A diploid parent",
+        "mitotic budding"
+      ],
+      "題": "A diploid parent produces buds by mitotic budding, without mating. Ignoring mutation, the buds have ___.",
+      "選": [
+        "one haploid set after meiosis I",
+        "new paternal alleles introduced by fertilization",
+        "the same diploid nuclear chromosome sets as the parent",
+        "half of the original chromosome pairs"
+      ],
+      "答": "C",
+      "推": "有絲分裂維持既有的倍性和核基因組。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "芽體由有絲分裂形成，沒有減數分裂"
+        },
+        "B": {
+          "⚑": "多加條件",
+          "由": "題幹已排除交配和配子融合"
+        },
+        "D": {
+          "⚑": "MI／MII 互換",
+          "由": "把有絲芽生當成分開同源的一次減數分裂"
+        }
+      }
+    },
+    {
+      "n": 20,
+      "母": "TTa Q20",
+      "讀": "兩個單倍體細胞核結合後有幾套染色體？",
+      "錨": [
+        "two haploid gamete nuclei"
+      ],
+      "題": "In an animal with haploid gametes, two haploid gamete nuclei fuse before the first zygotic mitosis. The new nucleus contains ___.",
+      "選": [
+        "four chromosome sets because a zygote will replicate DNA",
+        "two chromosome sets both from the egg",
+        "one chromosome set copied from the sperm",
+        "two chromosome sets, one from each gamete"
+      ],
+      "答": "D",
+      "推": "配子核各貢獻一套，合子在複製前已有 2n。",
+      "錯選項": {
+        "A": {
+          "⚑": "多加條件",
+          "由": "複製尚未發生；即使複製也不改倍性"
+        },
+        "B": {
+          "⚑": "對象錯",
+          "由": "精核也提供一套"
+        },
+        "C": {
+          "⚑": "層級錯",
+          "由": "融合時兩親都各提供一套"
+        }
+      }
+    },
+    {
+      "n": 21,
+      "母": "TSn Q21",
+      "讀": "各座位同時得到隱性純合的機率是多少？",
+      "錨": [
+        "three independent loci"
+      ],
+      "題": "Both parents are heterozygous at each of three independent loci. The probability that their next offspring is homozygous recessive at every scored locus is ___.",
+      "選": [
+        "63/64",
+        "1/16",
+        "1/8",
+        "1/64"
+      ],
+      "答": "D",
+      "推": "每座位得隱性純合為 1/4，三個獨立事件相乘。",
+      "錯選項": {
+        "A": {
+          "⚑": "正反面互換",
+          "由": "算到至少一座位不符合"
+        },
+        "B": {
+          "⚑": "少乘一次",
+          "由": "漏第三座位的 1/4"
+        },
+        "C": {
+          "⚑": "分母沒改",
+          "由": "把每座位的 1/4 當成親方單一配子的 1/2"
+        }
+      }
+    },
+    {
+      "n": 22,
+      "母": "P₁ Q22",
+      "讀": "四名子代皆顯性的機率是多少？",
+      "錨": [
+        "Aa × aa",
+        "four independently produced offspring"
+      ],
+      "題": "In an Aa × aa testcross with complete dominance, four independently produced offspring are born. The probability that all four have the dominant phenotype is ___.",
+      "選": [
+        "1/8",
+        "15/16",
+        "1/16",
+        "1/2"
+      ],
+      "答": "C",
+      "推": "單一子代顯性的機率為 1/2，四次獨立相乘。",
+      "錯選項": {
+        "A": {
+          "⚑": "少乘一次",
+          "由": "只乘三次 1/2"
+        },
+        "B": {
+          "⚑": "正反面互換",
+          "由": "這是至少一個子代不顯性的機率"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "只算一個子代"
+        }
+      }
+    },
+    {
+      "n": 23,
+      "母": "TTa Q23",
+      "讀": "各座位同時得到隱性純合的機率是多少？",
+      "錨": [
+        "two independent loci"
+      ],
+      "題": "Both parents are heterozygous at each of two independent loci. The probability that their next offspring is homozygous recessive at every scored locus is ___.",
+      "選": [
+        "9/16",
+        "1/16",
+        "15/16",
+        "1/4"
+      ],
+      "答": "B",
+      "推": "每座位隱性純合機率為 1/4，兩座位乘積為 1/16。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象錯",
+          "由": "這是兩座位均呈顯性的機率"
+        },
+        "C": {
+          "⚑": "正反面互換",
+          "由": "算到至少一座位不符合"
+        },
+        "D": {
+          "⚑": "少乘一次",
+          "由": "只算一座位"
+        }
+      }
+    },
+    {
+      "n": 24,
+      "母": "TSn Q24",
+      "讀": "AB 型與 O 型親本生出 B 型的機率是多少？",
+      "錨": [
+        "AB parent and an O parent",
+        "blood type B"
+      ],
+      "題": "With an AB parent and an O parent, the probability that their child has blood type B is ___.",
+      "選": [
+        "1",
+        "1/4",
+        "0",
+        "1/2"
+      ],
+      "答": "D",
+      "推": "O 型必給 i，AB 型有一半配子給 Iᴮ。",
+      "錯選項": {
+        "A": {
+          "⚑": "多加條件",
+          "由": "AB 型親本也可以傳 Iᴬ"
+        },
+        "B": {
+          "⚑": "分母沒改",
+          "由": "O 型親本傳 i 的機率為 1，不能再乘 1/2"
+        },
+        "C": {
+          "⚑": "對象錯",
+          "由": "Iᴮi 可表現為 B 型"
+        }
+      }
+    },
+    {
+      "n": 25,
+      "母": "P₁ Q25",
+      "讀": "連續色階在這些條件下支持何種遺傳？",
+      "錨": [
+        "four unlinked loci",
+        "adds the same amount"
+      ],
+      "題": "At four unlinked loci, each pigment-increasing allele adds the same amount of pigment. In a controlled environment, offspring show several ordered shades. This is an example of ___.",
+      "選": [
+        "one-locus complete dominance",
+        "one gene influencing several independent traits",
+        "polygenic inheritance",
+        "inheritance restricted to the Y chromosome"
+      ],
+      "答": "C",
+      "推": "多個座位的等效作用累加，形成多種總貢獻。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "題目明示有四個座位"
+        },
+        "B": {
+          "⚑": "方向倒",
+          "由": "本題多個基因影響同一性狀"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "題目指定多個互不連鎖座位"
+        }
+      }
+    },
+    {
+      "n": 26,
+      "母": "TSn Q26",
+      "讀": "兩名帶因者的子代不受影響有多大機率？",
+      "錨": [
+        "two heterozygous carriers",
+        "unaffected"
+      ],
+      "題": "Cystic fibrosis is treated here as a fully penetrant autosomal recessive trait. For two heterozygous carriers, the probability that their next child is unaffected is ___.",
+      "選": [
+        "3/4",
+        "1/2",
+        "0",
+        "1/4"
+      ],
+      "答": "A",
+      "推": "1/4 aa 患病，AA 與 Aa 都不患病。",
+      "錯選項": {
+        "B": {
+          "⚑": "分母沒改",
+          "由": "只留 Aa，漏掉 AA"
+        },
+        "C": {
+          "⚑": "對象錯",
+          "由": "帶因者的子代不必都取得兩份疾病等位基因"
+        },
+        "D": {
+          "⚑": "正反面互換",
+          "由": "這是患病的 aa 類別"
+        }
+      }
+    },
+    {
+      "n": 27,
+      "母": "TSn Q27",
+      "讀": "家系最符合哪種顯隱性遺傳？",
+      "錨": [
+        "unaffected parents",
+        "affected daughters"
+      ],
+      "題": "Two unaffected parents have two affected daughters. Assume full penetrance and no new mutations. Among the listed single-gene models, the most consistent one is ___.",
+      "選": [
+        "autosomal recessive inheritance",
+        "X-linked dominant inheritance",
+        "X-linked recessive inheritance",
+        "autosomal dominant inheritance"
+      ],
+      "答": "A",
+      "推": "雙親可同為帶因者；父親表型正常也能有隱性純合女兒。",
+      "錯選項": {
+        "B": {
+          "⚑": "層級錯",
+          "由": "相同的完全外顯前提下雙親皆不表現"
+        },
+        "C": {
+          "⚑": "對象錯",
+          "由": "單純 X 隱性且無突變時患病女兒的父親需提供突變 X"
+        },
+        "D": {
+          "⚑": "方向倒",
+          "由": "完全外顯下，若雙親皆無病且無突變無法按顯性模型解釋"
+        }
+      }
+    },
+    {
+      "n": 28,
+      "母": "P₁ Q28",
+      "讀": "何種觀察可以定義稀有等位基因為顯性？",
+      "錨": [
+        "rare allele",
+        "heterozygous individual"
+      ],
+      "題": "A rare allele is present in a heterozygous individual. Under complete dominance, the direct evidence that this allele is dominant is that ___.",
+      "選": [
+        "more than half the population carries it",
+        "the heterozygote shows the allele's phenotype",
+        "only individuals with two copies express it",
+        "the allele occurs only in male gametes"
+      ],
+      "答": "B",
+      "推": "顯性描述雜合體的表型，與群體頻率無關。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "把個體的表型規則換成群體頻率"
+        },
+        "C": {
+          "⚑": "方向倒",
+          "由": "這符合隱性表現的一般判準"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "顯隱性不由配子性別決定"
+        }
+      }
+    },
+    {
+      "n": 29,
+      "母": "TTa Q29",
+      "讀": "未限性別的子代有多少會表現 X 聯隱性？",
+      "錨": [
+        "unaffected father",
+        "all children"
+      ],
+      "題": "A heterozygous mother and an unaffected father have children. Sons and daughters are equally likely. Among all children, the expected fraction expressing the X-linked recessive trait is ___.",
+      "選": [
+        "0",
+        "1/4",
+        "3/4",
+        "1/2"
+      ],
+      "答": "B",
+      "推": "半數為兒子，兒子中半數取得母親的帶病 X。",
+      "錯選項": {
+        "A": {
+          "⚑": "性別互換",
+          "由": "父方正常 X 保護女兒，兒子從父方拿 Y"
+        },
+        "C": {
+          "⚑": "正反面互換",
+          "由": "這是不表現性狀的比例"
+        },
+        "D": {
+          "⚑": "分母沒改",
+          "由": "只在兒子內計算，沒有換回全部子代"
+        }
+      }
+    },
+    {
+      "n": 30,
+      "母": "TSn Q30",
+      "讀": "這一對基因的重組圖距是多少？",
+      "錨": [
+        "markers A and B"
+      ],
+      "題": "Two testcrosses each yield 200 offspring. There are 20 recombinants for A–B and 30 for A–C. Using percentage recombination to estimate map distance, the distance between markers A and B is ___.",
+      "選": [
+        "5 map units",
+        "15 map units",
+        "10 map units",
+        "90 map units"
+      ],
+      "答": "C",
+      "推": "A–B 用其重組數 20 除以同一測交的 200，乘 100。",
+      "錯選項": {
+        "A": {
+          "⚑": "分母沒改",
+          "由": "把兩場測交的 400 子代合用"
+        },
+        "B": {
+          "⚑": "對象錯",
+          "由": "用到 A–C 的 30 個重組子代"
+        },
+        "D": {
+          "⚑": "正反面互換",
+          "由": "把非重組型所占比例當圖距"
+        }
+      }
+    },
+    {
+      "n": 31,
+      "母": "P₁ Q31",
+      "讀": "這一對基因的重組圖距是多少？",
+      "錨": [
+        "markers A and C"
+      ],
+      "題": "Two testcrosses each yield 200 offspring. There are 20 recombinants for A–B and 30 for A–C. Using percentage recombination to estimate map distance, the distance between markers A and C is ___.",
+      "選": [
+        "10 map units",
+        "15 map units",
+        "85 map units",
+        "7.5 map units"
+      ],
+      "答": "B",
+      "推": "A–C 的重組比例為 30/200 = 0.15。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象錯",
+          "由": "套入 A–B 的重組數"
+        },
+        "C": {
+          "⚑": "正反面互換",
+          "由": "這是 A–C 的非重組百分比"
+        },
+        "D": {
+          "⚑": "分母沒改",
+          "由": "該圖距對應單次測交的 200 子代"
+        }
+      }
+    },
+    {
+      "n": 32,
+      "母": "TTa Q32",
+      "讀": "哪個過程最直接產生不同毛色的細胞斑塊？",
+      "錨": [
+        "two X-linked coat-color alleles",
+        "adjacent patches"
+      ],
+      "題": "In a female mammal with two X-linked coat-color alleles, some adjacent patches express one allele and others the second allele. A mechanism that explains the patches is ___.",
+      "選": [
+        "replacement of one X by a Y chromosome only in dark patches",
+        "meiotic recombination in individual pigment cells",
+        "the same paternal X being silenced in every pigment cell",
+        "random X inactivation followed by clonal cell divisions"
+      ],
+      "答": "D",
+      "推": "不同早期細胞保留的活化 X 不同，子細胞延續原先活化狀態。",
+      "錯選項": {
+        "A": {
+          "⚑": "性別互換",
+          "由": "本題是女性體細胞的 X 失活，不須性染色體換成 Y"
+        },
+        "B": {
+          "⚑": "層級錯",
+          "由": "斑塊由體細胞克隆形成"
+        },
+        "C": {
+          "⚑": "多加條件",
+          "由": "同一 X 處處失活無法產生兩型斑塊"
+        }
+      }
+    },
+    {
+      "n": 33,
+      "母": "TSn Q33",
+      "讀": "減二的一個細胞不分離時四個配子各是哪一型？",
+      "錨": [
+        "one of the two meiosis-II cells"
+      ],
+      "題": "Meiosis I is normal. For a single chromosome, sister chromatids fail to separate in one of the two meiosis-II cells. The four products consist of ___.",
+      "選": [
+        "two n, one n + 1 and one n − 1",
+        "three n and one n + 1",
+        "two n + 1 and two n − 1",
+        "four n"
+      ],
+      "答": "A",
+      "推": "一個減二細胞正常生兩個 n；另一個不分離生一增一減。",
+      "錯選項": {
+        "B": {
+          "⚑": "計數錯",
+          "由": "一個配子多拿就有對應配子少拿"
+        },
+        "C": {
+          "⚑": "MI／MII 互換",
+          "由": "這組結果通常來自第一次分裂不分離"
+        },
+        "D": {
+          "⚑": "方向倒",
+          "由": "有一對姐妹送進同一核，至少兩個配子異常"
+        }
+      }
+    },
+    {
+      "n": 34,
+      "母": "P₁ Q34",
+      "讀": "同一條染色體內片段翻轉是哪種重排？",
+      "錨": [
+        "reinserts in reversed orientation"
+      ],
+      "題": "A chromosome segment breaks out and reinserts in reversed orientation at the same location, with no net loss of DNA. This rearrangement is ___.",
+      "選": [
+        "a deletion",
+        "a duplication",
+        "an inversion",
+        "a translocation to another chromosome"
+      ],
+      "答": "C",
+      "推": "同一處的片段方向反轉，沒有缺失或移到另一染色體。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向倒",
+          "由": "數量沒減少"
+        },
+        "B": {
+          "⚑": "計數錯",
+          "由": "沒有多出一份片段"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "片段回到原染色體原處"
+        }
+      }
+    },
+    {
+      "n": 35,
+      "母": "TTa Q35",
+      "讀": "哪個觀察較能支持兩類生物近緣？",
+      "錨": [
+        "cellulose-synthesizing proteins occur in rings"
+      ],
+      "題": "In the groups being compared, cellulose-synthesizing proteins occur in rings in both land plants and charophytes. This shared molecular organization supports ___.",
+      "選": [
+        "independent loss of all cell walls in both lineages",
+        "a close evolutionary relationship between the groups",
+        "identity of the two groups in all life-cycle stages",
+        "production of flowers by charophytes"
+      ],
+      "答": "B",
+      "推": "共享的特定纖維素合成複合體構型，比一般行光合作用更具辨別力。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向倒",
+          "由": "題目支持細胞壁合成機構相似"
+        },
+        "C": {
+          "⚑": "層級錯",
+          "由": "同源特徵不能延伸成整個生活史完全相同"
+        },
+        "D": {
+          "⚑": "多加條件",
+          "由": "該分子結構不能推出開花或其他種子植物特徵"
+        }
+      }
+    },
+    {
+      "n": 36,
+      "母": "TSn Q36",
+      "讀": "從水中到岸上，哪個利益和代價搭配合理？",
+      "錨": [
+        "above water",
+        "less buoyant support"
+      ],
+      "題": "A shallow-water algal relative exposes some tissue above water on a pond margin and receives less buoyant support. Compared with remaining submerged, this setting can offer ___.",
+      "選": [
+        "a seed coat before fertilization",
+        "more buoyancy and a lower risk of desiccation",
+        "permanent protection from ultraviolet radiation and unlimited water",
+        "access to unfiltered light but greater risk of desiccation"
+      ],
+      "答": "D",
+      "推": "露出水面可減少水對光的遮蔽，同時失水與支撐壓力增加。",
+      "錯選項": {
+        "A": {
+          "⚑": "鄰節",
+          "由": "轉換環境不會直接導致種子植物的構造"
+        },
+        "B": {
+          "⚑": "方向倒",
+          "由": "離水後浮力與水分保護皆下降"
+        },
+        "C": {
+          "⚑": "多加條件",
+          "由": "露出水面不提供這些保護或資源"
+        }
+      }
+    },
+    {
+      "n": 37,
+      "母": "P₁ Q37",
+      "讀": "苔蘚中哪一構造產生能游動的精子？",
+      "錨": [
+        "flagellated sperm develop"
+      ],
+      "題": "In a moss gametophyte, flagellated sperm develop before being released into a film of water. The structure that produces those sperm is the ___.",
+      "選": [
+        "antheridium",
+        "archegonium",
+        "sporangium",
+        "rhizoid"
+      ],
+      "答": "A",
+      "推": "精子器產精；頸卵器保有卵及受精後的胚。",
+      "錯選項": {
+        "B": {
+          "⚑": "對象錯",
+          "由": "它產生卵"
+        },
+        "C": {
+          "⚑": "世代互換",
+          "由": "孢子囊由孢子體形成並產孢子"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "假根固著植株，沒有產生配子的角色"
+        }
+      }
+    },
+    {
+      "n": 38,
+      "母": "TTa Q38",
+      "讀": "苔蘚的蒴與柄屬於哪一代？",
+      "錨": [
+        "capsule on a stalk attached to a leafy shoot"
+      ],
+      "題": "On a moss, a capsule on a stalk attached to a leafy shoot produces spores by meiosis. The capsule and its stalk belong to the ___.",
+      "選": [
+        "diploid sporophyte",
+        "diploid gametophyte",
+        "haploid sporophyte",
+        "haploid gametophyte"
+      ],
+      "答": "A",
+      "推": "苔蘚產孢的蒴與柄來自合子，為二倍體孢子體。",
+      "錯選項": {
+        "B": {
+          "⚑": "層級錯",
+          "由": "把倍性讀對，但世代功能弄反"
+        },
+        "C": {
+          "⚑": "倍性錯",
+          "由": "孢子是 n，產生孢子的個體是 2n"
+        },
+        "D": {
+          "⚑": "世代互換",
+          "由": "綠色葉狀植株才是配子體"
+        }
+      }
+    },
+    {
+      "n": 39,
+      "母": "TSn Q39",
+      "讀": "這兩個構造合在一起指向哪個類群？",
+      "錨": [
+        "walled spores in a sporangium",
+        "apical meristems"
+      ],
+      "題": "A specimen has walled spores in a sporangium and grows from persistent apical meristems. This combination is typical of ___.",
+      "選": [
+        "only flowering plants",
+        "charophytes that produce only dispersed zygotes",
+        "land plants",
+        "all lineages with chlorophyll a"
+      ],
+      "答": "C",
+      "推": "頂端分生組織與孢子囊產生厚壁孢子都是陸生植物的衍生特徵。",
+      "錯選項": {
+        "A": {
+          "⚑": "多加條件",
+          "由": "許多無種子陸生植物也有兩項構造"
+        },
+        "B": {
+          "⚑": "對象錯",
+          "由": "它們不具這組陸生植物特徵"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "單憑光合色素不能推出此組構造"
+        }
+      }
+    },
+    {
+      "n": 40,
+      "母": "P₁ Q40",
+      "讀": "大小兩類孢子的生產型態叫什麼？",
+      "錨": [
+        "two distinct spore types"
+      ],
+      "題": "A seedless vascular plant makes two distinct spore types that develop into male and female gametophytes, respectively. It exhibits ___.",
+      "選": [
+        "homospory",
+        "production of diploid gametophytes",
+        "heterospory",
+        "production of seeds without fertilization"
+      ],
+      "答": "C",
+      "推": "小孢子與大孢子產生不同性別的配子體，為異孢性。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象錯",
+          "由": "同孢性只有一類孢子"
+        },
+        "B": {
+          "⚑": "倍性錯",
+          "由": "孢子及其形成的配子體為 n"
+        },
+        "D": {
+          "⚑": "多加條件",
+          "由": "異孢本身不構成種子的證據"
+        }
+      }
+    },
+    {
+      "n": 41,
+      "母": "TTa Q41",
+      "讀": "這類長距離物質輸送靠哪一種維管組織？",
+      "錨": [
+        "water and dissolved minerals from the roots"
+      ],
+      "題": "In a vascular plant with both conducting tissues intact, the tissue that carries water and dissolved minerals from the roots over long distances is the ___.",
+      "選": [
+        "cuticle",
+        "xylem",
+        "pollen tube",
+        "phloem"
+      ],
+      "答": "B",
+      "推": "木質部的管胞或導管分子運送水和礦質。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級錯",
+          "由": "角質層減少失水，並非長距離通道"
+        },
+        "C": {
+          "⚑": "鄰節",
+          "由": "花粉管的功能是遞送精細胞"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "韌皮部主要運送有機同化物"
+        }
+      }
+    },
+    {
+      "n": 42,
+      "母": "TSn Q42",
+      "讀": "這類長距離物質輸送靠哪一種維管組織？",
+      "錨": [
+        "sucrose from mature leaves to growing tissues"
+      ],
+      "題": "In a vascular plant with both conducting tissues intact, the tissue that carries sucrose from mature leaves to growing tissues over long distances is the ___.",
+      "選": [
+        "apical meristem",
+        "phloem",
+        "xylem",
+        "epidermis"
+      ],
+      "答": "B",
+      "推": "韌皮部將蔗糖由來源器官運至匯。",
+      "錯選項": {
+        "A": {
+          "⚑": "鄰節",
+          "由": "分生組織可為匯，卻不是運送蔗糖的通道"
+        },
+        "C": {
+          "⚑": "對象錯",
+          "由": "木質部主要運送水與礦質"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "表皮組織不是有機同化物的運輸通道"
+        }
+      }
+    },
+    {
+      "n": 43,
+      "母": "P₁ Q43",
+      "讀": "種皮與胚分別是什麼基因型？",
+      "錨": [
+        "seed parent is aa",
+        "pollen parent is AA"
+      ],
+      "題": "A diploid seed parent is aa and its pollen parent is AA. After a normal fertilization, the genotypes of the maternal seed coat and embryo, respectively, are ___.",
+      "選": [
+        "Aa and Aa",
+        "aa and Aa",
+        "AA and Aa",
+        "aa and aa"
+      ],
+      "答": "B",
+      "推": "種皮來自母體珠被，胚來自卵 a 與精細胞 A 的結合。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象錯",
+          "由": "把胚的遺傳來源也套到母源珠被"
+        },
+        "C": {
+          "⚑": "方向倒",
+          "由": "拿父方基因型當種皮基因型"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "把母體珠被遺傳與胚的雙親遺傳混同"
+        }
+      }
+    },
+    {
+      "n": 44,
+      "母": "TTa Q44",
+      "讀": "大孢子接下來長成哪種配子體？",
+      "錨": [
+        "a functional megaspore"
+      ],
+      "題": "In a heterosporous angiosperm, a functional megaspore undergoes mitotic divisions. Its direct multicellular descendant is a ___.",
+      "選": [
+        "female gametophyte",
+        "diploid embryo",
+        "maternal seed coat",
+        "male gametophyte"
+      ],
+      "答": "A",
+      "推": "大孢子為 n，經有絲分裂成雌配子體。",
+      "錯選項": {
+        "B": {
+          "⚑": "倍性錯",
+          "由": "二倍體胚由受精卵發育"
+        },
+        "C": {
+          "⚑": "對象錯",
+          "由": "種皮源於母體珠被，並非大孢子直系產物"
+        },
+        "D": {
+          "⚑": "世代互換",
+          "由": "雄配子體由小孢子發育"
+        }
+      }
+    },
+    {
+      "n": 45,
+      "母": "P₁ Q45",
+      "讀": "這些花部特徵最支持哪一種傳粉方式？",
+      "錨": [
+        "large exposed anthers",
+        "no nectar"
+      ],
+      "題": "A flower has large exposed anthers, no nectar, and a feathery stigma. These floral traits are most consistent with ___.",
+      "選": [
+        "fertilization by swimming sperm in pond water",
+        "pollination mainly by nectar-seeking insects",
+        "wind pollination",
+        "seed dispersal by birds"
+      ],
+      "答": "C",
+      "推": "暴露花藥利於風散，羽狀柱頭利於截留飛來的花粉。",
+      "錯選項": {
+        "A": {
+          "⚑": "鄰節",
+          "由": "花部性狀處理的是花粉抵達柱頭"
+        },
+        "B": {
+          "⚑": "對象錯",
+          "由": "缺蜜且構造最符合風散和攔粉"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "描述的是開花授粉時的構造，不是果實散播"
+        }
+      }
+    },
+    {
+      "n": 46,
+      "母": "P₁ Q46",
+      "讀": "精細胞與指定受體融合的直接產物是什麼？",
+      "錨": [
+        "the haploid egg"
+      ],
+      "題": "In a typical diploid angiosperm embryo sac, a pollen tube delivers two sperm. One sperm fuses with the haploid egg. The immediate product of that fusion is ___.",
+      "選": [
+        "a diploid zygote",
+        "a triploid primary endosperm nucleus",
+        "a haploid megaspore",
+        "the maternal seed coat"
+      ],
+      "答": "A",
+      "推": "一個 n 精核和一個 n 卵核結合。",
+      "錯選項": {
+        "B": {
+          "⚑": "對象錯",
+          "由": "此產物需與含兩個極核的中央細胞融合"
+        },
+        "C": {
+          "⚑": "世代互換",
+          "由": "大孢子來自減數分裂而非受精"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "種皮由母體珠被形成，不是融合產物"
+        }
+      }
+    },
+    {
+      "n": 47,
+      "母": "TTa Q47",
+      "讀": "精細胞與指定受體融合的直接產物是什麼？",
+      "錨": [
+        "the central cell containing two haploid polar nuclei"
+      ],
+      "題": "In a typical diploid angiosperm embryo sac, a pollen tube delivers two sperm. One sperm fuses with the central cell containing two haploid polar nuclei. The immediate product of that fusion is ___.",
+      "選": [
+        "a triploid primary endosperm nucleus",
+        "a diploid primary endosperm nucleus",
+        "a haploid female gametophyte",
+        "a diploid zygote"
+      ],
+      "答": "A",
+      "推": "精核 n 加兩個 n 極核構成 3n 初生胚乳核。",
+      "錯選項": {
+        "B": {
+          "⚑": "倍性錯",
+          "由": "漏掉其中一個極核"
+        },
+        "C": {
+          "⚑": "世代互換",
+          "由": "雌配子體在受精之前已形成"
+        },
+        "D": {
+          "⚑": "對象錯",
+          "由": "受精卵是精核與卵核的融合物"
+        }
+      }
+    },
+    {
+      "n": 48,
+      "母": "TTa Q48",
+      "讀": "成熟後果皮直接追溯到哪個雌蕊構造？",
+      "錨": [
+        "fruit wall"
+      ],
+      "題": "Tracing the fruit wall of a typical angiosperm back to the flower, its direct maternal precursor is the ___.",
+      "選": [
+        "anther wall",
+        "ovary wall",
+        "ovule integument",
+        "fertilized egg"
+      ],
+      "答": "B",
+      "推": "果皮由子房壁發育，胚珠發育為種子。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象錯",
+          "由": "花藥是雄蕊部分"
+        },
+        "C": {
+          "⚑": "胚珠／子房互換",
+          "由": "珠被反而形成種皮"
+        },
+        "D": {
+          "⚑": "層級錯",
+          "由": "受精卵發育為胚"
+        }
+      }
+    },
+    {
+      "n": 49,
+      "母": "TSn Q49",
+      "讀": "這組特徵最支持哪一支被子植物？",
+      "錨": [
+        "parallel-veined leaves",
+        "floral parts in threes"
+      ],
+      "題": "An angiosperm has parallel-veined leaves, scattered vascular bundles and floral parts in threes. The listed group best matching these observations is ___.",
+      "選": [
+        "a eudicot",
+        "a monocot",
+        "a gymnosperm",
+        "a moss"
+      ],
+      "答": "B",
+      "推": "平行脈、散生維管束與三數花共同支持單子葉植物。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象錯",
+          "由": "典型真雙子葉是網狀葉脈、環狀維管束與四或五數花"
+        },
+        "C": {
+          "⚑": "層級錯",
+          "由": "已知為有花被子植物"
+        },
+        "D": {
+          "⚑": "世代互換",
+          "由": "苔蘚沒有花和真正維管束"
+        }
+      }
+    },
+    {
+      "n": 50,
+      "母": "TTa Q50",
+      "讀": "胚在光合啟動前直接仰賴種子的哪項功能？",
+      "錨": [
+        "before the seedling can photosynthesize"
+      ],
+      "題": "After germination, a seedling grows for several days before the seedling can photosynthesize. The seed supports that early growth directly by ___.",
+      "選": [
+        "bypassing the sporophyte generation entirely",
+        "converting the embryo into a haploid spore",
+        "turning the seed coat into photosynthetic leaves",
+        "providing reserves stored in the seed"
+      ],
+      "答": "D",
+      "推": "種子可用胚乳或子葉儲存養分，在幼苗自主光合前供能及原料。",
+      "錯選項": {
+        "A": {
+          "⚑": "世代互換",
+          "由": "種子中的胚正是幼小孢子體"
+        },
+        "B": {
+          "⚑": "倍性錯",
+          "由": "正在發育的是二倍體胚，沒有減數形成孢子"
+        },
+        "C": {
+          "⚑": "層級錯",
+          "由": "種皮為母源保護組織，幼葉來自胚"
+        }
+      }
+    }
+  ]
+}

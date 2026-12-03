@@ -1,0 +1,167 @@
+普生期末 P₂ 七章卷（50 題）
+
+# ─── 區 Ch9｜細胞訊息傳遞｜for q in [Q05, Q06, Q01, Q02, Q03, Q04, Q07, Q08] ───
+# for A, B in zip([Q05], [Q06])：同機制、換一個變數
+Q05 題Quiz｜After a brief signal ends, a cell normally degrades cAMP and removes phosphate from its active relay protein. A drug selectively inhibits …. The termination step directly slowed by the drug is ___.
+@題("哪一個終止訊號的步驟直接受阻？", ["cAMP phosphodiesterase"], "TTa Q05")
+A) hydrolysis of cAMP  B) synthesis of cAMP by adenylyl cyclase  C) binding of the extracellular ligand to its receptor  D) dephosphorylation of the relay protein
+Q06 題Quiz｜After a brief signal ends, a cell normally degrades cAMP and removes phosphate from its active relay protein. A drug selectively inhibits …. The termination step directly slowed by the drug is ___.
+@題("哪一個終止訊號的步驟直接受阻？", ["the relay-protein phosphatase"], "TSn Q06")
+A) release of the original ligand from its source cell  B) dephosphorylation of the relay protein  C) hydrolysis of cAMP  D) addition of phosphate by the relay-protein kinase
+Q01 題Quiz｜A peptide hormone circulates to both tissues. A liver cell …, although a nearby muscle cell still expresses it. The first step the liver cell cannot carry out for this hormone is ___.
+@題("哪一種改變直接限制細胞辨認訊號？", ["lacks the hormone receptor"], "P₁ Q01")
+A) signal reception  B) secretion by the endocrine cells  C) transport of the hormone in blood  D) phosphorylation of a nuclear target by the receptor
+Q02 題Quiz｜A receptor stimulates its G protein briefly and is then switched off. The mutant G protein …. Compared with the normal G protein, the mutant remains active for ___.
+@題("停止刺激後 G 蛋白的活化會持續多久？", ["hydrolyzes bound GTP slowly"], "TTa Q02")
+A) the same time because receptor shutoff removes all bound GTP immediately  B) no time because the mutant cannot bind the stimulating hormone  C) a longer time  D) a shorter time because GDP accumulates faster
+Q03 題Quiz｜In a simplified signaling model, one active receptor turns on …. Each cyclase makes 20 cAMP molecules, each cAMP counts as one activated kinase in this model, and each kinase phosphorylates …. The number of phosphorylated targets per receptor is ___.
+@題("每個受體最終會磷酸化幾個標靶？", ["3 adenylyl cyclase molecules", "4 targets"], "TSn Q03")
+A) 27  B) 12  C) 60  D) 80  E) 240
+Q04 題Quiz｜K1 activates K2, and K2 is the only kinase that activates a certain transcription factor. K1 is active, but mutant … the factor. The factor therefore ___.
+@題("下游轉錄因子會不會被活化？", ["K2 cannot phosphorylate"], "P₁ Q04")
+A) is activated directly by K1  B) activates K2 by reversing the pathway  C) stays inactive  D) replaces the membrane receptor
+Q07 題Quiz｜A target enzyme is …. Its kinase still works while its …. The target enzyme will tend to be ___.
+@題("磷酸化偏高後酵素的活性如何？", ["active in its phosphorylated form", "phosphatase is inhibited"], "P₁ Q07")
+A) dephosphorylated and inactive  B) phosphorylated and inactive  C) phosphorylated and active  D) an extracellular signaling ligand
+Q08 題Quiz｜A damaged cell with … condenses its nucleus and forms … that are cleared by phagocytes. This process is ___.
+@題("這種被吞噬清除的死亡方式是什麼？", ["activated caspases", "membrane-bound fragments"], "TTa Q08")
+A) mitotic cytokinesis  B) apoptosis  C) differentiation into a phagocyte  D) uncontrolled necrotic lysis
+# ─── 區 Ch12｜細胞週期｜for q in [Q13, Q14, Q09, Q10, Q11, Q12] ───
+# for A, B in zip([Q13], [Q14])：同機制、換一個變數
+Q13 題Quiz｜Fibroblasts have adequate nutrients and growth factors. In a controlled experiment, the only change that stops their division is …. This observation demonstrates ___.
+@題("哪種增殖控制能解釋觀察到的停分裂？", ["loss of attachment to the dish"], "P₁ Q13")
+A) density-dependent inhibition  B) loss of growth-factor signaling  C) anchorage dependence  D) irreversible loss of the DNA replication machinery
+Q14 題Quiz｜Fibroblasts have adequate nutrients and growth factors. In a controlled experiment, the only change that stops their division is …. This observation demonstrates ___.
+@題("哪種增殖控制能解釋觀察到的停分裂？", ["crowding by neighboring cells while still attached"], "TTa Q14")
+A) growth-factor starvation  B) nondisjunction of sister chromatids  C) density-dependent inhibition  D) anchorage dependence
+Q09 題Quiz｜A cell of a species with … has entered mitotic anaphase. Sister centromeres have separated but the cell is still undivided …. The chromosome count in the entire cell is ___.
+@題("以著絲點計數此時整個細胞有幾條染色體？", ["2n = 10", "before cytokinesis"], "TSn Q09")
+A) 40 chromosomes  B) 20 chromosomes  C) 10 chromosomes  D) 5 chromosomes
+Q10 題Quiz｜A synchronized cell population completes G₁ growth but … after a treatment. The transition that the treatment directly prevents is ___.
+@題("最直接卡住哪一個週期轉換？", ["fails to initiate DNA replication"], "P₁ Q10")
+A) M to G₁  B) S to G₂  C) G₁ to M without an S phase  D) G₂ to M  E) G₁ to S
+Q11 題Quiz｜In treated root-tip cells, chromosomes condense but …. As a result, the structure normally required to align these chromosomes at metaphase is absent. That structure is the ___.
+@題("失去微管組裝後直接缺少哪個分裂裝置？", ["no spindle microtubules assemble"], "TSn Q11")
+A) mitotic spindle  B) contractile actin ring  C) replication fork  D) cell plate
+Q12 題Quiz｜In a dividing plant cell, chromosomes separate normally but … of the cell. The cytokinetic structure first lost is the ___.
+@題("植物胞質分裂先缺少哪個結構？", ["Golgi vesicles cannot fuse in the center"], "TTa Q12")
+A) new kinetochore  B) cleavage furrow  C) cell plate  D) spindle midzone
+# ─── 區 Ch13｜減數分裂與生活史｜for q in [Q15, Q17, Q16, Q18, Q19, Q20] ───
+# 圖：縱軸 number per cell｜橫軸 G1、after S、after meiosis I、after meiosis II
+# for A, B in zip([Q15], [Q17])：同機制、換一個變數
+Q15 題Quiz｜In the figure of number per cell, the measurement is taken …. The corresponding counts in one cell are ___.
+@題("如圖這個時點每細胞有幾條染色體和染色分體？", ["after meiosis I"], "TSn Q15")
+A) 8 chromosomes and 8 chromatids  B) 8 chromosomes and 16 chromatids  C) 4 chromosomes and 4 chromatids  D) 4 chromosomes and 8 chromatids
+Q17 題Quiz｜In the figure of number per cell, the measurement is taken …. The corresponding counts in one cell are ___.
+@題("如圖這個時點每細胞有幾條染色體和染色分體？", ["after meiosis II"], "TTa Q17")
+A) 8 chromosomes and 16 chromatids  B) 4 chromosomes and 4 chromatids  C) 8 chromosomes and 4 chromatids  D) 4 chromosomes and 8 chromatids
+Q16 題Quiz｜An AB/ab tetrad undergoes one reciprocal exchange between … at a point …. The number of chromatids with recombinant A–B allele combinations is ___.
+@題("單次交換後有幾條重組染色分體？", ["two sister chromatids", "between A and B"], "P₁ Q16")
+A) 2  B) 0  C) 1  D) 4
+Q18 題Quiz｜An organism has … that orient independently at meiosis I. Among its gametes, …, the number of possible whole-chromosome combinations is ___.
+@題("單一親本的配子能有幾種染色體組合？", ["five homologous pairs", "ignoring crossing over"], "TSn Q18")
+A) 1024  B) 16  C) 25  D) 10  E) 32
+Q19 題Quiz｜… produces buds by …, without mating. Ignoring mutation, the buds have ___.
+@題("無配子融合的芽體和母體基因組如何？", ["A diploid parent", "mitotic budding"], "P₁ Q19")
+A) one haploid set after meiosis I  B) new paternal alleles introduced by fertilization  C) the same diploid nuclear chromosome sets as the parent  D) half of the original chromosome pairs
+Q20 題Quiz｜In an animal with haploid gametes, … fuse before the first zygotic mitosis. The new nucleus contains ___.
+@題("兩個單倍體細胞核結合後有幾套染色體？", ["two haploid gamete nuclei"], "TTa Q20")
+A) four chromosome sets because a zygote will replicate DNA  B) two chromosome sets both from the egg  C) one chromosome set copied from the sperm  D) two chromosome sets, one from each gamete
+# ─── 區 Ch14｜孟德爾遺傳｜for q in [Q21, Q23, Q22, Q24, Q25, Q26, Q27, Q28] ───
+# for A, B in zip([Q21], [Q23])：同機制、換一個變數
+Q21 題Quiz｜Both parents are heterozygous at each of …. The probability that their next offspring is homozygous recessive at every scored locus is ___.
+@題("各座位同時得到隱性純合的機率是多少？", ["three independent loci"], "TSn Q21")
+A) 63/64  B) 1/16  C) 1/8  D) 1/64
+Q23 題Quiz｜Both parents are heterozygous at each of …. The probability that their next offspring is homozygous recessive at every scored locus is ___.
+@題("各座位同時得到隱性純合的機率是多少？", ["two independent loci"], "TTa Q23")
+A) 9/16  B) 1/16  C) 15/16  D) 1/4
+Q22 題Quiz｜In an … testcross with complete dominance, … are born. The probability that all four have the dominant phenotype is ___.
+@題("四名子代皆顯性的機率是多少？", ["Aa × aa", "four independently produced offspring"], "P₁ Q22")
+A) 1/8  B) 15/16  C) 1/16  D) 1/2
+Q24 題Quiz｜With an …, the probability that their child has … is ___.
+@題("AB 型與 O 型親本生出 B 型的機率是多少？", ["AB parent and an O parent", "blood type B"], "TSn Q24")
+A) 1  B) 1/4  C) 0  D) 1/2
+Q25 題Quiz｜At …, each pigment-increasing allele … of pigment. In a controlled environment, offspring show several ordered shades. This is an example of ___.
+@題("連續色階在這些條件下支持何種遺傳？", ["four unlinked loci", "adds the same amount"], "P₁ Q25")
+A) one-locus complete dominance  B) one gene influencing several independent traits  C) polygenic inheritance  D) inheritance restricted to the Y chromosome
+Q26 題Quiz｜Cystic fibrosis is treated here as a fully penetrant autosomal recessive trait. For …, the probability that their next child is … is ___.
+@題("兩名帶因者的子代不受影響有多大機率？", ["two heterozygous carriers", "unaffected"], "TSn Q26")
+A) 3/4  B) 1/2  C) 0  D) 1/4
+Q27 題Quiz｜Two … have two …. Assume full penetrance and no new mutations. Among the listed single-gene models, the most consistent one is ___.
+@題("家系最符合哪種顯隱性遺傳？", ["unaffected parents", "affected daughters"], "TSn Q27")
+A) autosomal recessive inheritance  B) X-linked dominant inheritance  C) X-linked recessive inheritance  D) autosomal dominant inheritance
+Q28 題Quiz｜A … is present in a …. Under complete dominance, the direct evidence that this allele is dominant is that ___.
+@題("何種觀察可以定義稀有等位基因為顯性？", ["rare allele", "heterozygous individual"], "P₁ Q28")
+A) more than half the population carries it  B) the heterozygote shows the allele's phenotype  C) only individuals with two copies express it  D) the allele occurs only in male gametes
+# ─── 區 Ch15｜遺傳的染色體基礎｜for q in [Q30, Q31, Q29, Q32, Q33, Q34] ───
+# for A, B in zip([Q30], [Q31])：同機制、換一個變數
+Q30 題Quiz｜Two testcrosses each yield 200 offspring. There are 20 recombinants for A–B and 30 for A–C. Using percentage recombination to estimate map distance, the distance between … is ___.
+@題("這一對基因的重組圖距是多少？", ["markers A and B"], "TSn Q30")
+A) 5 map units  B) 15 map units  C) 10 map units  D) 90 map units
+Q31 題Quiz｜Two testcrosses each yield 200 offspring. There are 20 recombinants for A–B and 30 for A–C. Using percentage recombination to estimate map distance, the distance between … is ___.
+@題("這一對基因的重組圖距是多少？", ["markers A and C"], "P₁ Q31")
+A) 10 map units  B) 15 map units  C) 85 map units  D) 7.5 map units
+Q29 題Quiz｜A heterozygous mother and an … have children. Sons and daughters are equally likely. Among …, the expected fraction expressing the X-linked recessive trait is ___.
+@題("未限性別的子代有多少會表現 X 聯隱性？", ["unaffected father", "all children"], "TTa Q29")
+A) 0  B) 1/4  C) 3/4  D) 1/2
+Q32 題Quiz｜In a female mammal with …, some … express one allele and others the second allele. A mechanism that explains the patches is ___.
+@題("哪個過程最直接產生不同毛色的細胞斑塊？", ["two X-linked coat-color alleles", "adjacent patches"], "TTa Q32")
+A) replacement of one X by a Y chromosome only in dark patches  B) meiotic recombination in individual pigment cells  C) the same paternal X being silenced in every pigment cell  D) random X inactivation followed by clonal cell divisions
+Q33 題Quiz｜Meiosis I is normal. For a single chromosome, sister chromatids fail to separate in …. The four products consist of ___.
+@題("減二的一個細胞不分離時四個配子各是哪一型？", ["one of the two meiosis-II cells"], "TSn Q33")
+A) two n, one n + 1 and one n − 1  B) three n and one n + 1  C) two n + 1 and two n − 1  D) four n
+Q34 題Quiz｜A chromosome segment breaks out and … at the same location, with no net loss of DNA. This rearrangement is ___.
+@題("同一條染色體內片段翻轉是哪種重排？", ["reinserts in reversed orientation"], "P₁ Q34")
+A) a deletion  B) a duplication  C) an inversion  D) a translocation to another chromosome
+# ─── 區 Ch29｜植物多樣性 I｜for q in [Q41, Q42, Q35, Q36, Q37, Q38, Q39, Q40] ───
+# for A, B in zip([Q41], [Q42])：同機制、換一個變數
+Q41 題Quiz｜In a vascular plant with both conducting tissues intact, the tissue that carries … over long distances is the ___.
+@題("這類長距離物質輸送靠哪一種維管組織？", ["water and dissolved minerals from the roots"], "TTa Q41")
+A) cuticle  B) xylem  C) pollen tube  D) phloem
+Q42 題Quiz｜In a vascular plant with both conducting tissues intact, the tissue that carries … over long distances is the ___.
+@題("這類長距離物質輸送靠哪一種維管組織？", ["sucrose from mature leaves to growing tissues"], "TSn Q42")
+A) apical meristem  B) phloem  C) xylem  D) epidermis
+Q35 題Quiz｜In the groups being compared, … in both land plants and charophytes. This shared molecular organization supports ___.
+@題("哪個觀察較能支持兩類生物近緣？", ["cellulose-synthesizing proteins occur in rings"], "TTa Q35")
+A) independent loss of all cell walls in both lineages  B) a close evolutionary relationship between the groups  C) identity of the two groups in all life-cycle stages  D) production of flowers by charophytes
+Q36 題Quiz｜A shallow-water algal relative exposes some tissue … on a pond margin and receives …. Compared with remaining submerged, this setting can offer ___.
+@題("從水中到岸上，哪個利益和代價搭配合理？", ["above water", "less buoyant support"], "TSn Q36")
+A) a seed coat before fertilization  B) more buoyancy and a lower risk of desiccation  C) permanent protection from ultraviolet radiation and unlimited water  D) access to unfiltered light but greater risk of desiccation
+Q37 題Quiz｜In a moss gametophyte, … before being released into a film of water. The structure that produces those sperm is the ___.
+@題("苔蘚中哪一構造產生能游動的精子？", ["flagellated sperm develop"], "P₁ Q37")
+A) antheridium  B) archegonium  C) sporangium  D) rhizoid
+Q38 題Quiz｜On a moss, a … produces spores by meiosis. The capsule and its stalk belong to the ___.
+@題("苔蘚的蒴與柄屬於哪一代？", ["capsule on a stalk attached to a leafy shoot"], "TTa Q38")
+A) diploid sporophyte  B) diploid gametophyte  C) haploid sporophyte  D) haploid gametophyte
+Q39 題Quiz｜A specimen has … and grows from persistent …. This combination is typical of ___.
+@題("這兩個構造合在一起指向哪個類群？", ["walled spores in a sporangium", "apical meristems"], "TSn Q39")
+A) only flowering plants  B) charophytes that produce only dispersed zygotes  C) land plants  D) all lineages with chlorophyll a
+Q40 題Quiz｜A seedless vascular plant makes … that develop into male and female gametophytes, respectively. It exhibits ___.
+@題("大小兩類孢子的生產型態叫什麼？", ["two distinct spore types"], "P₁ Q40")
+A) homospory  B) production of diploid gametophytes  C) heterospory  D) production of seeds without fertilization
+# ─── 區 Ch30｜植物多樣性 II｜for q in [Q46, Q47, Q43, Q44, Q45, Q48, Q49, Q50] ───
+# for A, B in zip([Q46], [Q47])：同機制、換一個變數
+Q46 題Quiz｜In a typical diploid angiosperm embryo sac, a pollen tube delivers two sperm. One sperm fuses with …. The immediate product of that fusion is ___.
+@題("精細胞與指定受體融合的直接產物是什麼？", ["the haploid egg"], "P₁ Q46")
+A) a diploid zygote  B) a triploid primary endosperm nucleus  C) a haploid megaspore  D) the maternal seed coat
+Q47 題Quiz｜In a typical diploid angiosperm embryo sac, a pollen tube delivers two sperm. One sperm fuses with …. The immediate product of that fusion is ___.
+@題("精細胞與指定受體融合的直接產物是什麼？", ["the central cell containing two haploid polar nuclei"], "TTa Q47")
+A) a triploid primary endosperm nucleus  B) a diploid primary endosperm nucleus  C) a haploid female gametophyte  D) a diploid zygote
+Q43 題Quiz｜A diploid … and its …. After a normal fertilization, the genotypes of the maternal seed coat and embryo, respectively, are ___.
+@題("種皮與胚分別是什麼基因型？", ["seed parent is aa", "pollen parent is AA"], "P₁ Q43")
+A) Aa and Aa  B) aa and Aa  C) AA and Aa  D) aa and aa
+Q44 題Quiz｜In a heterosporous angiosperm, … undergoes mitotic divisions. Its direct multicellular descendant is a ___.
+@題("大孢子接下來長成哪種配子體？", ["a functional megaspore"], "TTa Q44")
+A) female gametophyte  B) diploid embryo  C) maternal seed coat  D) male gametophyte
+Q45 題Quiz｜A flower has …, …, and a feathery stigma. These floral traits are most consistent with ___.
+@題("這些花部特徵最支持哪一種傳粉方式？", ["large exposed anthers", "no nectar"], "P₁ Q45")
+A) fertilization by swimming sperm in pond water  B) pollination mainly by nectar-seeking insects  C) wind pollination  D) seed dispersal by birds
+Q48 題Quiz｜Tracing the … of a typical angiosperm back to the flower, its direct maternal precursor is the ___.
+@題("成熟後果皮直接追溯到哪個雌蕊構造？", ["fruit wall"], "TTa Q48")
+A) anther wall  B) ovary wall  C) ovule integument  D) fertilized egg
+Q49 題Quiz｜An angiosperm has …, scattered vascular bundles and …. The listed group best matching these observations is ___.
+@題("這組特徵最支持哪一支被子植物？", ["parallel-veined leaves", "floral parts in threes"], "TSn Q49")
+A) a eudicot  B) a monocot  C) a gymnosperm  D) a moss
+Q50 題Quiz｜After germination, a seedling grows for several days …. The seed supports that early growth directly by ___.
+@題("胚在光合啟動前直接仰賴種子的哪項功能？", ["before the seedling can photosynthesize"], "TTa Q50")
+A) bypassing the sporophyte generation entirely  B) converting the embryo into a haploid spore  C) turning the seed coat into photosynthetic leaves  D) providing reserves stored in the seed

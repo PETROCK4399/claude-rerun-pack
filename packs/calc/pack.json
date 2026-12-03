@@ -1,7 +1,7 @@
 {
  "科": "calc",
  "名": "微積分回跑包",
- "狀態": "待 ChatGPT 檢閱",
+ "狀態": "已檢閱",
  "檢閱": "biology-rerun-pack/data/review/calc_pack.md",
  "母版": [
   {

@@ -1,7 +1,7 @@
 {
  "科": "bio",
  "名": "普生四卷圖文回跑包",
- "狀態": "待 ChatGPT 檢閱",
+ "狀態": "已檢閱",
  "檢閱": "biology-rerun-pack/data/review/bio_pack.md",
  "四卷頁": "index.html#bio",
  "母版": [

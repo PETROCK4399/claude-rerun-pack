@@ -39,7 +39,7 @@ for s in sorted(os.listdir(os.path.join(R, "packs"))):
         if len(seen) != len(set(seen)): e.append("最小場景 有題目落在兩站")
         fj = os.path.join(R, k.get("卷", ""), f"{sc.get('卷', '')}_filled.json")
         if os.path.exists(fj):
-            want = {f"Q{q:02d}" for z in json.load(open(fj)).get("zones", []) for q in z["qs"]}
+            fd = json.load(open(fj)); want = {f"Q{q:02d}" for z in fd.get("zones", []) for q in z["qs"]} | {str(x.get("n")) for x in fd.get("nonchoice", [])}
             if set(seen) != want: e.append(f"最小場景 沒有涵蓋整份卷：少 {sorted(want - set(seen))}，多 {sorted(set(seen) - want)}")
         note.append(f"最小場景：{len(sc.get('站', []))} 站、{len(seen)} 題（介入 {sum(len(st.get('介入', [])) for st in sc.get('站', []))}）")
     if SRC:   # ChatGPT 的檢閱

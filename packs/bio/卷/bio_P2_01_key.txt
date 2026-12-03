@@ -1,0 +1,52 @@
+答案串 ACECA BCBBE ACCCD BBECD DCBDC AABBC BDACB DAACC BBBAC AABBD
+
+Q01 A　signal reception　P₁ Q01
+Q02 C　a longer time　TTa Q02
+Q03 E　240　TSn Q03
+Q04 C　stays inactive　P₁ Q04
+Q05 A　hydrolysis of cAMP　TTa Q05
+Q06 B　dephosphorylation of the relay protein　TSn Q06
+Q07 C　phosphorylated and active　P₁ Q07
+Q08 B　apoptosis　TTa Q08
+Q09 B　20 chromosomes　TSn Q09
+Q10 E　G₁ to S　P₁ Q10
+Q11 A　mitotic spindle　TSn Q11
+Q12 C　cell plate　TTa Q12
+Q13 C　anchorage dependence　P₁ Q13
+Q14 C　density-dependent inhibition　TTa Q14
+Q15 D　4 chromosomes and 8 chromatids　TSn Q15
+Q16 B　0　P₁ Q16
+Q17 B　4 chromosomes and 4 chromatids　TTa Q17
+Q18 E　32　TSn Q18
+Q19 C　the same diploid nuclear chromosome sets as the parent　P₁ Q19
+Q20 D　two chromosome sets, one from each gamete　TTa Q20
+Q21 D　1/64　TSn Q21
+Q22 C　1/16　P₁ Q22
+Q23 B　1/16　TTa Q23
+Q24 D　1/2　TSn Q24
+Q25 C　polygenic inheritance　P₁ Q25
+Q26 A　3/4　TSn Q26
+Q27 A　autosomal recessive inheritance　TSn Q27
+Q28 B　the heterozygote shows the allele's phenotype　P₁ Q28
+Q29 B　1/4　TTa Q29
+Q30 C　10 map units　TSn Q30
+Q31 B　15 map units　P₁ Q31
+Q32 D　random X inactivation followed by clonal cell divisions　TTa Q32
+Q33 A　two n, one n + 1 and one n − 1　TSn Q33
+Q34 C　an inversion　P₁ Q34
+Q35 B　a close evolutionary relationship between the groups　TTa Q35
+Q36 D　access to unfiltered light but greater risk of desiccation　TSn Q36
+Q37 A　antheridium　P₁ Q37
+Q38 A　diploid sporophyte　TTa Q38
+Q39 C　land plants　TSn Q39
+Q40 C　heterospory　P₁ Q40
+Q41 B　xylem　TTa Q41
+Q42 B　phloem　TSn Q42
+Q43 B　aa and Aa　P₁ Q43
+Q44 A　female gametophyte　TTa Q44
+Q45 C　wind pollination　P₁ Q45
+Q46 A　a diploid zygote　P₁ Q46
+Q47 A　a triploid primary endosperm nucleus　TTa Q47
+Q48 B　ovary wall　TTa Q48
+Q49 B　a monocot　TSn Q49
+Q50 D　providing reserves stored in the seed　TTa Q50

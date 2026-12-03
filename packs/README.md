@@ -8,6 +8,7 @@
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
+| [bio_P2_01](bio/卷/bio_P2_01.pdf) | [答案](bio/卷/bio_P2_01_key.txt) | [json](bio/卷/bio_P2_01_filled.json) |
 | [bio_P1_full_20261202](bio/卷/bio_P1_full_20261202.pdf) | [答案](bio/卷/bio_P1_full_20261202_answers.pdf) | — |
 
 ## 微積分｜[微積分回跑包](calc/README.md)｜待 ChatGPT 檢閱
@@ -17,13 +18,15 @@
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
 | [calc_P2_zip_20261202](calc/卷/calc_P2_zip_20261202.pdf) | [答案](calc/卷/calc_P2_zip_20261202_key.txt) | [json](calc/卷/calc_P2_zip_20261202_filled.json) |
-| [calc_P2_02](calc/卷/calc_P2_02.pdf) | — | — |
-| [calc_P2_01](calc/卷/calc_P2_01.pdf) | — | — |
+| [calc_P2_03](calc/卷/calc_P2_03.pdf) | — | [json](calc/卷/calc_P2_03_filled.json) |
+| [calc_P2_02](calc/卷/calc_P2_02.pdf) | — | [json](calc/卷/calc_P2_02_filled.json) |
+| [calc_P2_01](calc/卷/calc_P2_01.pdf) | — | [json](calc/卷/calc_P2_01_filled.json) |
 
 ## 普化 Ch6｜[普化 Ch6 回跑包](chem6/README.md)｜待 ChatGPT 檢閱
 
-母版：[P1](../subjects/chem6/templates/chem6_template_P1.pdf)、[TTa](../subjects/chem6/templates/chem6_template_TTa.pdf)、[TSn](../subjects/chem6/templates/chem6_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7｜最小場景：待填
+母版：[P1](../subjects/chem6/templates/chem6_template_P1.pdf)、[TTa](../subjects/chem6/templates/chem6_template_TTa.pdf)、[TSn](../subjects/chem6/templates/chem6_template_TSn.pdf)｜回跑虛擬碼：有｜機會產量：7｜最小場景：10 站
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
 | [chem6_P2_zip_20261202](chem6/卷/chem6_P2_zip_20261202.pdf) | [答案](chem6/卷/chem6_P2_zip_20261202_key.txt) | [json](chem6/卷/chem6_P2_zip_20261202_filled.json) |
+| [chem6_P2_01](chem6/卷/chem6_P2_01.pdf) | [答案](chem6/卷/chem6_P2_01_key.txt) | [json](chem6/卷/chem6_P2_01_filled.json) |
