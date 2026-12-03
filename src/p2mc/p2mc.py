@@ -1,4 +1,4 @@
-# 選擇題科目（bio、chem6）的 P₂：ChatGPT 交 data/<科>/p2_NN.json，這裡驗收並排版。
+# 選擇題科目（bio、chem6、chem7）的 P₂：ChatGPT 交 data/<科>/p2_NN.json，這裡驗收並排版。
 # 區、zip、圖是排版程式畫出來的，不靠 AI 自己打字，所以「有沒有」可以保證。
 import html, json, os, re, subprocess, sys
 E = html.escape; L = "ABCDE"
@@ -123,8 +123,8 @@ def render(subj, p, out_dir, stem):
 if __name__ == "__main__":
     import hashlib
     D, R = sys.argv[1], os.path.abspath(sys.argv[2]); do = "--render" in sys.argv
-    rep = ["# 資料驗收｜選擇題科目 P₂（data/<bio|chem6>/p2_NN.json）", "", "每張都要有區、zip、圖；區頭、zip 註解行、圖由 Claude 的排版程式畫出。", ""]; todo = 0; bad = 0
-    for subj in ("bio", "chem6"):
+    rep = ["# 資料驗收｜選擇題科目 P₂（data/<bio|chem6|chem7>/p2_NN.json）", "", "每張都要有區、zip、圖；區頭、zip 註解行、圖由 Claude 的排版程式畫出。", ""]; todo = 0; bad = 0
+    for subj in ("bio", "chem6", "chem7"):
         d = os.path.join(D, subj)
         fs = sorted(f for f in os.listdir(d) if re.fullmatch(r"p2_\d{2}\.json", f)) if os.path.isdir(d) else []
         for f in fs:

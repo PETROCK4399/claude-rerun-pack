@@ -1,0 +1,11 @@
+{
+ "subject": "chem7",
+ "name": "普化 Ch7 原子結構與週期性（Zumdahl Ch7）",
+ "trace": null,
+ "n_choice": 32,
+ "n_nonchoice": 2,
+ "ring": ["對象", "方向", "層級", "條件", "必要", "手誤"],
+ "require_formula": true,
+ "說明": "Ch7 還沒有實考（P₁），所以沒有作答串；P₂ 先由 TT／TSn 類題出題。實考後補 P₁ 與 trace。",
+ "full": {}
+}

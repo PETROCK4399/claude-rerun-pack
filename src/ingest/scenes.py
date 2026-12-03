@@ -2,7 +2,7 @@
 複製到 packs/<科>/卷/<科>_P2_NN_場景.json、_修飾現實.txt（作答即出場景）。只複製，不改內容。"""
 import os, re, sys, json, shutil
 SRC, R = sys.argv[1], sys.argv[2]
-for s in ("calc", "chem6", "bio"):
+for s in ("calc", "chem6", "chem7", "bio"):
     d = os.path.join(SRC, s)
     if not os.path.isdir(d): continue
     for f in sorted(os.listdir(d)):
