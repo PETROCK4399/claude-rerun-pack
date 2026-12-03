@@ -1,6 +1,7 @@
 # 水龍頭：重寫 packs/index.html —— 打開就能拿卷，不用進倉庫的資料夾撈
 # 每次驗收（ingest）排完新卷後重跑；GitHub Pages 網址：https://petrock4399.github.io/claude-rerun-pack/packs/
 import datetime, html, json, os, re, sys, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); P = os.path.join(R, "packs")
 E = html.escape; U = lambda p: urllib.parse.quote(p)
 NAME = {"bio": "普生", "chem6": "普化 Ch6", "calc": "微積分"}
@@ -30,10 +31,9 @@ def row(p, first):
 
 def scene(sc):
     if not isinstance(sc, dict): return '<p class="muted">最小場景：待填</p>'
-    rows = "".join(f'<tr><td>{E(st["站"])}</td><td>{E("、".join(st["題"]))}</td><td>{E(st["▶"])}</td><td>{E(st["動作"])}</td></tr>' for st in sc["站"])
-    return (f'<details><summary>最小場景｜{len(sc["站"])} 站</summary><p>{E(sc["世界"])}</p>'
-            f'<div class="tw"><table><tr><th>站</th><th>題</th><th>▶ 呼叫點</th><th>動作</th></tr>{rows}</table></div>'
-            f'<p class="muted">{E(sc["結果"])}</p></details>')
+    from scene_fmt import scene_code
+    return (f'<details><summary>最小場景｜{len(sc["站"])} 個 @ 模組</summary>'
+            f'<pre class="code">{E(scene_code(sc))}</pre><p class="muted">{E(sc["結果"])}</p></details>')
 
 cards = []
 for s in ORDER + sorted(set(os.listdir(P)) - set(ORDER)):
@@ -47,6 +47,7 @@ for s in ORDER + sorted(set(os.listdir(P)) - set(ORDER)):
     more = f'<details><summary>更早的卷（{len(ps) - 3}）</summary><ul>{more}</ul></details>' if more else ""
     tpl = "".join(f'<a class="btn" href="{U("../" + m["檔"])}" download>{E(m["id"])}</a>' for m in k.get("母版", []))
     tpl = f'<p class="tp">母版：{tpl}</p>' if tpl else ""
+    if k.get("回跑包頁"): tpl += f'<p class="tp">回跑包（點開作答）：<a class="btn main" href="{E(k["回跑包頁"])}">打開回跑包</a>' + (f' <a class="btn dl" href="{U(s + "/" + os.path.basename(k["QR封面"]))}" download>QR 封面</a>' if k.get("QR封面") else "") + '</p>'
     cards.append(f'<section>{head}<ul>{lst or "<li class=muted>還沒有卷</li>"}</ul>{more}{tpl}{scene(k.get("最小場景"))}'
                  f'<p class="muted"><a href="{U(s + "/README.md")}">這一包的說明</a></p></section>')
 
@@ -66,6 +67,7 @@ ul{{list-style:none;padding:0;margin:10px 0}} li{{padding:8px 0;border-top:1px s
 .btn.dl{{border-style:dashed}}
 .muted{{color:#666;font-size:.85rem;margin:4px 0}} .tp{{font-size:.88rem;margin:8px 0}} .tp .btn{{padding:4px 9px;margin-left:4px}}
 details{{margin-top:8px}} summary{{cursor:pointer;font-size:.9rem}}
+.code{{white-space:pre;overflow-x:auto;font:12.5px/1.55 ui-monospace,"Noto Sans Mono CJK TC",monospace;background:#f6f6f6;padding:10px;border-radius:8px}}
 .tw{{overflow-x:auto}} table{{border-collapse:collapse;font-size:.8rem;margin:6px 0}} td,th{{border:1px solid #e4e4e4;padding:4px 6px;vertical-align:top;text-align:left}}
 </style></head><body><main>
 <h1>回跑包水龍頭</h1>

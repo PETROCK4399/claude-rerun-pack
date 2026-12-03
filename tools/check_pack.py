@@ -31,9 +31,10 @@ for s in sorted(os.listdir(os.path.join(R, "packs"))):
             if not sc.get(f): e.append(f"最小場景 缺 {f}")
         seen = []
         for st in sc.get("站", []):
-            for f in ("站", "題", "角色", "▶", "動作"):
+            for f in ("站", "題", "角色", "@", "▶", "動作"):
                 if not st.get(f): e.append(f"最小場景 {st.get('站', '?')} 缺 {f}")
             if st.get("角色") not in ("場景", "引擎"): e.append(f"最小場景 {st.get('站', '?')} 角色只能是 場景／引擎（介入題另列在 介入）")
+            if (st.get("角色") == "引擎") != (st.get("@") == "@程式"): e.append(f"最小場景 {st.get('站', '?')} 引擎站用 @程式，場景站用人類的 @決策點")
             if not set(st.get("介入", [])) <= set(st.get("題", [])): e.append(f"最小場景 {st.get('站', '?')} 介入題要在本站的題裡")
             seen += st.get("題", [])
         if len(seen) != len(set(seen)): e.append("最小場景 有題目落在兩站")

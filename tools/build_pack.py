@@ -1,7 +1,7 @@
 # 用文字建設回跑包：packs/<科>/README.md
 #   一、知識架構（機會產量＝章節）  二、元語言考卷（母版＋區、zip、圖）  三、錯誤預測（回跑虛擬碼）
 import json, os, re, runpy, sys
-R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); sys.path.insert(0, os.path.join(R, "src", "calc"))
+R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); sys.path.insert(0, os.path.join(R, "src", "calc")); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 plain = lambda s: re.sub(r"\s*≙\s*", "；", s)
 
 def latest_paper(s):
@@ -16,14 +16,10 @@ def exam_section(s, stem, p):
     return L + [""]
 
 def scene_section(sc):   # 總則 2.0.3：考卷修飾現實
-    L = ["## 四、最小場景（考卷修飾現實）", "", "整份卷的題目共用一個世界。每一站是一個 ▶ 呼叫點：在現實裡看到它，就呼叫那幾題，取回動作。", ""]
+    from scene_fmt import scene_code
+    L = ["## 四、最小場景（考卷修飾現實）", "", "整份卷的題目共用一個世界。人類在 ▶ 呼叫點呼叫 @決策點，取回動作；@程式 由程式呼叫，讓別站算得出來。", ""]
     if not isinstance(sc, dict): return L + ["待填。", ""]
-    L += [f"**世界**：{sc['世界']}", "", f"卷：{sc['卷']}", "", "| 站 | 題 | 角色 | ▶ 呼叫點 | 動作 |", "|---|---|---|---|---|"]
-    for st in sc["站"]:
-        iv = set(st.get("介入", []))
-        qs = "、".join(q + ("（介入）" if q in iv else "") for q in st["題"])
-        L.append(f"| {st['站']} | {qs} | {st['角色']}題 | {st['▶']} | {st['動作']}" + (f"（{st['備註']}）" if st.get("備註") else "") + " |")
-    return L + ["", f"**結果**：{sc['結果']}", ""]
+    return L + ["```python", scene_code(sc), "```", "", f"**結果**：{sc['結果']}", ""]
 
 def write(s, title, arch, exam, pred, pk):
     k = json.load(open(pk)); k["錯誤預測"] = pred["串"]; json.dump(k, open(pk, "w"), ensure_ascii=False, indent=1)
