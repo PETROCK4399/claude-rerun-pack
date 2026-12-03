@@ -21,6 +21,27 @@ def papers(s):
                     "文": f"{s}/卷/{t}.txt" if t + ".txt" in fs else None})
     return out
 
+PAGE_CSS = """body{font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;margin:0;background:#fafafa;color:#1a1a1a;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:18px 14px 48px}h1{font-size:1.3rem;margin:4px 0}h2{font-size:1.05rem;margin:22px 0 6px}
+.hint{background:#fff8e1;border:1px solid #f0d58a;border-radius:8px;padding:8px 10px;font-size:.92rem}
+.para{background:#fff;border:1px solid #e4e4e4;border-radius:10px;padding:12px 14px;margin:10px 0}
+.code{white-space:pre-wrap;font:13px/1.6 ui-monospace,"Noto Sans Mono CJK TC",monospace;background:#f3f3f3;padding:12px;border-radius:8px}
+a{color:#1a1a1a}.muted{color:#666;font-size:.85rem}"""
+
+def paper_page(s, k, p):
+    from scene_fmt import scene_for_paper, scene_code
+    sp = scene_for_paper(k["最小場景"], R, s, p["名"]) if isinstance(k.get("最小場景"), dict) else None
+    fx = os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt")
+    paras = open(fx).read().strip().split("\n", 1)[1].strip().split("\n\n") if os.path.exists(fx) else []
+    two = "".join(f'<div class="para">{E(x)}</div>' for x in paras) or '<p class="muted">兩段待寫：作答的人挑一個程式預測的錯配，先寫正解的增益，再寫錯配的後果。</p>'
+    body = (f'<h1>{E(p["名"])}｜考卷修飾現實</h1>'
+            f'<p class="hint">這一頁回答一件事：<b>這張卷在現實裡改變了什麼</b>。上面兩段挑一個程式預測的錯配，對照正解帶來的增益與錯配造成的後果；下面是這張卷全部的 @ 理想化互動，普通人只靠常識，訓練有素的人刷過題、會問 AI。</p>'
+            f'<h2>一、正解的增益與錯配的後果</h2>{two}'
+            f'<h2>二、這張卷全部的理想化互動</h2>' + (f'<pre class="code">{E(scene_code(sp))}</pre>' if sp else '<p class="muted">這張卷還沒有最小場景。</p>') +
+            f'<p class="muted"><a href="../../index.html">回水龍頭</a>｜<a href="{U(p["名"] + ".pdf")}">考卷 PDF</a></p>')
+    open(os.path.join(P, s, "卷", p["名"] + "_修飾現實.html"), "w").write(
+        f'<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(p["名"])}｜考卷修飾現實</title><style>{PAGE_CSS}</style></head><body><main>{body}</main></body></html>')
+
 def row(p, first, s=None, k=None):
     dl = lambda path, label: f'<a class="btn dl" href="{U(path)}" download="{E(os.path.basename(path))}">下載{label}</a>'
     links = [f'<a class="btn{" main" if first else ""}" href="{U(p["卷"])}">考卷 PDF</a>', dl(p["卷"], "考卷")]
@@ -34,9 +55,9 @@ def row(p, first, s=None, k=None):
         if sp:
             extra += (f'<details><summary>最小場景（理想化互動）｜這張卷｜{len(sp["站"])} 個 @ 模組</summary>'
                       f'<pre class="code">{E(scene_code(sp))}</pre><p class="muted">{E(sp["結果"])}</p></details>')
-        fx = os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt")
-        extra += (f'<div class="ls"><a class="btn" href="{U(s + "/卷/" + p["名"] + "_修飾現實.txt")}">考卷修飾現實（這張卷）</a></div>' if os.path.exists(fx)
-                  else '<p class="muted">考卷修飾現實（這張卷）：待寫</p>')
+        paper_page(s, k, p)
+        done = os.path.exists(os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt"))
+        extra += f'<div class="ls"><a class="btn" href="{U(s + "/卷/" + p["名"] + "_修飾現實.html")}">考卷修飾現實（這張卷{"" if done else "，兩段待寫"}）</a></div>'
     return f'<li><div class="nm">{E(p["名"])}</div><div class="ls">{"".join(links)}</div>{extra}</li>'
 
 def scene(sc):

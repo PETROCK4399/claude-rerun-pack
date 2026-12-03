@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from scene_fmt import map_paper, scene_for_paper
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, ".."))
 TAG = {"calc": "微", "chem6": "化", "bio": "生"}
+OVACT = {}
 
 def latest(s):
     d = os.path.join(R, "packs", s, "卷")
@@ -27,7 +28,7 @@ def squeeze(tag, qs):   # 連號縮成 Q35–Q42
 
 def build():
     M = json.load(open(os.path.join(R, "packs", "總呼叫.json")))
-    maps, papers, miss, orphan = {}, {}, [], []
+    maps, papers, miss, orphan = {}, {}, [], []; global OVACT; OVACT = {}
     for s in TAG:
         sc = json.load(open(os.path.join(R, "packs", s, "pack.json")))["最小場景"]
         t, d = latest(s)
@@ -35,14 +36,19 @@ def build():
         papers[s] = t
         m, ms = map_paper(sc, d["items"] + d.get("nonchoice", []), s, d.get("zones"))
         maps[s] = m; miss += [f"{TAG[s]}{q}" for q in ms]
+        ov = os.path.join(R, "packs", s, "卷", f"{t}_場景.json")
+        if os.path.exists(ov):
+            for st_name, o in json.load(open(ov))["站"].items(): OVACT[(s, st_name)] = o.get("動作")
         used = {mod[1] for dp in M["決策點"] for mod in dp["模組"] if mod[0] == s}
         orphan += [f"{TAG[s]}：{n}" for n, v in m.items() if v and n not in used]
-    L = [f"# 世界：{M['世界']}", "# 卷：" + "、".join(papers.values()), ""]
+    L = [f"# 世界：{M['世界']}", "# 卷：" + "、".join(papers.values()),
+         "# 用法：遇到一個處境，先在這裡找 ▶ 對得上的 @，再展開那張卷下方的最小場景，看普通人與訓練有素差在哪。", ""]
     for dp in M["決策點"]:
         L.append(f"{dp['@']}" + (f"    # ▶ {dp['▶']}" if dp["▶"] != "—" else "    # 不由人呼叫"))
         for s, st, name, act in dp["模組"]:
             qs = ", ".join(squeeze(TAG[s], maps.get(s, {}).get(st, [])))
-            L.append(f"def {name}({qs}): ..." if dp["@"] == "@程式" else f'def {name}({qs}): return {{"動作": "{act}"}}')
+            act = OVACT.get((s, st)) or act
+            L.append(f"def {name}({qs}): ..." if dp["@"] == "@程式" else (f'def {name}(): pass    # 這張卷沒有題落在這裡' if not qs else f'def {name}({qs}): return {{"動作": "{act}"}}'))
         L.append("")
     return M, "\n".join(L).rstrip(), miss, orphan
 
