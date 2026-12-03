@@ -7,6 +7,16 @@ E = html.escape; U = lambda p: urllib.parse.quote(p)
 NAME = {"bio": "普生", "chem6": "普化 Ch6", "calc": "微積分"}
 ORDER = ["bio", "chem6", "calc"]
 
+REG_P = os.path.join(P, "卷冊.json")
+REG = json.load(open(REG_P)) if os.path.exists(REG_P) else {"目前": {"學期": "?", "段考": "?"}, "卷": {}}
+SMP_P = os.path.join(P, "樣本.json")
+SMP = json.load(open(SMP_P))["紀錄"] if os.path.exists(SMP_P) else []
+
+def tag(t):
+    """卷的學期／段考標籤；沒登記過的新卷自動補成「目前」。"""
+    if t not in REG["卷"]: REG["卷"][t] = dict(REG["目前"])
+    g = REG["卷"][t]; return f'{g["學期"]}｜{g["段考"]}'
+
 def papers(s):
     d = os.path.join(P, s, "卷"); fs = set(os.listdir(d)) if os.path.isdir(d) else set()
     stems = {f[:-4] for f in fs if f.endswith(".pdf") and not f.endswith("_answers.pdf")}
@@ -48,6 +58,16 @@ def item_scenes(s, t):
         if x.get("場景"): out.append((f"Q{x['n']:02d}" if isinstance(x["n"], int) else str(x["n"]), x["場景"]))
     return out
 
+def at_log(s):
+    """各站的 @ 紀錄：人呼叫幾次、AI樣本幾次、忘了幾次。連續三次段考都沒有人 @ 的站，代表觸發不像現實，或沒人願意 @。"""
+    rs = [r for r in SMP if r.get("科") == s]
+    if not rs: return '<p class="muted">@ 紀錄：還沒有。真實遇到某一站（或事後想起來）就記一筆；沒人 @ 時由 AI 依你的生活經驗當樣本跑一次。</p>'
+    cnt = {}
+    for r in rs:
+        c = cnt.setdefault(r["站"], {"人": 0, "AI樣本": 0, "忘了": 0})
+        c["忘了" if r.get("結果") == "忘了 @" else r.get("呼叫者", "人")] += 1
+    return '<p class="muted">@ 紀錄：' + "；".join(f'{k}　人 {v["人"]}・AI樣本 {v["AI樣本"]}・忘了 {v["忘了"]}' for k, v in cnt.items()) + "</p>"
+
 def paper_page(s, k, p):
     from scene_fmt import scene_for_paper, scene_code
     sp = scene_for_paper(k["最小場景"], R, s, p["名"]) if isinstance(k.get("最小場景"), dict) else None
@@ -76,7 +96,7 @@ def row(p, first, s=None, k=None):
         if sp:
             extra += (f'<details><summary>最小場景（理想化互動）｜這張卷｜{len(sp["站"])} 個 @ 模組｜{"已驗證" if v else "形式上，待 Claude 解一次"}</summary>'
                       f'<p class="muted">{E(status(s, p["名"]))}</p>'
-                      f'<pre class="code">{E(scene_code(sp))}</pre><p class="muted">{E(sp["結果"])}</p></details>')
+                      f'<pre class="code">{E(scene_code(sp))}</pre><p class="muted">{E(sp["結果"])}</p>{at_log(s)}</details>')
         isc = item_scenes(s, p["名"])
         if isc:
             extra += (f'<details><summary>逐題最小場景｜{len(isc)} 題（卷上每題最後一行）</summary>'
@@ -84,7 +104,7 @@ def row(p, first, s=None, k=None):
         paper_page(s, k, p)
         done = os.path.exists(os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt"))
         extra += f'<div class="ls"><a class="btn" href="{U(s + "/卷/" + p["名"] + "_修飾現實.html")}">考卷修飾現實（這張卷{"" if done else "，兩段待寫"}）</a></div>'
-    return f'<li><div class="nm">{E(p["名"])}</div><div class="ls">{"".join(links)}</div>{extra}</li>'
+    return f'<li><div class="nm">{E(p["名"])} <span class="muted">{E(tag(p["名"]))}</span></div><div class="ls">{"".join(links)}</div>{extra}</li>'
 
 def scene(sc):
     if not isinstance(sc, dict): return '<p class="muted">最小場景：待填</p>'
@@ -145,4 +165,5 @@ details{{margin-top:8px}} summary{{cursor:pointer;font-size:.9rem}}
 <p class="muted"><a href="../index.html">出題總則</a>｜<a href="../改版紀錄.md">改版紀錄</a>｜<a href="https://github.com/PETROCK4399/claude-rerun-pack">GitHub</a></p>
 </main></body></html>
 '''
-open(os.path.join(P, "index.html"), "w").write(page); print("寫入 packs/index.html，", len(cards), "科")
+open(os.path.join(P, "index.html"), "w").write(page)
+json.dump(REG, open(REG_P, "w"), ensure_ascii=False, indent=1); print("寫入 packs/index.html，", len(cards), "科")
