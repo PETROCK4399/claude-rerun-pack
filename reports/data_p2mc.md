@@ -2,7 +2,7 @@
 
 每張都要有區、zip、圖；區頭、zip 註解行、圖由 Claude 的排版程式畫出。
 
-## ✓ bio/p2_01.json｜排版 4 頁
+## ✓ bio/p2_01.json
 
-## ✓ chem6/p2_01.json｜排版 2 頁
+## ✓ chem6/p2_01.json
 
