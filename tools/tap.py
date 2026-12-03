@@ -116,8 +116,23 @@ top = ""
 try:
     from master_call import build
     _M, _code, _miss, _orph = build()
+    from master_call import story, latest, TAG
+    _st, _stale = story([latest(x)[0] for x in TAG if latest(x)[0]])
+    def _md(t):   # 敘事 md 轉成簡單 HTML：## 標題、### 小標、- 條列、段落
+        out = []
+        for blk in t.split("\n\n"):
+            b = blk.strip()
+            if not b: continue
+            if b.startswith("# "): continue
+            if b.startswith("### "): out.append(f'<h4 style="margin:12px 0 4px">{E(b[4:])}</h4>')
+            elif b.startswith("## "): out.append(f'<h3 style="margin:16px 0 6px">{E(b[3:])}</h3>')
+            elif b.startswith("- "): out.append("<ul style='list-style:disc;padding-left:20px'>" + "".join(f"<li style='border:0;padding:2px 0'>{E(x[2:])}</li>" for x in b.splitlines()) + "</ul>")
+            else: out.append(f"<p style='margin:6px 0'>{E(b)}</p>")
+        return "".join(out)
+    story_html = (f'<details open><summary>敘事版：某人手持三張卷的一天</summary>{_md(_st)}</details>' if _st else "") + (f'<p class="hint">⚠ {E(_stale)}</p>' if _stale else "")
     top = (f'<section><h2>總呼叫</h2><p class="muted">三科最新一卷排進同一個早上的 @ 決策點；各科最小場景是掛在這些 @ 底下的子模組。{E(_M["偏序"]["說明"])}。</p>'
-           f'<details open><summary>@ 決策點與模組</summary><pre class="code">{E(_code)}</pre></details>'
+           + story_html +
+           f'<details><summary>程式碼版：@ 決策點與模組</summary><pre class="code">{E(_code)}</pre></details>'
            f'<p class="tp"><a class="btn main" href="總呼叫.txt">純文字版（給 AI 讀）</a> <a class="btn" href="總呼叫.md">說明</a></p>'
            f'<p class="muted">分對話展開，一個對話只展開一個 @：{E(_M["開場句"].replace("{@}", "@停車"))}</p></section>')
 except Exception as ex:

@@ -34,7 +34,7 @@ def build():
         t, d = latest(s)
         if not d: continue
         papers[s] = t
-        m, ms = map_paper(sc, d["items"] + d.get("nonchoice", []), s, d.get("zones"))
+        m, ms = map_paper(sc, d["items"] + d.get("nonchoice", []) + d.get("calc", []), s, d.get("zones"))
         maps[s] = m; miss += [f"{TAG[s]}{q}" for q in ms]
         ov = os.path.join(R, "packs", s, "卷", f"{t}_場景.json")
         if os.path.exists(ov):
@@ -52,10 +52,21 @@ def build():
         L.append("")
     return M, "\n".join(L).rstrip(), miss, orphan
 
+def story(papers):
+    """總呼叫的敘事版（packs/總呼叫_敘事.md，人寫的）。第一行「卷：…」要和三科最新一卷一致，否則標待重寫。"""
+    p = os.path.join(R, "packs", "總呼叫_敘事.md")
+    if not os.path.exists(p): return None, "總呼叫敘事待寫"
+    head, body = open(p).read().split("\n", 1)
+    want = "卷：" + "、".join(papers)
+    return body.strip(), (None if head.strip() == want else f"敘事寫的是「{head.strip()[2:]}」，最新卷已換成「{want[2:]}」：敘事待重寫")
+
 if __name__ == "__main__":
     M, code, miss, orphan = build()
+    _papers = [latest(s)[0] for s in TAG if latest(s)[0]]
+    STORY, STALE = story(_papers)
     md = ["# 總呼叫", "", "三科最新一卷的題目，排進同一個早上的 @ 決策點。人類在 ▶ 呼叫點呼叫 @，取回動作；@程式 由程式呼叫。各科的最小場景是掛在這些 @ 底下的子模組（見各包 pack.json 的 `總呼叫` 欄）。", "",
-          "```python", code, "```", "", "## 偏序", "", M["偏序"]["說明"] + "。", "", "## 分對話展開", "", "一個對話只展開一個 @，開場句：", "", "> " + M["開場句"].replace("{@}", "@停車"), ""]
+          *([STORY, ""] if STORY else []), *([f"> ⚠ {STALE}", ""] if STALE else []),
+          "## 程式碼版", "", "```python", code, "```", "", "## 偏序", "", M["偏序"]["說明"] + "。", "", "## 分對話展開", "", "一個對話只展開一個 @，開場句：", "", "> " + M["開場句"].replace("{@}", "@停車"), ""]
     if miss: md += [f"**沒有站的題（寫自動改版）**：{'、'.join(miss)}", ""]
     if orphan: md += [f"**有題但沒掛進總呼叫的站**：{'、'.join(orphan)}", ""]
     open(os.path.join(R, "packs", "總呼叫.md"), "w").write("\n".join(md))
@@ -67,7 +78,8 @@ if __name__ == "__main__":
          "這份檔案是 AI 的讀本：一份總呼叫（三科合一的 @ 決策點），加上三科各自的最小場景（掛在總呼叫的 @ 底下的子模組）。",
          "規則：人類在 ▶ 呼叫點呼叫 @決策點，取回動作；@程式 由程式呼叫。動作一題一句：寫本題的值讓那一站的動作多了什麼差別；寫不出差別就寫自動改版。",
          "題目依機制對應到站（微積分看族 F1–F14，普化看知識面 6A–6G 與題幹關鍵字，普生看章與關鍵字），題號由程式依最新一卷排好。", "",
-         "== 一、總呼叫 ==", "", code, "", "偏序：" + M["偏序"]["說明"] + "。", "開場句（一個對話只展開一個 @）：" + M["開場句"], ""]
+         "== 一、總呼叫（敘事版：某人手持三張卷的一天）==", "", *([STORY] if STORY else []), *([f"⚠ {STALE}"] if STALE else []), "",
+         "== 一之二、總呼叫（程式碼版）==", "", code, "", "偏序：" + M["偏序"]["說明"] + "。", "開場句（一個對話只展開一個 @）：" + M["開場句"], ""]
     if miss: T += ["沒有站的題（寫自動改版）：" + "、".join(miss), ""]
     T += ["== 考卷修飾現實：每卷兩段，第一句就是結果（正解的增益：錯配的後果＝3:2），題號見下方程式碼 ==", ""]
     for s in ("calc", "chem6", "bio"):
