@@ -71,7 +71,7 @@
 
 ### 先讀純文字版
 
-總呼叫與三科最小場景的純文字版在 https://petrock4399.github.io/claude-rerun-pack/packs/總呼叫.txt ，比網頁好讀，作答前先讀它。
+做題前，先展開並閱讀最小場景。總呼叫與三科最小場景的純文字版在 https://petrock4399.github.io/claude-rerun-pack/packs/總呼叫.txt ，比網頁好讀，作答前先讀它。
 
 ### 交卷後不用再把 PDF 傳給使用者
 

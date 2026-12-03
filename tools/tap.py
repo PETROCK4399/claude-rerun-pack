@@ -51,7 +51,7 @@ for s in ORDER + sorted(set(os.listdir(P)) - set(ORDER)):
     pj = os.path.join(P, s, "pack.json"); k = json.load(open(pj)) if os.path.exists(pj) else {}
     ps = papers(s)
     if not ps and not k: continue
-    head = f'<h2>{E(NAME.get(s, s))}</h2><p class="muted">{E(k.get("名", ""))}{"｜" + E(k["狀態"]) if k.get("狀態") else ""}</p>'
+    head = f'<h2>{E(NAME.get(s, s))}</h2><p class="hint">做題前，先展開下方的「最小場景」讀一遍。</p><p class="muted">{E(k.get("名", ""))}{"｜" + E(k["狀態"]) if k.get("狀態") else ""}</p>'
     lst = "".join(row(p, i == 0) for i, p in enumerate(ps[:3]))
     more = "".join(row(p, False) for p in ps[3:])
     more = f'<details><summary>更早的卷（{len(ps) - 3}）</summary><ul>{more}</ul></details>' if more else ""
@@ -76,12 +76,14 @@ ul{{list-style:none;padding:0;margin:10px 0}} li{{padding:8px 0;border-top:1px s
 .btn{{display:inline-block;padding:7px 12px;border:1px solid #cfcfcf;border-radius:8px;text-decoration:none;color:#1a1a1a;font-size:.9rem;background:#fff}}
 .btn.main{{background:#1a1a1a;color:#fff;border-color:#1a1a1a}}
 .btn.dl{{border-style:dashed}}
+.hint{{background:#fff8e1;border:1px solid #f0d58a;border-radius:8px;padding:8px 10px;font-size:.92rem;margin:8px 0}}
 .muted{{color:#666;font-size:.85rem;margin:4px 0}} .tp{{font-size:.88rem;margin:8px 0}} .tp .btn{{padding:4px 9px;margin-left:4px}}
 details{{margin-top:8px}} summary{{cursor:pointer;font-size:.9rem}}
 .code{{white-space:pre-wrap;overflow-x:auto;font:12.5px/1.55 ui-monospace,"Noto Sans Mono CJK TC",monospace;background:#f6f6f6;padding:10px;border-radius:8px}}
 .tw{{overflow-x:auto}} table{{border-collapse:collapse;font-size:.8rem;margin:6px 0}} td,th{{border:1px solid #e4e4e4;padding:4px 6px;vertical-align:top;text-align:left}}
 </style></head><body><main>
 <h1>回跑包水龍頭</h1>
+<p class="hint"><b>做題前，先展開並閱讀最小場景</b>：先讀最上面的總呼叫，再展開該科卡片下方的「最小場景」，知道每一題在現實裡由哪個 @ 呼叫，再開始作答。</p>
 <p class="muted">打開就能拿卷：每一科最上面那張是最新的；虛線按鈕直接下載。ChatGPT 交資料、Claude 驗收排版之後，這頁每小時自動更新。最後更新：{now}（台北）</p>
 {top}{"".join(cards)}
 <p class="muted"><a href="../index.html">出題總則</a>｜<a href="../改版紀錄.md">改版紀錄</a>｜<a href="https://github.com/PETROCK4399/claude-rerun-pack">GitHub</a></p>
