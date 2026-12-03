@@ -1,0 +1,217 @@
+普生 P₂ 整合版 02
+
+# ─── 區 Ch9｜細胞訊息傳遞｜for q in [Q05, Q06, Q01, Q02, Q03, Q04, Q07, Q08] ───
+# for A, B in zip([Q05], [Q06])：同機制、換一個變數｜共同讀法：撤掉訊號後恢復"…"哪個關閉步驟？
+Q05  @題(["cAMP phosphodiesterase"], "TTa Q05")
+     "The cell selectively reactivates …."
+     hydrolysis of cAMP ｜ relay dephosphorylation ｜ receptor GTP loading ｜ relay phosphorylation
+     最小場景：外界刺激已撤掉，細胞仍有殘餘 cAMP 與帶磷酸的接力蛋白。
+Q06  @題(["the relay-protein phosphatase"], "TSn Q06")
+     "The cell selectively reactivates …."
+     hydrolysis of cAMP ｜ relay dephosphorylation ｜ receptor GTP loading ｜ relay phosphorylation
+     最小場景：外界刺激已撤掉，細胞仍有殘餘 cAMP 與帶磷酸的接力蛋白。
+Q01  @題("首先受阻的是", ["cannot activate its relay"], "P₁ Q01")
+     "The muscle-cell receptor binds the peptide but …."哪一個傳訊環節？
+     signal transduction ｜ hormone secretion ｜ delivery in the bloodstream ｜ ligand binding
+     最小場景：肝細胞與肌細胞都接觸到同一批循環中的胜肽。
+Q02  @題("刺激停止後，突變型會活化", ["hydrolyzes bound GTP faster"], "TTa Q02")
+     "The mutant G protein … than the normal protein."多久？
+     longer than normal ｜ unchanged ｜ shorter than normal ｜ zero
+     最小場景：受體短暫開啟，兩種蛋白起初等量被活化，接著受體關閉。
+Q03  @題("每次啟動有", ["three distinct target proteins"], "TSn Q03")
+     "Each kinase phosphorylates …, with no overlap."幾個靶蛋白被磷酸化？
+     12 ｜ 48 ｜ 36 ｜ 192 ｜ 144
+     最小場景：1 個受體啟動 4 個環化酶，各製 12 個 cAMP，每個 cAMP 對應 1 個活化激酶。
+Q04  @題("報導基因的表現會有", ["constitutively active factor"], "P₁ Q04")
+     "K2 is inhibited, but the cell carries a …."什麼變化？
+     silent until K2 returns ｜ requires K1 to bind DNA ｜ expressed while K2 is inhibited ｜ permanently deleted
+     最小場景：下游因子單獨啟動就足以讓其控制的報導基因表現。
+Q07  @題("靶酵素多半處於", ["the target's only kinase is inhibited"], "P₁ Q07")
+     "The phosphatase stays active; …."什麼狀態？
+     dephosphorylated and inactive ｜ phosphorylated and active ｜ dephosphorylated and active ｜ phosphorylated and inactive
+     最小場景：這種靶酵素起初多帶磷酸，帶磷酸時沒有活性。
+Q08  @題("小體出現後，先延誤", ["miss the clearance cue"], "TTa Q08")
+     "Phagocytes … on apoptotic bodies."哪個步驟？
+     caspase activation ｜ engulfment ｜ body formation ｜ DNA replication
+     最小場景：受損細胞已啟動 caspase，也已把內容物分包在有膜的碎片內。
+# ─── 區 Ch12｜細胞週期｜for q in [Q13, Q14, Q09, Q10, Q11, Q12] ───
+# for A, B in zip([Q13], [Q14])：同機制、換一個變數｜共同讀法：原先限制分裂的是"…"哪項控制？
+Q13  @題(["reattach to a surface"], "P₁ Q13")
+     "Fibroblasts divide again when they …."
+     density-dependent inhibition ｜ lack of mitogen ｜ anchorage dependence ｜ spindle checkpoint
+     最小場景：細胞活著，促分裂訊號一直足夠，前後只改變一項物理條件。
+Q14  @題(["gain space between cells"], "TTa Q14")
+     "Fibroblasts divide again when they …."
+     anchorage dependence ｜ lack of mitogen ｜ density-dependent inhibition ｜ spindle checkpoint
+     最小場景：細胞活著，促分裂訊號一直足夠，前後只改變一項物理條件。
+Q09  @題("子細胞各有", ["first G₁ after division"], "TSn Q09")
+     "The daughter cells are in their …."幾條染色體與染色單體？
+     5; 10 ｜ 10; 10 ｜ 10; 20 ｜ 20; 20
+     最小場景：根尖細胞原先有 2n = 10，母細胞做完一次正常有絲分裂。
+Q10  @題("細胞週期直接卡在", ["cannot enter mitosis"], "P₁ Q10")
+     "The treated cells have doubled their nuclear DNA but …."哪一個轉換？
+     G₁ → S ｜ S → G₂ ｜ metaphase → anaphase ｜ M → G₁ ｜ G₂ → M
+     最小場景：同批培養細胞已完成 DNA 合成，尚未發生染色體分離。
+Q11  @題("細胞仍在等", ["one kinetochore remains unattached"], "TSn Q11")
+     "A bipolar spindle is present, but …."哪一項檢查通過？
+     spindle attachment ｜ S-phase entry ｜ cell-wall assembly ｜ nutrients in G₁
+     最小場景：根尖細胞已出現凝縮的染色體，還看不到姐妹分開。
+Q12  @題("這個分隔界面會朝", ["Golgi vesicles fuse at the center"], "TTa Q12")
+     "… of the dividing root-tip cell."哪個方向長？
+     inward from the wall ｜ along each spindle pole ｜ outward to the wall ｜ into either nucleus
+     最小場景：植物根尖的染色體已分開，兩個子核都看得見。
+# ─── 區 Ch13｜減數分裂與生活史｜for q in [Q15, Q17, Q16, Q18, Q19, Q20] ───
+# 圖：縱軸 number per cell｜橫軸 after S、U: after meiosis I、V: after meiosis II
+# for A, B in zip([Q15], [Q17])：同機制、換一個變數｜共同讀法：每細胞各有"…"幾條染色體與染色單體？
+Q15  @題(["point U"], "TSn Q15")
+     "In the figure of number per cell, read …."
+     12; 24 ｜ 6; 6 ｜ 12; 12 ｜ 6; 12
+     最小場景：原細胞 2n = 12，未複製的染色體以一條染色單體計。
+Q17  @題(["point V"], "TTa Q17")
+     "In the figure of number per cell, read …."
+     6; 12 ｜ 6; 6 ｜ 12; 12 ｜ 3; 6
+     最小場景：原細胞 2n = 12，未複製的染色體以一條染色單體計。
+Q16  @題("這四條染色單體中有", ["two crossovers between the same nonsister chromatids"], "P₁ Q16")
+     "The tetrad has …, both between A and B."幾條帶重組的 A、B 組合？
+     2 ｜ 0 ｜ 4 ｜ 1
+     最小場景：原本的兩條同源染色體在外側標記分別帶 AB 和 ab。
+Q18  @題("隨機受精可得", ["three independently assorting pairs"], "TSn Q18")
+     "Each parent has … of homologs."幾種雙親來源組合？
+     8 ｜ 16 ｜ 36 ｜ 256 ｜ 64
+     最小場景：忽略交叉互換，每條染色體保留來源標籤，兩親的配子可任意配對。
+Q19  @題("新生芽體在這個座位上會是", ["buds by mitosis"], "P₁ Q19")
+     "An Aa diploid yeast cell …."什麼基因型？
+     AA ｜ aa ｜ Aa ｜ a
+     最小場景：這次繁殖沒有突變，也沒有兩個配子核融合。
+Q20  @題("合子共有", ["one unreduced diploid gamete"], "TTa Q20")
+     "At fertilization, … joins its partner."幾套染色體？
+     n ｜ 2n ｜ 4n ｜ 3n
+     最小場景：另一個配子為單倍體，兩個細胞核都會併入合子。
+# ─── 區 Ch14｜孟德爾遺傳｜for q in [Q21, Q23, Q22, Q24, Q25, Q26, Q27, Q28] ───
+# for A, B in zip([Q21], [Q23])：同機制、換一個變數｜共同讀法：子代全為雜合的機率是"…"多少？
+Q21  @題(["three independently assorting loci"], "TSn Q21")
+     "Both parents are heterozygous at …."
+     1/4 ｜ 1/64 ｜ 7/8 ｜ 1/8
+     最小場景：只觀察一個子代，各觀察座位都符合孟德爾分離。
+Q23  @題(["two independently assorting loci"], "TTa Q23")
+     "Both parents are heterozygous at …."
+     1/2 ｜ 1/4 ｜ 1/16 ｜ 3/4
+     最小場景：只觀察一個子代，各觀察座位都符合孟德爾分離。
+Q22  @題("至少一個子代呈隱性的機率是", ["three independently produced offspring"], "P₁ Q22")
+     "An Aa × aa testcross yields …."多少？
+     1/8 ｜ 1/2 ｜ 7/8 ｜ 3/8
+     最小場景：A 對 a 完全顯性，逐一觀察獨立出生子代。
+Q24  @題("得到 B 型子代的機率是", ["AO and AB genotypes"], "TSn Q24")
+     "The parents have …."多少？
+     1/2 ｜ 3/4 ｜ 0 ｜ 1/4
+     最小場景：只考慮 ABO 座位，血型依一般的共顯性與分離規則判讀。
+Q25  @題("此加成模型有", ["each pigment-increasing allele contributes one unit"], "P₁ Q25")
+     "At three loci, …."幾種色階？
+     6 ｜ 27 ｜ 7 ｜ 8
+     最小場景：三個二倍體座位的組合皆可出現，環境不改變色素量。
+Q26  @題("未發病子代帶因的機率是", ["known to be unaffected"], "TSn Q26")
+     "A child of two known carriers is …."多少？
+     2/3 ｜ 1/2 ｜ 1/3 ｜ 3/4
+     最小場景：按完全外顯的常染色體隱性模型，父母均經確認為雜合帶因。
+Q27  @題("未發病父親的基因型是", ["two unaffected parents have an affected daughter"], "TSn Q27")
+     "In this pedigree, …."哪一種？
+     Aa ｜ AA ｜ aa ｜ AA or Aa
+     最小場景：依完全外顯的常染色體隱性模型，且沒有新突變。
+Q28  @題("頻率下降後，顯性判定", ["the heterozygote phenotype stays the same"], "P₁ Q28")
+     "The allele becomes rarer, but …."如何改變？
+     recessive ｜ unchanged ｜ incomplete ｜ lost below 50% frequency
+     最小場景：起初純合與雜合個體都呈同一項計分表型。
+# ─── 區 Ch15｜遺傳的染色體基礎｜for q in [Q30, Q31, Q29, Q32, Q33, Q34] ───
+# for A, B in zip([Q30], [Q31])：同機制、換一個變數｜共同讀法：居中的標記是"…"哪一個？
+Q30  @題(["28 A–C recombinants"], "TSn Q30")
+     "The pairwise testcrosses yield 10 A–B recombinants, 18 B–C recombinants, and …."
+     A ｜ C ｜ B ｜ undetermined
+     最小場景：每組各記錄 200 個子代，此短圖按重組百分率估距並允許直接相加。
+Q31  @題(["8 A–C recombinants"], "P₁ Q31")
+     "The pairwise testcrosses yield 10 A–B recombinants, 18 B–C recombinants, and …."
+     B ｜ A ｜ C ｜ undetermined
+     最小場景：每組各記錄 200 個子代，此短圖按重組百分率估距並允許直接相加。
+Q29  @題("女兒表現此性狀的比例是", ["the father expresses the trait"], "TTa Q29")
+     "The mother is heterozygous and …."多少？
+     0 ｜ 1/2 ｜ 1/4 ｜ 1
+     最小場景：只在女兒中估計，按完全外顯的 X 聯隱性模型。
+Q32  @題("這塊皮膚主要表現", ["inactivates the X carrying allele P"], "TTa Q32")
+     "One early skin lineage …."哪個等位基因？
+     allele P ｜ P and Q equally ｜ neither ｜ allele Q
+     最小場景：母獸的皮膚細胞共有 P、Q 兩種等位基因，該基因受完整的 X 失活控制。
+Q33  @題("合子的染色體數是", ["homologs remain together at meiosis I"], "TSn Q33")
+     "For one chromosome pair, …."多少？
+     2n + 1 ｜ 2n − 1 ｜ 2n ｜ 3n
+     最小場景：減數第二次分裂正常；有額外一條染色體的配子，以及正常 n 配子完成融合。
+Q34  @題("此染色體變異屬於", ["exchange terminal segments"], "P₁ Q34")
+     "Chromosomes 4 and 11 …."哪一類？
+     deletion ｜ paracentric inversion ｜ reciprocal translocation ｜ tandem duplication
+     最小場景：核型中原有的末端片段都找得到，但落在不同的非同源染色體。
+# ─── 區 Ch29｜植物多樣性 I｜for q in [Q41, Q42, Q35, Q36, Q37, Q38, Q39, Q40] ───
+# for A, B in zip([Q41], [Q42])：同機制、換一個變數｜共同讀法：直接受損的是"…"哪類輸導組織？
+Q41  @題(["root-supplied mineral ions"], "TTa Q41")
+     "A stem injury blocks movement of …."
+     phloem ｜ xylem ｜ epidermis ｜ apical meristem
+     最小場景：幼株仍直立，莖表皮完整，阻斷出現在莖內的長途運輸。
+Q42  @題(["leaf-produced sucrose"], "TSn Q42")
+     "A stem injury blocks movement of …."
+     xylem ｜ phloem ｜ epidermis ｜ apical meristem
+     最小場景：幼株仍直立，莖表皮完整，阻斷出現在莖內的長途運輸。
+Q35  @題("共有的特徵支持", ["phragmoplast-guided cell plate assembly"], "TTa Q35")
+     "Both a charophyte and a land plant show …."什麼推論？
+     charophyte seeds ｜ close common ancestry ｜ identical life cycles ｜ loss of photosynthesis
+     最小場景：比較樣本中的其他綠藻能完成胞質分裂，卻未見這種分隔構造。
+Q36  @題("保護層主要緩解", ["a sporopollenin-rich coat"], "TSn Q36")
+     "Each exposed zygote bears …."哪種壓力？
+     loss of stem support ｜ low underwater oxygen ｜ low soil minerals ｜ drying
+     最小場景：池水退去數小時，原本浸水的合子暫時暴露在空氣中。
+Q37  @題("藏卵器中發育的是", ["retained inside the archegonium"], "P₁ Q37")
+     "The fertilized product is …."哪個階段？
+     a diploid sporophyte embryo ｜ a haploid antheridium ｜ a free haploid spore ｜ a seed coat
+     最小場景：苔蘚親體仍連著受精產物，並供應它發育所需的養分。
+Q38  @題("綠色枝葉體是", ["mitosis of a haploid spore"], "TTa Q38")
+     "The green shoot develops by …."哪個世代？
+     a haploid gametophyte ｜ a diploid sporophyte ｜ a haploid sporophyte ｜ a diploid gametophyte
+     最小場景：苔蘚孢子落在濕潤的水溝牆面，萌發前後都沒有受精。
+Q39  @題("切口處的生長會有", ["the apical meristem is excised"], "TSn Q39")
+     "On one gametophyte shoot, …."什麼變化？
+     all cells die ｜ tip becomes a root ｜ no elongation from that tip ｜ n shifts to 2n
+     最小場景：切口以下的成熟組織仍有水分且活著，只觀察原來的莖端。
+Q40  @題("孤立的配子體可採用", ["one gametophyte bears both gametangia"], "P₁ Q40")
+     "In this homosporous fern, …."哪種受精方式？
+     two spores fuse ｜ a sperm divides ｜ gametes from the same body fuse ｜ requires a second body
+     最小場景：兩類配子同時成熟，表面有水膜，且沒有自交不親和。
+# ─── 區 Ch30｜植物多樣性 II｜for q in [Q46, Q47, Q43, Q44, Q45, Q48, Q49, Q50] ───
+# for A, B in zip([Q46], [Q47])：同機制、換一個變數｜共同讀法：缺少的是"…"哪一種融合產物？
+Q46  @題(["the central cell"], "P₁ Q46")
+     "One sperm fails to fuse with …; the other fusion succeeds."
+     3n primary endosperm nucleus ｜ 2n zygote ｜ ovary wall ｜ haploid egg
+     最小場景：二倍體被子植物的胚囊已接到 2 個精子，內有 1 個單倍體卵與 2 個單倍體極核。
+Q47  @題(["the egg"], "TTa Q47")
+     "One sperm fails to fuse with …; the other fusion succeeds."
+     2n zygote ｜ 3n primary endosperm nucleus ｜ maternal integument ｜ pollen tube
+     最小場景：二倍體被子植物的胚囊已接到 2 個精子，內有 1 個單倍體卵與 2 個單倍體極核。
+Q43  @題("同一粒種子的種皮是", ["an aa embryo develops"], "P₁ Q43")
+     "After fertilization, … inside one ovule."什麼基因型？
+     aa ｜ Aa ｜ AA ｜ a
+     最小場景：種子親在這個座位為 Aa，供粉親為 aa。
+Q44  @題("小孢子發育成", ["a haploid microspore divides mitotically"], "TTa Q44")
+     "Inside an anther, …."哪個世代？
+     a male gametophyte ｜ a female gametophyte ｜ a diploid embryo ｜ a seed coat
+     最小場景：具異孢型的植物，孢子位在花藥內，花粉尚未散出。
+Q45  @題("最先被削弱的是", ["mesh admits wind but excludes visitors"], "P₁ Q45")
+     "The …."哪個步驟？
+     xylem growth ｜ sperm–egg fusion after delivery ｜ pollen transfer to stigmas ｜ reserve use after germination
+     最小場景：同批有蜜花罩網後結籽減少；用相容花粉人工授粉，結籽量恢復。
+Q48  @題("這粒種子最直接缺少", ["only the ovule integument is lost"], "TTa Q48")
+     "After fertilization, …."哪個結構？
+     fruit wall ｜ seed coat ｜ embryo ｜ endosperm
+     最小場景：模型中周邊組織、胚與胚乳均能繼續發育。
+Q49  @題("這株屬於", ["pollen grains have three apertures"], "TSn Q49")
+     "It has net-veined leaves and its …."哪一類植物？
+     monocot ｜ eudicot ｜ gymnosperm ｜ moss
+     最小場景：幼苗有兩枚子葉，成熟個體開花。
+Q50  @題("完整種子提供了", ["separated from its storage tissue"], "TTa Q50")
+     "A sprouting embryo, …, soon stops growing."哪種資源？
+     light ｜ a second sperm ｜ haploid chromosomes ｜ organic reserves
+     最小場景：同批完整種子在黑暗中萌發，兩組皆有足夠水與氧。

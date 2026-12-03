@@ -1,0 +1,149 @@
+普化 Ch6 P₂ 整合版 02
+
+# ─── 區 I｜第一定律與能量｜for q in [Q03, Q27, Q01, Q02, Q04, Q05] ───
+# for A, B in zip([Q03], [Q27])：同機制、換一個變數｜共同讀法：要達到這個內能增量，系統得吸收"…"多少熱？
+Q03  @題(["internal energy gain of 22.0 J"], "TSn α03")
+     "The piston process must produce an …."
+     26 J ｜ 70 J ｜ 48 J ｜ 22 J
+     最小場景：密閉氣缸已對外做功 48.0 J，能量只以熱和功交換。
+Q27  @題(["internal energy gain of 38.0 J"], "TSn α03′")
+     "The piston process must produce an …."
+     10 J ｜ 48 J ｜ 38 J ｜ 86 J
+     最小場景：密閉氣缸已對外做功 48.0 J，能量只以熱和功交換。
+Q01  @題("沿路徑 B 進行時，系統交換的熱量帶", ["has 15.0 J of work done on it"], "P₁ Q01")
+     "Along path B, the closed system …."什麼號、是多少？
+     +93 J ｜ +78 J ｜ +63 J ｜ +127 J
+     最小場景：兩路線始末相同；A 路吸收 110 J、對外做功 32.0 J。
+Q02  @題("煞車前後，小車損失的動能是", ["slows from 54.0 to 18.0 km/h"], "TTa Q02")
+     "The cart …."多少？
+     240 kJ ｜ 3.11 kJ ｜ 0.12 kJ ｜ 0.27 kJ ｜ 0.24 kJ
+     最小場景：小車質量 2.40 kg，在平坦路段比較煞車前後瞬間。
+Q04  @題("此反應的焓變減內能變是", ["N₂(g) + 3H₂(g) → 2NH₃(g)"], "P₁ Q04")
+     "The gases react as …."多少？
+     +5.32 kJ ｜ +0.0525 kJ ｜ 0 kJ ｜ −5.32 kJ
+     最小場景：各氣體均以理想氣體處理，溫度 320 K，按方程式進行一次。
+Q05  @題("活塞壓縮完成後，氣體的體積是", ["203 J of work is done on the gas"], "TTa Q09")
+     "During compression, …."多少？
+     1.9 L ｜ 5.9 L ｜ 2 L ｜ 3.9 L
+     最小場景：氣體原占 3.90 L，外壓固定為 760 mmHg（1.00 atm）。
+# ─── 區 II｜功、熱交換與焓｜for q in [Q08, Q28, Q06, Q07, Q09, Q10] ───
+# for A, B in zip([Q08], [Q28])：同機制、換一個變數｜共同讀法：達到這個平衡溫度所需的水量是"…"多少？
+Q08  @題(["reaches 24.0 °C"], "TTa Q30")
+     "With Al (M = 26.98 g/mol, Cₘ = 24.03 J/mol·°C), the mixture …."
+     2.01 × 10³ g ｜ 312 g ｜ 0.38 g ｜ 74.6 g
+     最小場景：鋁塊 25.0 g、80.0 °C，水原是 20.0 °C，杯不吸熱。
+Q28  @題(["reaches 26.0 °C"], "TTa Q30′")
+     "With Al (M = 26.98 g/mol, Cₘ = 24.03 J/mol·°C), the mixture …."
+     1.29 × 10³ g ｜ 47.9 g ｜ 200 g ｜ 0.592 g
+     最小場景：鋁塊 25.0 g、80.0 °C，水原是 20.0 °C，杯不吸熱。
+Q06  @題("試程 I 的內能變化減去試程 II 的內能變化是", ["the second expansion is into a vacuum"], "TSn α06")
+     "The first expansion pushes against a constant external pressure, but …."多少？
+     +405 J ｜ 0 J ｜ −405 J ｜ −4 J
+     最小場景：兩次皆絕熱，各膨脹 2.50 L；試程 I 的固定外壓為 1.60 atm。
+Q07  @題("走兩段路徑時，第二段反應的焓變是", ["A → C has ΔH = −75.0 kJ"], "P₁ Q07")
+     "The direct path …."多少？
+     −53 kJ ｜ +53 kJ ｜ −97 kJ ｜ −75 kJ
+     最小場景：兩段路線首尾與直接路線一致，A → B 為 +22.0 kJ。
+Q09  @題("利用水吸的熱反推，金屬的比熱是", ["a 40.0 g metal sample cools by 20.0 °C"], "TSn α09")
+     "In an insulated cup, …."多少？
+     −1.67 J/g·°C ｜ 8.36 J/g·°C ｜ 66.9 J/g·°C ｜ 1.67 J/g·°C
+     最小場景：杯不吸熱且沒有漏熱，80.0 g 的水升高 4.00 °C。
+Q10  @題("形成指定量的液態水時，標準反應焓變是", ["forms 1.50 mol of H₂O(l)"], "P₁ Q10")
+     "The process … from its elements in their standard states."多少？
+     +429 kJ ｜ −286 kJ ｜ −857 kJ ｜ −429 kJ
+     最小場景：由標準態元素生成液態水，表列生成焓為 −285.8 kJ/mol。
+# ─── 區 III｜量熱與壓力–體積功｜for q in [Q13, Q29, Q11, Q12, Q14, Q15] ───
+# 圖：縱軸 P_ext (atm)｜橫軸 V₁ = 2.50 L、V₂ = 6.50 L
+# for A, B in zip([Q13], [Q29])：同機制、換一個變數｜共同讀法：這條曲線所示膨脹過程的系統功是"…"多少？
+Q13  @題(["curve U"], "P₁ Q13")
+     "In the figure of P_ext (atm), the gas expands along … from V₁ to V₂."
+     +506 J ｜ −506 J ｜ −5 J ｜ −823 J
+     最小場景：體積自 2.50 L 增至 6.50 L；1 L·atm = 101.3 J，外壓依圖讀取。
+Q29  @題(["curve V"], "P₁ Q13′")
+     "In the figure of P_ext (atm), the gas expands along … from V₁ to V₂."
+     −810 J ｜ +810 J ｜ −8 J ｜ −1.32 × 10³ J
+     最小場景：體積自 2.50 L 增至 6.50 L；1 L·atm = 101.3 J，外壓依圖讀取。
+Q11  @題("兩份水在這個比例下混合，平衡溫度是", ["25.0 mL of warm water"], "TTa Q34")
+     "The insulated cup receives … before the cooler portion is added."多少？
+     300 K ｜ 310 K ｜ 320 K ｜ 303 K
+     最小場景：暖水 330 K；另有 75.0 mL 冷水 290 K。水的密度、比熱相同，杯不吸熱。
+Q12  @題("水吸收這份能量後，還有", ["absorbs 6.27 kJ"], "TSn α12")
+     "The open sample at 1 atm …."多少質量留在液相？
+     48.2 g ｜ 47.2 g ｜ 1.85 g ｜ 50 g
+     最小場景：水原有 50.0 g、90.0 °C，1 atm 時 100.0 °C 沸騰；汽化需 2.26 kJ/g。
+Q14  @題("扣回全部量熱吸收後，燃料每克釋放", ["the dry calorimeter adds 0.160 kJ/K"], "TTa Q44")
+     "In addition to the water, … to the heat capacity."多少熱？
+     3.92 kJ/g ｜ 13.2 kJ/g ｜ 3.92 × 10³ kJ/g ｜ 4.12 kJ/g
+     最小場景：炸彈量熱器內燃燒 3.20 g 燃料，750 g 水與器身同升 4.00 K。
+Q15  @題("同一套量熱器接受第二份熱量時，溫度上升", ["the next sample releases 24.0 kJ"], "TSn α15")
+     "In the same bomb calorimeter, …."多少？
+     0.908 K ｜ 2.91 K ｜ 4.4 K ｜ 2.33 K
+     最小場景：第一份苯甲酸 1.25 g，每克放出 26.42 kJ，使同一量熱器升 3.20 K。
+# ─── 區 IV｜反應熱與生成焓｜for q in [Q17, Q30, Q16, Q18, Q19] ───
+# for A, B in zip([Q17], [Q30])：同機制、換一個變數｜共同讀法：樣品完全燃燒時釋放"…"多少熱？
+Q17  @題(["burns 18.0 g of ethanol"], "TTa Q47")
+     "The burner completely …."
+     534 kJ ｜ 2.46 × 10⁴ kJ ｜ 0.534 kJ ｜ 0.391 kJ
+     最小場景：氧氣過量；乙醇 46.07 g/mol，依液態水產物計的燃燒焓為 −1367 kJ/mol。
+Q30  @題(["burns 27.0 g of ethanol"], "TTa Q47′")
+     "The burner completely …."
+     3.69 × 10⁴ kJ ｜ 0.801 kJ ｜ 801 kJ ｜ 0.586 kJ
+     最小場景：氧氣過量；乙醇 46.07 g/mol，依液態水產物計的燃燒焓為 −1367 kJ/mol。
+Q16  @題("按生成的水量正規化後，中和反應焓是", ["40.0 mL of 1.00 M HCl"], "P₁ Q16")
+     "The cup initially contains …."多少？
+     +54.3 kJ/mol ｜ −54.3 kJ/mol ｜ −36.2 kJ/mol ｜ −2.17 kJ/mol
+     最小場景：加入 60.0 mL、1.00 M NaOH，100 g 溶液升 5.20 °C；比熱同水，杯不吸熱。
+Q18  @題("整袋燃料燃燒所釋放的熱量是", ["40.0 L of methane at 1.25 atm"], "TSn α18")
+     "The sealed sample contains …."多少？
+     3.19 × 10⁴ kJ ｜ 18.5 kJ ｜ 1.87 × 10³ kJ ｜ 1.5 × 10³ kJ
+     最小場景：袋內氣體為 17.0 °C，視為理想氣體；甲烷每莫耳完全燃燒放出 891 kJ。
+Q19  @題("把水的物態算進去後，每莫耳乙醇的反應焓是", ["the product water remains gaseous"], "P₁ Q19")
+     "The ethanol burns as C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(g); …."多少？
+     −1.37 × 10³ kJ/mol ｜ −1.23 × 10³ kJ/mol ｜ −1.79 × 10³ kJ/mol ｜ −358 kJ/mol
+     最小場景：表列液態乙醇 −277.7、CO₂ −393.5、氣態水 −241.8、液態水 −285.8 kJ/mol。
+# ─── 區 V｜反應進行量與能量換算｜for q in [Q20, Q31, Q21, Q22, Q23, Q24] ───
+# for A, B in zip([Q20], [Q31])：同機制、換一個變數｜共同讀法：消耗完限量試劑時，這杯混合液的總反應焓是"…"多少？
+Q20  @題(["50.0 mL of 0.200 M KOH"], "TTa Q53")
+     "The acid sample is mixed with …."
+     −1.12 kJ ｜ +0.56 kJ ｜ −0.56 kJ ｜ −112 kJ
+     最小場景：酸液 40.0 mL、0.250 M，硫酸比 KOH 為 1:2；每一反應莫耳 −112 kJ。
+Q31  @題(["50.0 mL of 0.500 M KOH"], "TTa Q53′")
+     "The acid sample is mixed with …."
+     −1.4 kJ ｜ +1.12 kJ ｜ −112 kJ ｜ −1.12 kJ
+     最小場景：酸液 40.0 mL、0.250 M，硫酸比 KOH 為 1:2；每一反應莫耳 −112 kJ。
+Q21  @題("依這次放熱量，實際消耗的氯氣有", ["releases 61.65 kJ at constant pressure"], "TSn α21")
+     "The reaction …."多少克？
+     10.6 g ｜ 2.66 g ｜ 5.32 g ｜ 0.075 g
+     最小場景：2 mol 鈉對 1 mol 氯氣；每一反應莫耳 −822 kJ，氯氣 70.90 g/mol。
+Q22  @題("校正後，整套量熱器的熱容量是", ["the bomb warms by 1.80 °C"], "P₁ Q22")
+     "Combustion is complete and …."多少？
+     −8.67 kJ/K ｜ 8.67 kJ/K ｜ 13.3 kJ/K ｜ 28.1 kJ/K
+     最小場景：放入 0.650 g 校正物，每克在定容燃燒時 ΔE = −24.0 kJ，外部不漏熱。
+Q23  @題("乙炔對丁烷的有用能量比是", ["35% for acetylene and 25% for butane"], "TTa Q95")
+     "The useful-energy efficiencies are …."多少？
+     0.632 ｜ 1.41 ｜ 0.452 ｜ 1.58
+     最小場景：兩氣同溫同壓等體積；依乙炔、丁烷順序，49.9／49.5 kJ/g、26.04／58.12 g/mol。
+Q24  @題("所有中間物消去後，目標反應的焓變是", ["3E + 6F → 6A + 3B"], "TSn α24")
+     "The target is …."多少？
+     −66 kJ ｜ +22 kJ ｜ +66 kJ ｜ +42 kJ
+     最小場景：2A + B → C 為 −36，C → D + E 為 +22，D → 2F 為 −8 kJ。
+# ─── 區 VI｜燃料與赫斯定律｜for q in [Q26, Q32, Q25] ───
+# for A, B in zip([Q26], [Q32])：同機制、換一個變數｜共同讀法：對應此反應量的焓變是"…"多少？
+Q26  @題(["consumes 1.00 mol of CO"], "TTa Q63")
+     "The shift reaction … with excess steam to form CO₂ and H₂."
+     +41.2 kJ ｜ −82.4 kJ ｜ −41.2 kJ ｜ −525 kJ
+     最小場景：CO、H₂ 的燃燒產物分別為 CO₂、H₂O(g)，各 2 mol 放熱 566.0、483.6 kJ。
+Q32  @題(["consumes 2.50 mol of CO"], "TTa Q63′")
+     "The shift reaction … with excess steam to form CO₂ and H₂."
+     +103 kJ ｜ −103 kJ ｜ −206 kJ ｜ −1.31 × 10³ kJ
+     最小場景：CO、H₂ 的燃燒產物分別為 CO₂、H₂O(g)，各 2 mol 放熱 566.0、483.6 kJ。
+Q25  @題("算到有用熱量時，要燃燒", ["64.0% of the heat reaches the load"], "P₁ Q25")
+     "The burner is operated so that …."多少克氫氣？
+     8.81 g ｜ 5.64 g ｜ 3.61 g ｜ 4.37 g
+     最小場景：負載需要 800 kJ；氫氣 2.016 g/mol，完全燃燒每莫耳放熱 286 kJ。
+II-1  非選
+     The target is C(s) + 2H₂(g) → CH₄(g). Use (1) CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l), −890.3 kJ; (2) C(s) + O₂(g) → CO₂(g), −393.5 kJ; (3) H₂(g) + ½O₂(g) → H₂O(l), −285.8 kJ. Write the reversal, multiplier, and signed ΔH = ___.
+     最小場景：甲烷、碳、氫各自的燃燒焓為 −890.3、−393.5、−285.8 kJ，以液態水為終態。
+II-2  非選
+     In the insulated cup, 0.196 g of zinc reacts completely with excess HCl. Use M(Zn) = 65.38 g/mol; 80.0 g of solution warms from 20.0 °C to 21.4 °C. Use c = 4.18 J/g·°C and neglect cup heat capacity. Show q(solution), n(Zn), and signed ΔH per mole of Zn = ___.
+     最小場景：鋅的莫耳質量 65.38 g/mol，80.0 g 溶液由 20.0 升至 21.4 °C，比熱同水，杯不吸熱。

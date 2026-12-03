@@ -1,0 +1,1336 @@
+{
+  "title": "普化 Ch6 P₂ 整合版 02",
+  "sub": "常數 R = 8.314 J/mol·K = 0.08206 L·atm/mol·K｜1 L·atm = 101.3 J｜c(水) = 4.18 J/g·°C。",
+  "zones": [
+    {
+      "id": "I",
+      "名": "第一定律與能量",
+      "qs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        27
+      ],
+      "zip": [
+        [
+          3,
+          27
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "II",
+      "名": "功、熱交換與焓",
+      "qs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        28
+      ],
+      "zip": [
+        [
+          8,
+          28
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "III",
+      "名": "量熱與壓力–體積功",
+      "qs": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        29
+      ],
+      "zip": [
+        [
+          13,
+          29
+        ]
+      ],
+      "圖": {
+        "y": "P_ext (atm)",
+        "x": [
+          "V₁ = 2.50 L",
+          "V₂ = 6.50 L"
+        ],
+        "series": [
+          {
+            "name": "curve U",
+            "v": [
+              1.25,
+              1.25
+            ]
+          },
+          {
+            "name": "curve V",
+            "v": [
+              2.0,
+              2.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "IV",
+      "名": "反應熱與生成焓",
+      "qs": [
+        16,
+        17,
+        18,
+        19,
+        30
+      ],
+      "zip": [
+        [
+          17,
+          30
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "V",
+      "名": "反應進行量與能量換算",
+      "qs": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        31
+      ],
+      "zip": [
+        [
+          20,
+          31
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "VI",
+      "名": "燃料與赫斯定律",
+      "qs": [
+        25,
+        26,
+        32
+      ],
+      "zip": [
+        [
+          26,
+          32
+        ]
+      ],
+      "圖": null
+    }
+  ],
+  "items": [
+    {
+      "n": 1,
+      "母": "P₁ Q01",
+      "讀": "沿路徑 B 進行時，系統交換的熱量帶什麼號、是多少？",
+      "錨": [
+        "has 15.0 J of work done on it"
+      ],
+      "題": "Both paths connect the same states. Along path A, the system absorbs 110 J and does 32.0 J of work. Along path B, the closed system has 15.0 J of work done on it. The signed heat q on path B is ___.",
+      "核": "Along path B, the closed system has 15.0 J of work done on it.",
+      "場景": "兩路線始末相同；A 路吸收 110 J、對外做功 32.0 J。",
+      "選": [
+        "+93 J",
+        "+78 J",
+        "+63 J",
+        "+127 J"
+      ],
+      "答": "C",
+      "正解式": "110-32-15",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "把外界對系統的功從正號當成負號",
+          "式": "110-32+15"
+        },
+        "B": {
+          "⚑": "必要",
+          "由": "停在狀態函數 ΔE",
+          "式": "110-32"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "反轉路徑 A 系統做功的符號",
+          "式": "110+32-15"
+        }
+      }
+    },
+    {
+      "n": 2,
+      "母": "TTa Q02",
+      "讀": "煞車前後，小車損失的動能是多少？",
+      "錨": [
+        "slows from 54.0 to 18.0 km/h"
+      ],
+      "題": "A 2.40 kg cart rolls on a level track. The cart slows from 54.0 to 18.0 km/h. The magnitude of its kinetic energy loss is ___.",
+      "核": "The cart slows from 54.0 to 18.0 km/h.",
+      "場景": "小車質量 2.40 kg，在平坦路段比較煞車前後瞬間。",
+      "選": [
+        "240 kJ",
+        "3.11 kJ",
+        "0.12 kJ",
+        "0.27 kJ",
+        "0.24 kJ"
+      ],
+      "答": "E",
+      "正解式": "0.5*2.4*((54/3.6)**2-(18/3.6)**2)/1000",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "焦耳數值未除以 1000",
+          "式": "0.5*2.4*((54/3.6)**2-(18/3.6)**2)"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "km/h 未換成 m/s",
+          "式": "0.5*2.4*(54**2-18**2)/1000"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "將平方差當成速度差的平方",
+          "式": "0.5*2.4*((54-18)/3.6)**2/1000"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "漏減末態動能",
+          "式": "0.5*2.4*(54/3.6)**2/1000"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "母": "TSn α03",
+      "讀": "要達到這個內能增量，系統得吸收多少熱？",
+      "錨": [
+        "internal energy gain of 22.0 J"
+      ],
+      "題": "A closed gas does 48.0 J of work on the surroundings and exchanges energy only as heat and work. The piston process must produce an internal energy gain of 22.0 J. The required heat input is ___.",
+      "核": "The piston process must produce an internal energy gain of 22.0 J.",
+      "場景": "密閉氣缸已對外做功 48.0 J，能量只以熱和功交換。",
+      "選": [
+        "26 J",
+        "70 J",
+        "48 J",
+        "22 J"
+      ],
+      "答": "B",
+      "正解式": "22+48",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "把做功與內能增量相減",
+          "式": "48-22"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "只補回輸出的功",
+          "式": "48"
+        },
+        "D": {
+          "⚑": "對象",
+          "由": "把內能變化當作全部所吸收的熱",
+          "式": "22"
+        }
+      }
+    },
+    {
+      "n": 4,
+      "母": "P₁ Q04",
+      "讀": "此反應的焓變減內能變是多少？",
+      "錨": [
+        "N₂(g) + 3H₂(g) → 2NH₃(g)"
+      ],
+      "題": "Take all gases as ideal at 320 K and use R = 8.314 J mol⁻¹ K⁻¹. The gases react as N₂(g) + 3H₂(g) → 2NH₃(g). For one reaction as written, ΔH − ΔE is ___.",
+      "核": "The gases react as N₂(g) + 3H₂(g) → 2NH₃(g).",
+      "場景": "各氣體均以理想氣體處理，溫度 320 K，按方程式進行一次。",
+      "選": [
+        "+5.32 kJ",
+        "+0.0525 kJ",
+        "0 kJ",
+        "−5.32 kJ"
+      ],
+      "答": "D",
+      "正解式": "(2-4)*8.314*320/1000",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "把反應物減產物",
+          "式": "(4-2)*8.314*320/1000"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "使用 L·atm 的 R 卻當成 J",
+          "式": "2*0.08206*320/1000"
+        },
+        "C": {
+          "⚑": "條件",
+          "由": "忽略反應使氣體總莫耳數減少",
+          "式": "0*8.314*320"
+        }
+      }
+    },
+    {
+      "n": 5,
+      "母": "TTa Q09",
+      "讀": "活塞壓縮完成後，氣體的體積是多少？",
+      "錨": [
+        "203 J of work is done on the gas"
+      ],
+      "題": "A piston initially encloses 3.90 L against a constant 760 mmHg (1.00 atm). During compression, 203 J of work is done on the gas. The final volume is ___.",
+      "核": "During compression, 203 J of work is done on the gas.",
+      "場景": "氣體原占 3.90 L，外壓固定為 760 mmHg（1.00 atm）。",
+      "選": [
+        "1.9 L",
+        "5.9 L",
+        "2 L",
+        "3.9 L"
+      ],
+      "答": "A",
+      "正解式": "3.90-203/101.3",
+      "錯選項": {
+        "B": {
+          "⚑": "方向",
+          "由": "把受壓縮誤作膨脹",
+          "式": "3.90+203/101.3"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "只算體積變化量",
+          "式": "203/101.3"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "把 760 mmHg 的數字當作 atm",
+          "式": "3.90-203/(760*101.3)"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "母": "TSn α06",
+      "讀": "試程 I 的內能變化減去試程 II 的內能變化是多少？",
+      "錨": [
+        "the second expansion is into a vacuum"
+      ],
+      "題": "In two adiabatic trials, a gas expands by 2.50 L each time. The external pressure in trial I is 1.60 atm. The first expansion pushes against a constant external pressure, but the second expansion is into a vacuum. ΔE(I) − ΔE(II) is ___.",
+      "核": "The first expansion pushes against a constant external pressure, but the second expansion is into a vacuum.",
+      "場景": "兩次皆絕熱，各膨脹 2.50 L；試程 I 的固定外壓為 1.60 atm。",
+      "選": [
+        "+405 J",
+        "0 J",
+        "−405 J",
+        "−4 J"
+      ],
+      "答": "C",
+      "正解式": "-1.60*2.50*101.3",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "膨脹時對系統的功為負",
+          "式": "1.60*2.50*101.3"
+        },
+        "B": {
+          "⚑": "條件",
+          "由": "忽略試程 I 有非零外壓",
+          "式": "0"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "沒有把 L·atm 換成 J",
+          "式": "-1.60*2.50"
+        }
+      }
+    },
+    {
+      "n": 7,
+      "母": "P₁ Q07",
+      "讀": "走兩段路徑時，第二段反應的焓變是多少？",
+      "錨": [
+        "A → C has ΔH = −75.0 kJ"
+      ],
+      "題": "An alternate route runs A → B → C. Its first step is +22.0 kJ. The direct path A → C has ΔH = −75.0 kJ. The signed enthalpy change for B → C is ___.",
+      "核": "The direct path A → C has ΔH = −75.0 kJ.",
+      "場景": "兩段路線首尾與直接路線一致，A → B 為 +22.0 kJ。",
+      "選": [
+        "−53 kJ",
+        "+53 kJ",
+        "−97 kJ",
+        "−75 kJ"
+      ],
+      "答": "C",
+      "正解式": "-75-22",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "從全程扣第一段時應減去正值",
+          "式": "-75+22"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "直接路徑未逆轉",
+          "式": "75-22"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "漏掉第一段的焓變",
+          "式": "-75"
+        }
+      }
+    },
+    {
+      "n": 8,
+      "母": "TTa Q30",
+      "讀": "達到這個平衡溫度所需的水量是多少？",
+      "錨": [
+        "reaches 24.0 °C"
+      ],
+      "題": "A 25.0 g Al block (M = 26.98 g/mol, Cₘ = 24.03 J/mol·°C) at 80.0 °C is put into water initially at 20.0 °C. Neglect the cup. With Al (M = 26.98 g/mol, Cₘ = 24.03 J/mol·°C), the mixture reaches 24.0 °C. The water mass is ___.",
+      "核": "With Al (M = 26.98 g/mol, Cₘ = 24.03 J/mol·°C), the mixture reaches 24.0 °C.",
+      "場景": "鋁塊 25.0 g、80.0 °C，水原是 20.0 °C，杯不吸熱。",
+      "選": [
+        "2.01 × 10³ g",
+        "312 g",
+        "0.38 g",
+        "74.6 g"
+      ],
+      "答": "D",
+      "正解式": "(25/26.98)*24.03*(80-24)/(4.18*(24-20))",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "把莫耳熱容量直接乘質量",
+          "式": "25*24.03*(80-24)/(4.18*(24-20))"
+        },
+        "B": {
+          "⚑": "必要",
+          "由": "漏除水的比熱",
+          "式": "(25/26.98)*24.03*(80-24)/(24-20)"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "對調鋁與水各自的溫差",
+          "式": "(25/26.98)*24.03*(24-20)/(4.18*(80-24))"
+        }
+      }
+    },
+    {
+      "n": 9,
+      "母": "TSn α09",
+      "讀": "利用水吸的熱反推，金屬的比熱是多少？",
+      "錨": [
+        "a 40.0 g metal sample cools by 20.0 °C"
+      ],
+      "題": "Exactly 80.0 g of water warms by 4.00 °C. Neglect the cup and other losses. In an insulated cup, a 40.0 g metal sample cools by 20.0 °C. The metal's specific heat is ___.",
+      "核": "In an insulated cup, a 40.0 g metal sample cools by 20.0 °C.",
+      "場景": "杯不吸熱且沒有漏熱，80.0 g 的水升高 4.00 °C。",
+      "選": [
+        "−1.67 J/g·°C",
+        "8.36 J/g·°C",
+        "66.9 J/g·°C",
+        "1.67 J/g·°C"
+      ],
+      "答": "D",
+      "正解式": "80*4.18*4/(40*20)",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "用負熱量卻把金屬降溫當正溫差",
+          "式": "-80*4.18*4/(40*20)"
+        },
+        "B": {
+          "⚑": "對象",
+          "由": "使用水的溫差而非金屬的",
+          "式": "80*4.18*4/(40*4)"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "停在熱容量，漏除金屬質量",
+          "式": "80*4.18*4/20"
+        }
+      }
+    },
+    {
+      "n": 10,
+      "母": "P₁ Q10",
+      "讀": "形成指定量的液態水時，標準反應焓變是多少？",
+      "錨": [
+        "forms 1.50 mol of H₂O(l)"
+      ],
+      "題": "The tabulated ΔH°f of H₂O(l) is −285.8 kJ/mol. The process forms 1.50 mol of H₂O(l) from its elements in their standard states. The signed enthalpy change is ___.",
+      "核": "The process forms 1.50 mol of H₂O(l) from its elements in their standard states.",
+      "場景": "由標準態元素生成液態水，表列生成焓為 −285.8 kJ/mol。",
+      "選": [
+        "+429 kJ",
+        "−286 kJ",
+        "−857 kJ",
+        "−429 kJ"
+      ],
+      "答": "D",
+      "正解式": "-285.8*1.50",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "誤算分解反應",
+          "式": "285.8*1.50"
+        },
+        "B": {
+          "⚑": "必要",
+          "由": "仍停在每莫耳",
+          "式": "-285.8"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "把平衡式的係數重複乘入",
+          "式": "-285.8*3.00"
+        }
+      }
+    },
+    {
+      "n": 11,
+      "母": "TTa Q34",
+      "讀": "兩份水在這個比例下混合，平衡溫度是多少？",
+      "錨": [
+        "25.0 mL of warm water"
+      ],
+      "題": "Warm water is at 330 K and 75.0 mL of cooler water starts at 290 K. Treat densities and specific heats as equal and neglect the cup. The insulated cup receives 25.0 mL of warm water before the cooler portion is added. The final temperature is ___.",
+      "核": "The insulated cup receives 25.0 mL of warm water before the cooler portion is added.",
+      "場景": "暖水 330 K；另有 75.0 mL 冷水 290 K。水的密度、比熱相同，杯不吸熱。",
+      "選": [
+        "300 K",
+        "310 K",
+        "320 K",
+        "303 K"
+      ],
+      "答": "A",
+      "正解式": "(25*330+75*290)/(25+75)",
+      "錯選項": {
+        "B": {
+          "⚑": "必要",
+          "由": "未依質量加權",
+          "式": "(330+290)/2"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "暖水和冷水的體積對調",
+          "式": "(75*330+25*290)/(25+75)"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "分母取冷水量而非總水量",
+          "式": "290+(330-290)*25/75"
+        }
+      }
+    },
+    {
+      "n": 12,
+      "母": "TSn α12",
+      "讀": "水吸收這份能量後，還有多少質量留在液相？",
+      "錨": [
+        "absorbs 6.27 kJ"
+      ],
+      "題": "There are initially 50.0 g of liquid water at 90.0 °C. Water boils at 100.0 °C and ΔHᵥₐₚ = 2.26 kJ/g. The open sample at 1 atm absorbs 6.27 kJ. The remaining liquid mass is ___.",
+      "核": "The open sample at 1 atm absorbs 6.27 kJ.",
+      "場景": "水原有 50.0 g、90.0 °C，1 atm 時 100.0 °C 沸騰；汽化需 2.26 kJ/g。",
+      "選": [
+        "48.2 g",
+        "47.2 g",
+        "1.85 g",
+        "50 g"
+      ],
+      "答": "A",
+      "正解式": "50-(6.27-50*4.18*(100-90)/1000)/2.26",
+      "錯選項": {
+        "B": {
+          "⚑": "必要",
+          "由": "未先扣掉升溫所需能量",
+          "式": "50-6.27/2.26"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "算的是氣相質量",
+          "式": "(6.27-50*4.18*(100-90)/1000)/2.26"
+        },
+        "D": {
+          "⚑": "條件",
+          "由": "未檢查供熱已超過升至沸點的熱量",
+          "式": "50"
+        }
+      }
+    },
+    {
+      "n": 13,
+      "母": "P₁ Q13",
+      "讀": "這條曲線所示膨脹過程的系統功是多少？",
+      "錨": [
+        "curve U"
+      ],
+      "題": "The axes use litres and atmospheres. Use 1 L·atm = 101.3 J. In the figure of P_ext (atm), the gas expands along curve U from V₁ to V₂. The signed work on the gas is ___.",
+      "核": "In the figure of P_ext (atm), the gas expands along curve U from V₁ to V₂.",
+      "場景": "體積自 2.50 L 增至 6.50 L；1 L·atm = 101.3 J，外壓依圖讀取。",
+      "選": [
+        "+506 J",
+        "−506 J",
+        "−5 J",
+        "−823 J"
+      ],
+      "答": "B",
+      "正解式": "-1.25*(6.5-2.5)*101.3",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "系統膨脹功為負",
+          "式": "1.25*(6.5-2.5)*101.3"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "未換算焦耳",
+          "式": "-1.25*(6.5-2.5)"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "末體積取代體積差",
+          "式": "-1.25*6.5*101.3"
+        }
+      }
+    },
+    {
+      "n": 14,
+      "母": "TTa Q44",
+      "讀": "扣回全部量熱吸收後，燃料每克釋放多少熱？",
+      "錨": [
+        "the dry calorimeter adds 0.160 kJ/K"
+      ],
+      "題": "A 3.20 g fuel burns completely in the bomb and warms 750 g of water and the calorimeter by 4.00 K. In addition to the water, the dry calorimeter adds 0.160 kJ/K to the heat capacity. The heat released per gram of fuel is ___.",
+      "核": "In addition to the water, the dry calorimeter adds 0.160 kJ/K to the heat capacity.",
+      "場景": "炸彈量熱器內燃燒 3.20 g 燃料，750 g 水與器身同升 4.00 K。",
+      "選": [
+        "3.92 kJ/g",
+        "13.2 kJ/g",
+        "3.92 × 10³ kJ/g",
+        "4.12 kJ/g"
+      ],
+      "答": "D",
+      "正解式": "(750*4.18/1000+0.160)*4.00/3.20",
+      "錯選項": {
+        "A": {
+          "⚑": "必要",
+          "由": "漏算器身吸熱",
+          "式": "(750*4.18/1000)*4.00/3.20"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "未除以燃料質量",
+          "式": "(750*4.18/1000+0.160)*4.00"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "水的熱容量以 J/K 代入 kJ/K",
+          "式": "(750*4.18+0.160)*4.00/3.20"
+        }
+      }
+    },
+    {
+      "n": 15,
+      "母": "TSn α15",
+      "讀": "同一套量熱器接受第二份熱量時，溫度上升多少？",
+      "錨": [
+        "the next sample releases 24.0 kJ"
+      ],
+      "題": "Burning 1.25 g of benzoic acid releases 26.42 kJ per gram and raises this calorimeter by 3.20 K. In the same bomb calorimeter, the next sample releases 24.0 kJ. The next temperature rise is ___.",
+      "核": "In the same bomb calorimeter, the next sample releases 24.0 kJ.",
+      "場景": "第一份苯甲酸 1.25 g，每克放出 26.42 kJ，使同一量熱器升 3.20 K。",
+      "選": [
+        "0.908 K",
+        "2.91 K",
+        "4.4 K",
+        "2.33 K"
+      ],
+      "答": "D",
+      "正解式": "24/(1.25*26.42/3.20)",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "把每克放熱量當器材每 K 的熱容量",
+          "式": "24/26.42"
+        },
+        "B": {
+          "⚑": "必要",
+          "由": "漏乘已知燃燒質量",
+          "式": "24/(26.42/3.20)"
+        },
+        "C": {
+          "⚑": "方向",
+          "由": "把兩次供熱量的比值倒置",
+          "式": "(1.25*26.42/24)*3.20"
+        }
+      }
+    },
+    {
+      "n": 16,
+      "母": "P₁ Q16",
+      "讀": "按生成的水量正規化後，中和反應焓是多少？",
+      "錨": [
+        "40.0 mL of 1.00 M HCl"
+      ],
+      "題": "Add 60.0 mL of 1.00 M NaOH. The 100 g solution warms by 5.20 °C. Use the specific heat of water and neglect the cup. The cup initially contains 40.0 mL of 1.00 M HCl. The signed enthalpy per mole of water formed is ___.",
+      "核": "The cup initially contains 40.0 mL of 1.00 M HCl.",
+      "場景": "加入 60.0 mL、1.00 M NaOH，100 g 溶液升 5.20 °C；比熱同水，杯不吸熱。",
+      "選": [
+        "+54.3 kJ/mol",
+        "−54.3 kJ/mol",
+        "−36.2 kJ/mol",
+        "−2.17 kJ/mol"
+      ],
+      "答": "B",
+      "正解式": "-100*4.18*5.20/1000/(0.04*1.00)",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "取成溶液吸熱的正號",
+          "式": "100*4.18*5.20/1000/0.04"
+        },
+        "C": {
+          "⚑": "條件",
+          "由": "以過量的 NaOH 當生成水的莫耳數",
+          "式": "-100*4.18*5.20/1000/0.060"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "算到總放熱，未除生成量",
+          "式": "-100*4.18*5.20/1000"
+        }
+      }
+    },
+    {
+      "n": 17,
+      "母": "TTa Q47",
+      "讀": "樣品完全燃燒時釋放多少熱？",
+      "錨": [
+        "burns 18.0 g of ethanol"
+      ],
+      "題": "Oxygen is in excess. Ethanol has M = 46.07 g/mol and ΔHcomb = −1367 kJ/mol for the specified liquid products. The burner completely burns 18.0 g of ethanol. The magnitude of the heat released is ___.",
+      "核": "The burner completely burns 18.0 g of ethanol.",
+      "場景": "氧氣過量；乙醇 46.07 g/mol，依液態水產物計的燃燒焓為 −1367 kJ/mol。",
+      "選": [
+        "534 kJ",
+        "2.46 × 10⁴ kJ",
+        "0.534 kJ",
+        "0.391 kJ"
+      ],
+      "答": "A",
+      "正解式": "18/46.07*1367",
+      "錯選項": {
+        "B": {
+          "⚑": "層級",
+          "由": "用克直接乘每莫耳熱量",
+          "式": "18*1367"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "單位已為 kJ，不能再除 1000",
+          "式": "18/46.07*1.367"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "停在莫耳數",
+          "式": "18/46.07"
+        }
+      }
+    },
+    {
+      "n": 18,
+      "母": "TSn α18",
+      "讀": "整袋燃料燃燒所釋放的熱量是多少？",
+      "錨": [
+        "40.0 L of methane at 1.25 atm"
+      ],
+      "題": "Treat CH₄ at 17.0 °C as ideal. Complete combustion releases 891 kJ/mol. The sealed sample contains 40.0 L of methane at 1.25 atm. The magnitude of heat released by the entire sample is ___.",
+      "核": "The sealed sample contains 40.0 L of methane at 1.25 atm.",
+      "場景": "袋內氣體為 17.0 °C，視為理想氣體；甲烷每莫耳完全燃燒放出 891 kJ。",
+      "選": [
+        "3.19 × 10⁴ kJ",
+        "18.5 kJ",
+        "1.87 × 10³ kJ",
+        "1.5 × 10³ kJ"
+      ],
+      "答": "C",
+      "正解式": "(1.25*40)/(0.08206*(17+273.15))*891",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "使用攝氏讀值而非 K",
+          "式": "(1.25*40)/(0.08206*17)*891"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "L·atm 用了 J 的 R",
+          "式": "(1.25*40)/(8.314*(17+273.15))*891"
+        },
+        "D": {
+          "⚑": "條件",
+          "由": "誤把實際壓力當作 1 atm",
+          "式": "40/(0.08206*(17+273.15))*891"
+        }
+      }
+    },
+    {
+      "n": 19,
+      "母": "P₁ Q19",
+      "讀": "把水的物態算進去後，每莫耳乙醇的反應焓是多少？",
+      "錨": [
+        "the product water remains gaseous"
+      ],
+      "題": "Use ΔH°f (kJ/mol): ethanol(l) −277.7, CO₂(g) −393.5, H₂O(g) −241.8 and H₂O(l) −285.8. The ethanol burns as C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(g); the product water remains gaseous. The signed ΔH° per mole of ethanol is ___.",
+      "核": "The ethanol burns as C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(g); the product water remains gaseous.",
+      "場景": "表列液態乙醇 −277.7、CO₂ −393.5、氣態水 −241.8、液態水 −285.8 kJ/mol。",
+      "選": [
+        "−1.37 × 10³ kJ/mol",
+        "−1.23 × 10³ kJ/mol",
+        "−1.79 × 10³ kJ/mol",
+        "−358 kJ/mol"
+      ],
+      "答": "B",
+      "正解式": "2*(-393.5)+3*(-241.8)-(-277.7)",
+      "錯選項": {
+        "A": {
+          "⚑": "條件",
+          "由": "採用液態水的表列值",
+          "式": "2*(-393.5)+3*(-285.8)-(-277.7)"
+        },
+        "C": {
+          "⚑": "方向",
+          "由": "反應物生成焓應扣除",
+          "式": "2*(-393.5)+3*(-241.8)+(-277.7)"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "漏乘兩種生成物的化學計量係數",
+          "式": "-393.5-241.8-(-277.7)"
+        }
+      }
+    },
+    {
+      "n": 20,
+      "母": "TTa Q53",
+      "讀": "消耗完限量試劑時，這杯混合液的總反應焓是多少？",
+      "錨": [
+        "50.0 mL of 0.200 M KOH"
+      ],
+      "題": "Use 40.0 mL of 0.250 M H₂SO₄. For H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, ΔH° = −112 kJ as written. The acid sample is mixed with 50.0 mL of 0.200 M KOH. The signed enthalpy change is ___.",
+      "核": "The acid sample is mixed with 50.0 mL of 0.200 M KOH.",
+      "場景": "酸液 40.0 mL、0.250 M，硫酸比 KOH 為 1:2；每一反應莫耳 −112 kJ。",
+      "選": [
+        "−1.12 kJ",
+        "+0.56 kJ",
+        "−0.56 kJ",
+        "−112 kJ"
+      ],
+      "答": "C",
+      "正解式": "-112*min(0.040*0.250,0.050*0.200/2)",
+      "錯選項": {
+        "A": {
+          "⚑": "條件",
+          "由": "取了過量試劑可推的反應進行量",
+          "式": "-112*(0.040*0.250)"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "把反應放熱寫成吸熱",
+          "式": "+112*min(0.040*0.250,0.050*0.200/2)"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "沒有乘以實際反應進行量",
+          "式": "-112"
+        }
+      }
+    },
+    {
+      "n": 21,
+      "母": "TSn α21",
+      "讀": "依這次放熱量，實際消耗的氯氣有多少克？",
+      "錨": [
+        "releases 61.65 kJ at constant pressure"
+      ],
+      "題": "For 2Na(s) + Cl₂(g) → 2NaCl(s), ΔH = −822 kJ as written. Use M(Cl₂) = 70.90 g/mol. The reaction releases 61.65 kJ at constant pressure. The chlorine mass consumed is ___.",
+      "核": "The reaction releases 61.65 kJ at constant pressure.",
+      "場景": "2 mol 鈉對 1 mol 氯氣；每一反應莫耳 −822 kJ，氯氣 70.90 g/mol。",
+      "選": [
+        "10.6 g",
+        "2.66 g",
+        "5.32 g",
+        "0.075 g"
+      ],
+      "答": "C",
+      "正解式": "61.65/822*70.90",
+      "錯選項": {
+        "A": {
+          "⚑": "對象",
+          "由": "錯把鈉的係數套到氯氣",
+          "式": "2*61.65/822*70.90"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "使用氯原子而非氯分子莫耳質量",
+          "式": "61.65/822*35.45"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "停在莫耳數",
+          "式": "61.65/822"
+        }
+      }
+    },
+    {
+      "n": 22,
+      "母": "P₁ Q22",
+      "讀": "校正後，整套量熱器的熱容量是多少？",
+      "錨": [
+        "the bomb warms by 1.80 °C"
+      ],
+      "題": "A 0.650 g calibrant has ΔE = −24.0 kJ/g. Neglect heat transfer outside the calorimeter. Combustion is complete and the bomb warms by 1.80 °C. The calorimeter's total heat capacity is ___.",
+      "核": "Combustion is complete and the bomb warms by 1.80 °C.",
+      "場景": "放入 0.650 g 校正物，每克在定容燃燒時 ΔE = −24.0 kJ，外部不漏熱。",
+      "選": [
+        "−8.67 kJ/K",
+        "8.67 kJ/K",
+        "13.3 kJ/K",
+        "28.1 kJ/K"
+      ],
+      "答": "B",
+      "正解式": "0.650*24/1.80",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "沿用燃料 ΔE 的負號",
+          "式": "-0.650*24/1.80"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "漏乘校正物質量",
+          "式": "24/1.80"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "應除以觀測溫升",
+          "式": "0.650*24*1.80"
+        }
+      }
+    },
+    {
+      "n": 23,
+      "母": "TTa Q95",
+      "讀": "乙炔對丁烷的有用能量比是多少？",
+      "錨": [
+        "35% for acetylene and 25% for butane"
+      ],
+      "題": "Compare equal gas volumes at the same T and P. Acetylene: 49.9 kJ/g, 26.04 g/mol. Butane: 49.5 kJ/g, 58.12 g/mol. The useful-energy efficiencies are 35% for acetylene and 25% for butane. The useful energy ratio acetylene/butane is ___.",
+      "核": "The useful-energy efficiencies are 35% for acetylene and 25% for butane.",
+      "場景": "兩氣同溫同壓等體積；依乙炔、丁烷順序，49.9／49.5 kJ/g、26.04／58.12 g/mol。",
+      "選": [
+        "0.632",
+        "1.41",
+        "0.452",
+        "1.58"
+      ],
+      "答": "A",
+      "正解式": ".35*49.9*26.04/(.25*49.5*58.12)",
+      "錯選項": {
+        "B": {
+          "⚑": "層級",
+          "由": "等體積對應等莫耳而非等質量",
+          "式": ".35*49.9/(.25*49.5)"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "漏掉有用能量的轉換效率",
+          "式": "49.9*26.04/(49.5*58.12)"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "兩燃料比值倒置",
+          "式": ".25*49.5*58.12/(.35*49.9*26.04)"
+        }
+      }
+    },
+    {
+      "n": 24,
+      "母": "TSn α24",
+      "讀": "所有中間物消去後，目標反應的焓變是多少？",
+      "錨": [
+        "3E + 6F → 6A + 3B"
+      ],
+      "題": "Use these model steps: 2A + B → C (−36 kJ), C → D + E (+22 kJ), D → 2F (−8 kJ). The target is 3E + 6F → 6A + 3B. The signed enthalpy of the target is ___.",
+      "核": "The target is 3E + 6F → 6A + 3B.",
+      "場景": "2A + B → C 為 −36，C → D + E 為 +22，D → 2F 為 −8 kJ。",
+      "選": [
+        "−66 kJ",
+        "+22 kJ",
+        "+66 kJ",
+        "+42 kJ"
+      ],
+      "答": "C",
+      "正解式": "-3*(-36+22-8)",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "沒有反轉合成後的反應",
+          "式": "3*(-36+22-8)"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "未依目標式同乘 3",
+          "式": "-(-36+22-8)"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "漏加 D → 2F",
+          "式": "-3*(-36+22)"
+        }
+      }
+    },
+    {
+      "n": 25,
+      "母": "P₁ Q25",
+      "讀": "算到有用熱量時，要燃燒多少克氫氣？",
+      "錨": [
+        "64.0% of the heat reaches the load"
+      ],
+      "題": "Combustion releases 286 kJ/mol of H₂, whose molar mass is 2.016 g/mol. The load must receive 800 kJ. The burner is operated so that 64.0% of the heat reaches the load. The mass of H₂ consumed is ___.",
+      "核": "The burner is operated so that 64.0% of the heat reaches the load.",
+      "場景": "負載需要 800 kJ；氫氣 2.016 g/mol，完全燃燒每莫耳放熱 286 kJ。",
+      "選": [
+        "8.81 g",
+        "5.64 g",
+        "3.61 g",
+        "4.37 g"
+      ],
+      "答": "A",
+      "正解式": "800/(286*.640)*2.016",
+      "錯選項": {
+        "B": {
+          "⚑": "必要",
+          "由": "漏計可用熱比例",
+          "式": "800/286*2.016"
+        },
+        "C": {
+          "⚑": "方向",
+          "由": "需求已是有用熱量，應除以效率",
+          "式": "800*.640/286*2.016"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "停在氫氣莫耳數",
+          "式": "800/(286*.640)"
+        }
+      }
+    },
+    {
+      "n": 26,
+      "母": "TTa Q63",
+      "讀": "對應此反應量的焓變是多少？",
+      "錨": [
+        "consumes 1.00 mol of CO"
+      ],
+      "題": "Use 2CO + O₂ → 2CO₂ (−566.0 kJ) and 2H₂ + O₂ → 2H₂O(g) (−483.6 kJ). Products are CO₂ and H₂. The shift reaction consumes 1.00 mol of CO with excess steam to form CO₂ and H₂. The signed enthalpy change is ___.",
+      "核": "The shift reaction consumes 1.00 mol of CO with excess steam to form CO₂ and H₂.",
+      "場景": "CO、H₂ 的燃燒產物分別為 CO₂、H₂O(g)，各 2 mol 放熱 566.0、483.6 kJ。",
+      "選": [
+        "+41.2 kJ",
+        "−82.4 kJ",
+        "−41.2 kJ",
+        "−525 kJ"
+      ],
+      "答": "C",
+      "正解式": "1*(-566.0+483.6)/2",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "反轉了目標式",
+          "式": "1*(566.0-483.6)/2"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "兩等效莫耳的反應焓未折半",
+          "式": "1*(-566.0+483.6)"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "逆寫燃氫式後未換號",
+          "式": "1*(-566.0-483.6)/2"
+        }
+      }
+    },
+    {
+      "n": 27,
+      "母": "TSn α03′",
+      "讀": "要達到這個內能增量，系統得吸收多少熱？",
+      "錨": [
+        "internal energy gain of 38.0 J"
+      ],
+      "題": "A closed gas does 48.0 J of work on the surroundings and exchanges energy only as heat and work. The piston process must produce an internal energy gain of 38.0 J. The required heat input is ___.",
+      "核": "The piston process must produce an internal energy gain of 38.0 J.",
+      "場景": "密閉氣缸已對外做功 48.0 J，能量只以熱和功交換。",
+      "選": [
+        "10 J",
+        "48 J",
+        "38 J",
+        "86 J"
+      ],
+      "答": "D",
+      "正解式": "38+48",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "把做功與內能增量相減",
+          "式": "48-38"
+        },
+        "B": {
+          "⚑": "必要",
+          "由": "只補回輸出的功",
+          "式": "48"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "把內能變化當作全部所吸收的熱",
+          "式": "38"
+        }
+      }
+    },
+    {
+      "n": 28,
+      "母": "TTa Q30′",
+      "讀": "達到這個平衡溫度所需的水量是多少？",
+      "錨": [
+        "reaches 26.0 °C"
+      ],
+      "題": "A 25.0 g Al block (M = 26.98 g/mol, Cₘ = 24.03 J/mol·°C) at 80.0 °C is put into water initially at 20.0 °C. Neglect the cup. With Al (M = 26.98 g/mol, Cₘ = 24.03 J/mol·°C), the mixture reaches 26.0 °C. The water mass is ___.",
+      "核": "With Al (M = 26.98 g/mol, Cₘ = 24.03 J/mol·°C), the mixture reaches 26.0 °C.",
+      "場景": "鋁塊 25.0 g、80.0 °C，水原是 20.0 °C，杯不吸熱。",
+      "選": [
+        "1.29 × 10³ g",
+        "47.9 g",
+        "200 g",
+        "0.592 g"
+      ],
+      "答": "B",
+      "正解式": "(25/26.98)*24.03*(80-26)/(4.18*(26-20))",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "把莫耳熱容量直接乘質量",
+          "式": "25*24.03*(80-26)/(4.18*(26-20))"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "漏除水的比熱",
+          "式": "(25/26.98)*24.03*(80-26)/(26-20)"
+        },
+        "D": {
+          "⚑": "對象",
+          "由": "對調鋁與水各自的溫差",
+          "式": "(25/26.98)*24.03*(26-20)/(4.18*(80-26))"
+        }
+      }
+    },
+    {
+      "n": 29,
+      "母": "P₁ Q13′",
+      "讀": "這條曲線所示膨脹過程的系統功是多少？",
+      "錨": [
+        "curve V"
+      ],
+      "題": "The axes use litres and atmospheres. Use 1 L·atm = 101.3 J. In the figure of P_ext (atm), the gas expands along curve V from V₁ to V₂. The signed work on the gas is ___.",
+      "核": "In the figure of P_ext (atm), the gas expands along curve V from V₁ to V₂.",
+      "場景": "體積自 2.50 L 增至 6.50 L；1 L·atm = 101.3 J，外壓依圖讀取。",
+      "選": [
+        "−810 J",
+        "+810 J",
+        "−8 J",
+        "−1.32 × 10³ J"
+      ],
+      "答": "A",
+      "正解式": "-2*(6.5-2.5)*101.3",
+      "錯選項": {
+        "B": {
+          "⚑": "方向",
+          "由": "系統膨脹功為負",
+          "式": "2*(6.5-2.5)*101.3"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "未換算焦耳",
+          "式": "-2*(6.5-2.5)"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "末體積取代體積差",
+          "式": "-2*6.5*101.3"
+        }
+      }
+    },
+    {
+      "n": 30,
+      "母": "TTa Q47′",
+      "讀": "樣品完全燃燒時釋放多少熱？",
+      "錨": [
+        "burns 27.0 g of ethanol"
+      ],
+      "題": "Oxygen is in excess. Ethanol has M = 46.07 g/mol and ΔHcomb = −1367 kJ/mol for the specified liquid products. The burner completely burns 27.0 g of ethanol. The magnitude of the heat released is ___.",
+      "核": "The burner completely burns 27.0 g of ethanol.",
+      "場景": "氧氣過量；乙醇 46.07 g/mol，依液態水產物計的燃燒焓為 −1367 kJ/mol。",
+      "選": [
+        "3.69 × 10⁴ kJ",
+        "0.801 kJ",
+        "801 kJ",
+        "0.586 kJ"
+      ],
+      "答": "C",
+      "正解式": "27/46.07*1367",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "用克直接乘每莫耳熱量",
+          "式": "27*1367"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "單位已為 kJ，不能再除 1000",
+          "式": "27/46.07*1.367"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "停在莫耳數",
+          "式": "27/46.07"
+        }
+      }
+    },
+    {
+      "n": 31,
+      "母": "TTa Q53′",
+      "讀": "消耗完限量試劑時，這杯混合液的總反應焓是多少？",
+      "錨": [
+        "50.0 mL of 0.500 M KOH"
+      ],
+      "題": "Use 40.0 mL of 0.250 M H₂SO₄. For H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, ΔH° = −112 kJ as written. The acid sample is mixed with 50.0 mL of 0.500 M KOH. The signed enthalpy change is ___.",
+      "核": "The acid sample is mixed with 50.0 mL of 0.500 M KOH.",
+      "場景": "酸液 40.0 mL、0.250 M，硫酸比 KOH 為 1:2；每一反應莫耳 −112 kJ。",
+      "選": [
+        "−1.4 kJ",
+        "+1.12 kJ",
+        "−112 kJ",
+        "−1.12 kJ"
+      ],
+      "答": "D",
+      "正解式": "-112*min(0.040*0.250,0.050*0.500/2)",
+      "錯選項": {
+        "A": {
+          "⚑": "條件",
+          "由": "取了過量試劑可推的反應進行量",
+          "式": "-112*(0.050*0.500/2)"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "把反應放熱寫成吸熱",
+          "式": "+112*min(0.040*0.250,0.050*0.500/2)"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "沒有乘以實際反應進行量",
+          "式": "-112"
+        }
+      }
+    },
+    {
+      "n": 32,
+      "母": "TTa Q63′",
+      "讀": "對應此反應量的焓變是多少？",
+      "錨": [
+        "consumes 2.50 mol of CO"
+      ],
+      "題": "Use 2CO + O₂ → 2CO₂ (−566.0 kJ) and 2H₂ + O₂ → 2H₂O(g) (−483.6 kJ). Products are CO₂ and H₂. The shift reaction consumes 2.50 mol of CO with excess steam to form CO₂ and H₂. The signed enthalpy change is ___.",
+      "核": "The shift reaction consumes 2.50 mol of CO with excess steam to form CO₂ and H₂.",
+      "場景": "CO、H₂ 的燃燒產物分別為 CO₂、H₂O(g)，各 2 mol 放熱 566.0、483.6 kJ。",
+      "選": [
+        "+103 kJ",
+        "−103 kJ",
+        "−206 kJ",
+        "−1.31 × 10³ kJ"
+      ],
+      "答": "B",
+      "正解式": "2.5*(-566.0+483.6)/2",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "反轉了目標式",
+          "式": "2.5*(566.0-483.6)/2"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "兩等效莫耳的反應焓未折半",
+          "式": "2.5*(-566.0+483.6)"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "逆寫燃氫式後未換號",
+          "式": "2.5*(-566.0-483.6)/2"
+        }
+      }
+    }
+  ],
+  "nonchoice": [
+    {
+      "n": "II-1",
+      "區": "VI",
+      "母": "P₁ II-1",
+      "讀": "各熱化學方程式反轉並縮放後，目標焓變是多少？",
+      "錨": [
+        "C(s) + 2H₂(g) → CH₄(g)"
+      ],
+      "核": "The target is C(s) + 2H₂(g) → CH₄(g).",
+      "題": "The target is C(s) + 2H₂(g) → CH₄(g). Use (1) CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l), −890.3 kJ; (2) C(s) + O₂(g) → CO₂(g), −393.5 kJ; (3) H₂(g) + ½O₂(g) → H₂O(l), −285.8 kJ. Write the reversal, multiplier, and signed ΔH = ___.",
+      "場景": "甲烷、碳、氫各自的燃燒焓為 −890.3、−393.5、−285.8 kJ，以液態水為終態。",
+      "式": [
+        "反轉 (1)，(2) 不變，(3) 乘 2。",
+        "消去 CO₂、H₂O、O₂。",
+        "∴ ΔH = −(−890.3) − 393.5 + 2(−285.8) kJ"
+      ],
+      "答": "−74.8 kJ"
+    },
+    {
+      "n": "II-2",
+      "區": "IV",
+      "母": "P₁ II-2",
+      "讀": "以消耗的鋅量為基準，反應焓是多少？",
+      "錨": [
+        "0.196 g of zinc"
+      ],
+      "核": "In the insulated cup, 0.196 g of zinc reacts completely with excess HCl.",
+      "題": "In the insulated cup, 0.196 g of zinc reacts completely with excess HCl. Use M(Zn) = 65.38 g/mol; 80.0 g of solution warms from 20.0 °C to 21.4 °C. Use c = 4.18 J/g·°C and neglect cup heat capacity. Show q(solution), n(Zn), and signed ΔH per mole of Zn = ___.",
+      "場景": "鋅的莫耳質量 65.38 g/mol，80.0 g 溶液由 20.0 升至 21.4 °C，比熱同水，杯不吸熱。",
+      "式": [
+        "q(溶液) = 80.0 × 4.18 × (21.4 − 20.0) J",
+        "n(Zn) = 0.196 ÷ 65.38 mol",
+        "∴ ΔH(Zn) = −q(溶液) ÷ 1000 ÷ n(Zn)"
+      ],
+      "答": "−156 kJ/mol"
+    }
+  ]
+}

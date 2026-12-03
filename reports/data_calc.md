@@ -3,5 +3,6 @@
 - ✓ p2_01.json　已印：packs/calc/卷/calc_P2_01.pdf
 - ✓ p2_02.json　已印：packs/calc/卷/calc_P2_02.pdf
 - ✓ p2_03.json　已印：packs/calc/卷/calc_P2_03.pdf
+- ✓ p2_04.json　已印：packs/calc/卷/calc_P2_04.pdf（2 頁）
 
 全部通過

@@ -1,0 +1,52 @@
+答案串 ACECA BCBBE ACCCD BBECD DCBDC AABBC BDACB DAACC BBBAC AABBD
+
+Q01 A　signal transduction　P₁ Q01
+Q02 C　shorter than normal　TTa Q02
+Q03 E　144　TSn Q03
+Q04 C　expressed while K2 is inhibited　P₁ Q04
+Q05 A　hydrolysis of cAMP　TTa Q05
+Q06 B　relay dephosphorylation　TSn Q06
+Q07 C　dephosphorylated and active　P₁ Q07
+Q08 B　engulfment　TTa Q08
+Q09 B　10; 10　TSn Q09
+Q10 E　G₂ → M　P₁ Q10
+Q11 A　spindle attachment　TSn Q11
+Q12 C　outward to the wall　TTa Q12
+Q13 C　anchorage dependence　P₁ Q13
+Q14 C　density-dependent inhibition　TTa Q14
+Q15 D　6; 12　TSn Q15
+Q16 B　0　P₁ Q16
+Q17 B　6; 6　TTa Q17
+Q18 E　64　TSn Q18
+Q19 C　Aa　P₁ Q19
+Q20 D　3n　TTa Q20
+Q21 D　1/8　TSn Q21
+Q22 C　7/8　P₁ Q22
+Q23 B　1/4　TTa Q23
+Q24 D　1/4　TSn Q24
+Q25 C　7　P₁ Q25
+Q26 A　2/3　TSn Q26
+Q27 A　Aa　TSn Q27
+Q28 B　unchanged　P₁ Q28
+Q29 B　1/2　TTa Q29
+Q30 C　B　TSn Q30
+Q31 B　A　P₁ Q31
+Q32 D　allele Q　TTa Q32
+Q33 A　2n + 1　TSn Q33
+Q34 C　reciprocal translocation　P₁ Q34
+Q35 B　close common ancestry　TTa Q35
+Q36 D　drying　TSn Q36
+Q37 A　a diploid sporophyte embryo　P₁ Q37
+Q38 A　a haploid gametophyte　TTa Q38
+Q39 C　no elongation from that tip　TSn Q39
+Q40 C　gametes from the same body fuse　P₁ Q40
+Q41 B　xylem　TTa Q41
+Q42 B　phloem　TSn Q42
+Q43 B　Aa　P₁ Q43
+Q44 A　a male gametophyte　TTa Q44
+Q45 C　pollen transfer to stigmas　P₁ Q45
+Q46 A　3n primary endosperm nucleus　P₁ Q46
+Q47 A　2n zygote　TTa Q47
+Q48 B　seed coat　TTa Q48
+Q49 B　eudicot　TSn Q49
+Q50 D　organic reserves　TTa Q50
