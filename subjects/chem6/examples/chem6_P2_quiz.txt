@@ -66,8 +66,8 @@ Q19  @題("移項後 x 是", ["ΔH° = −1366.7 kJ", "ΔH°f of C₂H₅OH(l)"]
      +277.7 kJ/mol ｜ −277.7 kJ/mol ｜ −3011 kJ/mol ｜ −1367 kJ/mol
 
 # ─── 區 V｜限量、赫斯與生成焓｜for q in [Q20–Q24] ───
-Q20  @題(["30.0 mL of 0.200 M H₂SO₄", "40.0 mL of 0.200 M KOH"], "6D", "TTa Q53")
-     "… is mixed with …; H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, ΔH = −111.6 kJ."誰是限量？ξ 是多少？
+Q20  @題("限量試劑是", ["30.0 mL of 0.200 M H₂SO₄", "40.0 mL of 0.200 M KOH"], "6D", "TTa Q53")
+     "… is mixed with …; H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, ΔH = −111.6 kJ."誰？ξ 是多少？
      0.670 kJ ｜ 0.893 kJ ｜ 0.446 kJ ｜ 446 kJ
 Q21  @題("NaCl", ["ΔH = −822 kJ", "11.7 g of NaCl"], "6D", "TSn α21")
      "2Na(s) + Cl₂(g) → 2NaCl(s), …. The heat released when … (58.44 g/mol) forms."幾 mol？ξ 是它的幾分之幾？

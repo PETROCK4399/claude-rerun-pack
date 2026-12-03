@@ -59,20 +59,20 @@ def dig(s):
     raw = PL.core(s["題"], s["錨"], s.get("核")); order = sorted(s["錨"], key=lambda a: raw.index(a))
     for a in order: raw = raw.replace(a, "\x00", 1)
     return E(raw).replace("\x00", "<b>…</b>"), order
-def qitem(s, nc=False):
+def qitem(s, nc=False, zipped=False):
     st, order = dig(s); tag = s["n"] if nc else f"Q{s['n']:02d}"
     return PL.item(tag, s["讀"], order, (s["面"], s["母"]), st, html.unescape(re.sub("<[^>]+>", "", st)), E,
-                   opts=None if nc else s["顯"], scene=s.get("場景"))
+                   opts=None if nc else s["顯"], scene=s.get("場景"), zipped=zipped)
 def qhtml(s, nc=False): return qitem(s, nc)[0]
 B, T = [], ["普化 Ch6 P₂ zip 卷｜元語言考卷｜題Quiz｜選擇 32＋非選 2", ""]
 for zid, name, seq in zones:
     lst = ", ".join(f"Q{s['n']:02d}" for s in seq)
     B.append(f'<div class="zh"># ─── 區 {zid}｜{name}｜for q in [{lst}] ───</div>'); T.append(f"# ─── 區 {zid}｜{name}｜for q in [{lst}] ───")
     if zid == "III": B.append(f'<div class="fig">{FIGS["III"]}</div>'); T.append("# 圖：P_ext (atm)–V (L)")
-    zl = f"# for A, B in zip([Q{seq[0]['n']:02d}], [Q{seq[1]['n']:02d}])：同機制、換一個變數"
-    B.append(f'<div class="zp">{zl}</div>'); T.append(zl)
+    zl = PL.zip_line(f"Q{seq[0]['n']:02d}", f"Q{seq[1]['n']:02d}", seq[0]["讀"]); zset = {seq[0]["n"], seq[1]["n"]}
+    B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
     for s in seq:
-        h, t = qitem(s); B.append(h); T += t
+        h, t = qitem(s, zipped=s["n"] in zset); B.append(h); T += t
 B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>'); B += [qhtml(c, True) for c in NONCHOICE]
 css = PL.CSS
 H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>'

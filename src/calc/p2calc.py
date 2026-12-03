@@ -79,11 +79,12 @@ def render(paper, out_dir, stem):
     def R(t):
         parts = re.split(r"\$(.+?)\$", t)
         return "".join(KX[p] if i % 2 else E(p).replace("\x00", "<b>…</b>") for i, p in enumerate(parts))
+    zset = {n for z in zones_of(paper) for pr in z["zip"] for n in pr}
     def qitem(s):
         lines = "".join(f'<div class="l"><span class="k">{i}</span><span class="f">{R(x)}</span></div>' for i, x in enumerate(s["式"]))
         tag = qn(s["n"]) if (paper.get("全卷") or isinstance(paper["zones"][0], dict)) else tag_(s)
         return PL.item(tag, s["讀"], s["示"], (f'{s["族"]} {FAM[s["族"]]}', s["母"]), R(s["挖"]), s["挖"].replace("\x00", "…"), E,
-                       scene=s.get("場景"), body_html=f'<div class="d">{lines}</div>', body_txt=[f"     {i}  {x}" for i, x in enumerate(s["式"])])
+                       scene=s.get("場景"), zipped=s["n"] in zset, body_html=f'<div class="d">{lines}</div>', body_txt=[f"     {i}  {x}" for i, x in enumerate(s["式"])])
     def qhtml(s):
         h = qitem(s)[0]   # @題 方括號裡的錨點要經 KaTeX 排
         for a in s["示"]: h = h.replace(E(f'"{a}"'), f'"{R(a)}"', 1)
@@ -96,7 +97,7 @@ def render(paper, out_dir, stem):
         if z["圖"]: B.append(f'<div class="fig">{figsvg(z["圖"])}</div>')
         zp = {a: b for a, b in z["zip"]}
         for n in seq:
-            if n in zp: B.append(f'<div class="zp"># for A, B in zip([{(mo + " ") if mo else ""}{qn(n)}], [{(mo + " ") if mo else ""}{qn(zp[n])}])：同機制、換一個變數</div>')
+            if n in zp: B.append(f'<div class="zp">{E(PL.zip_line((mo + " " if mo else "") + qn(n), (mo + " " if mo else "") + qn(zp[n]), byn[n]["讀"]))}</div>')
             B.append(qhtml(byn[n]))
     if paper.get("calc") and not full:
         B.append('<div class="zh"># ─── 計算｜分小題寫出推導與判定依據 ───</div>')
@@ -125,7 +126,7 @@ def render(paper, out_dir, stem):
         if z["圖"]: T.append(f'# 圖：縱軸 {z["圖"].get("y", "")}｜橫軸 ' + "、".join(z["圖"].get("x", [])))
         zp = {a: b for a, b in z["zip"]}
         for s in (byn[n] for n in seq):
-            if s["n"] in zp: T.append(f'# for A, B in zip([{(mo + " ") if mo else ""}{qn(s["n"])}], [{(mo + " ") if mo else ""}{qn(zp[s["n"]])}])：同機制、換一個變數')
+            if s["n"] in zp: T.append(PL.zip_line((mo + " " if mo else "") + qn(s["n"]), (mo + " " if mo else "") + qn(zp[s["n"]]), s["讀"]))
             T += qitem(s)[1]
     open(os.path.join(out_dir, stem + ".txt"), "w").write("\n".join(T) + "\n")
     return pages

@@ -36,6 +36,16 @@ def parse_items(Q):
             if sm and out[-1]["stem"] is None: out[-1]["stem"], out[-1]["tail"] = sm.group(1), sm.group(2).strip()
     return out
 
+ZIPL = re.compile(r'#\s*for A, B in zip\(\[[^\]]*?Q?(\d+|計[一二])\], \[[^\]]*?Q?(\d+|計[一二])\]\)[^\n]*?(?:共同讀法：(.*))?$', re.M)
+TODO = "（讀法待改寫）"
+
+def zip_pairs(Q):
+    """{題號: 共同讀法}；共同讀法＝前半"…"疑問詞（甲案：zip 兩題的讀法只印在註解行）。"""
+    out = {}
+    for m in ZIPL.finditer(Q):
+        for n in (m.group(1), m.group(2)): out[n.lstrip("0") or "0"] = (m.group(3) or "").strip()
+    return out
+
 def full_of(Q, cfg):
     """標題有「全卷」就是全卷：認出用哪份母版，回傳 config.json 的 full[母版]。"""
     title = Q.strip().splitlines()[0] if Q.strip() else ""
@@ -77,7 +87,7 @@ def full_rules(Q):
             pi = [parse_items(i["text"]) for i in pair]
             if not all(pi): bad.append(f"zip Q{a}／Q{b} 找不到 @題"); continue
             A, B_ = pi[0][0], pi[1][0]
-            if (A["pre"], A["tail"]) != (B_["pre"], B_["tail"]): bad.append(f"zip Q{a}／Q{b} 讀法不同")
+            if A["pre"] or B_["pre"] or A["tail"] or B_["tail"]: bad.append(f"zip Q{a}／Q{b} 讀法要只印在註解行（共同讀法）")
             elif A["anchors"] == B_["anchors"]: bad.append(f"zip Q{a}／Q{b} 錨點一樣（要換一個變數）")
     R.append((13, "全卷：兩題以上的區都有 zip，zip 兩題緊接、讀法相同、錨點不同", not bad, "；".join(bad[:6])))
     figs = [i["n"] for z in zones for i in z["items"] if re.search(r"In the figure|如圖", i["text"])]
@@ -103,10 +113,16 @@ def main(subj, quiz_path, ans_path):
     its = parse_items(Q)
     need = cfg["n_choice"] + cfg["n_nonchoice"]
     rule(1, f"考卷 @題 共 {need} 題", len(its) == need, f"找到 {len(its)} 題")
+    zq = zip_pairs(Q)
     nostem = [i["n"] for i in its if i["stem"] is None or re.search(r"_{3,}", i["stem"]) or re.search(r"[?？]\s*$", i["stem"])]
-    rule(2, "每題 @題 下一行是引號題幹（去頭去尾、無 ___、不是問句），疑問詞接在引號後", not nostem, "、".join(nostem[:8]))
-    badread = [i["n"] for i in its if not i["tail"] or not any(k in i["pre"] + i["tail"] for k in INTERROG)]
-    rule(3, "讀法 ＝ @題 前半＋引號後的疑問詞，是問法", not badread, "、".join(badread[:8]))
+    rule(2, "每題 @題 下一行是引號題幹（去頭去尾、無 ___、不是問句）", not nostem, "、".join(nostem[:8]))
+    def read_ok(i):
+        if i["n"] in zq:      # zip 題：讀法只在註解行，@題 不寫第一格、題幹後不接疑問詞
+            m = re.match(r'(.*)"…"(.*)$', zq[i["n"]])
+            return not i["pre"] and not i["tail"] and bool(m) and bool(m.group(1)) and TODO not in m.group(1) and any(k in m.group(2) for k in INTERROG)
+        return bool(i["pre"]) and i["pre"] != TODO and bool(i["tail"]) and any(k in i["tail"] for k in INTERROG)
+    badread = [i["n"] for i in its if not read_ok(i)]
+    rule(3, "讀法：一般題＝@題 第一格（疑問詞前，不可空）＋引號後的疑問詞；zip 兩題＝註解行的共同讀法，@題 只留錨點", not badread, "、".join(badread[:8]))
     badanc = [i["n"] for i in its if not 1 <= len(i["anchors"]) <= 2
               or (i["stem"] is not None and i["stem"].count("…") + i["stem"].count("⋯") != len(i["anchors"]))]
     rule(4, "每題錨點一到兩個，題幹裡的 … 數 ＝ 錨點數", not badanc, "、".join(badanc[:8]))

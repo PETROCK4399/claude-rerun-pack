@@ -99,13 +99,10 @@ def render(subj, p, out_dir, stem):
         for n in seq:
             x = byn[n]; st, an = dig(x)
             if n in zp:
-                zl = f"# for A, B in zip([Q{n:02d}], [Q{zp[n]:02d}])：同機制、換一個變數"; B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
-            pre, tail = PL.split_ask(x["讀"])
-            at = PL.at_call(pre, an, x["母"])
-            B.append(f'<div class="q"><div class="c"><b>Q{n:02d}</b>　{E(at)}</div><div class="t">"{st}"{E(tail)}</div>'
-                     + PL.opts_html(x["選"], E) + PL.scene_html(x.get("場景"), E) + "</div>")
-            T += [f"Q{n:02d}  {at}", '     "' + html.unescape(re.sub("<[^>]+>", "", st)) + '"' + tail, "     " + PL.opts_txt(x["選"])]
-            if x.get("場景"): T.append("     最小場景：" + x["場景"])
+                zl = PL.zip_line(f"Q{n:02d}", f"Q{zp[n]:02d}", x["讀"]); B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
+            h, t = PL.item(f"Q{n:02d}", x["讀"], an, (x["母"],), st, html.unescape(re.sub("<[^>]+>", "", st)), E,
+                           opts=x["選"], scene=x.get("場景"), zipped=n in zp or n in zp.values())
+            B.append(h); T += t
             key.append((n, x["答"], x["選"][L.index(x["答"])], x["母"]))
     for c in p.get("nonchoice", []):
         if not B[-1].startswith('<div class="zh"># ─── 非選'): B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>')

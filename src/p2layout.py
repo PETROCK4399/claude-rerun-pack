@@ -89,9 +89,20 @@ def opts_txt(opts): return " ｜ ".join(opts)
 
 def scene_html(sc, esc): return f'<div class="s">最小場景：{esc(sc)}</div>' if sc else ""
 
-def item(tag, q, anchors, rest, stem_html, stem_txt, esc, opts=None, scene=None, body_html="", body_txt=()):
-    """一題的四行（HTML, 純文字行）。opts＝選項；微積分改給 body_html／body_txt（0–4 行通式）。"""
-    pre, tail = split_ask(q); at = at_call(pre, anchors, *rest)
+TODO = "（讀法待改寫）"
+
+def zip_line(a, b, q):
+    """zip 註解行：共同讀法只印這一次（甲案）。兩題的 @題 只留錨點，題幹後不再接疑問詞。"""
+    pre, tail = split_ask(q)
+    return f'# for A, B in zip([{a}], [{b}])：同機制、換一個變數｜共同讀法：{pre or TODO}"…"{tail}'
+
+def item(tag, q, anchors, rest, stem_html, stem_txt, esc, opts=None, scene=None, body_html="", body_txt=(), zipped=False):
+    """一題的四行（HTML, 純文字行）。opts＝選項；微積分改給 body_html／body_txt（0–4 行通式）。
+    zipped：這題在一組 zip 裡，讀法已印在 zip 註解行，@題 不寫第一格、題幹後不接疑問詞。"""
+    pre, tail = split_ask(q)
+    if zipped: pre, tail = "", ""
+    elif not pre: pre = TODO          # 舊資料以疑問詞開頭：標出來，不自己退讓
+    at = at_call(pre, anchors, *rest)
     h = (f'<div class="q"><div class="c"><b>{esc(str(tag))}</b>　{esc(at)}</div><div class="t">"{stem_html}"{esc(tail)}</div>'
          + (opts_html(opts, esc) if opts else "") + body_html + scene_html(scene, esc) + "</div>")
     t = [f"{tag}  {at}", f'     "{stem_txt}"{tail}'] + (["     " + opts_txt(opts)] if opts else []) + list(body_txt) + (["     最小場景：" + scene] if scene else [])
