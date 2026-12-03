@@ -38,6 +38,7 @@ def check(subj, p):
                 err.append(f"區 {zid}：有圖的區至少一題寫 In the figure／如圖")
             figz.append(zid)
     if not figz: err.append("整張卷至少一區有圖")
+    err += PL.lineage_rules(p, subj, ROOT)
     full = p.get("全卷"); F = C.get("full", {}).get(full, {}) if full else {}
     for zid in F.get("figzones", []):
         if zid not in figz: err.append(f"全卷：母版區 {zid} 有圖規格，這區要畫圖")

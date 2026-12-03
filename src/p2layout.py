@@ -139,3 +139,18 @@ def print_pdf(H, out_dir, stem, extra=()):
 
 def page_note(n):
     return "" if n == PAGES else f"⚠ 試題卷要剛好 {PAGES} 頁，現在 {n} 頁：" + ("刪題" if n > PAGES else "加題") + "後重交"
+
+
+def lineage_rules(paper, subj, root):
+    """新卷要從前一張已驗證卷的差距量起：頂層 前卷＝packs/<科>/前卷差距.md 指定的卷；至少三分之一的題有 承（站名｜前卷題號）。"""
+    import os, re as _re
+    f = os.path.join(root, "packs", subj, "前卷差距.md")
+    if not os.path.exists(f): return []
+    m = _re.search(r"前卷：\*\*([^*]+)\*\*", open(f).read())
+    if not m: return []
+    want = m.group(1); e = []
+    if paper.get("前卷") != want: e.append(f'頂層 前卷 要寫 "{want}"（從前一張已驗證卷的差距量起，見 packs/{subj}/前卷差距.md）')
+    items = paper.get("items", []) + paper.get("calc", []) + paper.get("nonchoice", [])
+    n = sum(1 for x in items if x.get("承"))
+    if items and n * 3 < len(items): e.append(f'承 只有 {n} 題，至少要 {-(-len(items) // 3)} 題寫 "承": "站名｜前卷題號"')
+    return e

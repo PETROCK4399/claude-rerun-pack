@@ -89,7 +89,7 @@ def zone_rules(p, it):  # 總則 2.0：每張 P₂ 都要有區、zip、圖
 
 def check(p):
     if p.get("全卷"): return check_full(p)
-    err = []
+    err = PL.lineage_rules(p, "calc", ROOT)
     it, cc = p.get("items", []), p.get("calc", [])
     if len(it) != 20: err.append(f"非選要 20 題，現在 {len(it)} 題")
     if [x.get("n") for x in it] != list(range(1, len(it) + 1)): err.append("題號要是 1–20 依序")
