@@ -21,8 +21,9 @@ def papers(s):
     return out
 
 def row(p, first):
-    links = [f'<a class="btn{" main" if first else ""}" href="{U(p["卷"])}">考卷 PDF</a>']
-    if p["答"]: links.append(f'<a class="btn" href="{U(p["答"])}">答案</a>')
+    dl = lambda path, label: f'<a class="btn dl" href="{U(path)}" download="{E(os.path.basename(path))}">下載{label}</a>'
+    links = [f'<a class="btn{" main" if first else ""}" href="{U(p["卷"])}">考卷 PDF</a>', dl(p["卷"], "考卷")]
+    if p["答"]: links += [f'<a class="btn" href="{U(p["答"])}">答案</a>', dl(p["答"], "答案")]
     if p["文"]: links.append(f'<a class="btn" href="{U(p["文"])}">純文字</a>')
     if p["母"]: links.append(f'<a class="btn" href="{U(p["母"])}">填好的母版</a>')
     return f'<li><div class="nm">{E(p["名"])}</div><div class="ls">{"".join(links)}</div></li>'
@@ -44,7 +45,7 @@ for s in ORDER + sorted(set(os.listdir(P)) - set(ORDER)):
     lst = "".join(row(p, i == 0) for i, p in enumerate(ps[:3]))
     more = "".join(row(p, False) for p in ps[3:])
     more = f'<details><summary>更早的卷（{len(ps) - 3}）</summary><ul>{more}</ul></details>' if more else ""
-    tpl = "".join(f'<a class="btn" href="{U("../" + m["檔"])}">{E(m["id"])}</a>' for m in k.get("母版", []))
+    tpl = "".join(f'<a class="btn" href="{U("../" + m["檔"])}" download>{E(m["id"])}</a>' for m in k.get("母版", []))
     tpl = f'<p class="tp">母版：{tpl}</p>' if tpl else ""
     cards.append(f'<section>{head}<ul>{lst or "<li class=muted>還沒有卷</li>"}</ul>{more}{tpl}{scene(k.get("最小場景"))}'
                  f'<p class="muted"><a href="{U(s + "/README.md")}">這一包的說明</a></p></section>')
@@ -62,12 +63,13 @@ ul{{list-style:none;padding:0;margin:10px 0}} li{{padding:8px 0;border-top:1px s
 .nm{{font-size:.92rem;font-weight:600;word-break:break-all}} .ls{{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}}
 .btn{{display:inline-block;padding:7px 12px;border:1px solid #cfcfcf;border-radius:8px;text-decoration:none;color:#1a1a1a;font-size:.9rem;background:#fff}}
 .btn.main{{background:#1a1a1a;color:#fff;border-color:#1a1a1a}}
+.btn.dl{{border-style:dashed}}
 .muted{{color:#666;font-size:.85rem;margin:4px 0}} .tp{{font-size:.88rem;margin:8px 0}} .tp .btn{{padding:4px 9px;margin-left:4px}}
 details{{margin-top:8px}} summary{{cursor:pointer;font-size:.9rem}}
 .tw{{overflow-x:auto}} table{{border-collapse:collapse;font-size:.8rem;margin:6px 0}} td,th{{border:1px solid #e4e4e4;padding:4px 6px;vertical-align:top;text-align:left}}
 </style></head><body><main>
 <h1>回跑包水龍頭</h1>
-<p class="muted">打開就能拿卷：每一科最上面那張是最新的。ChatGPT 交資料、Claude 驗收排版之後，這頁每小時自動更新。最後更新：{now}（台北）</p>
+<p class="muted">打開就能拿卷：每一科最上面那張是最新的；虛線按鈕直接下載。ChatGPT 交資料、Claude 驗收排版之後，這頁每小時自動更新。最後更新：{now}（台北）</p>
 {"".join(cards)}
 <p class="muted"><a href="../index.html">出題總則</a>｜<a href="../改版紀錄.md">改版紀錄</a>｜<a href="https://github.com/PETROCK4399/claude-rerun-pack">GitHub</a></p>
 </main></body></html>
