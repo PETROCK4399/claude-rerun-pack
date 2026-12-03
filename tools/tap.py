@@ -28,13 +28,33 @@ main{max-width:760px;margin:0 auto;padding:18px 14px 48px}h1{font-size:1.3rem;ma
 .code{white-space:pre-wrap;font:13px/1.6 ui-monospace,"Noto Sans Mono CJK TC",monospace;background:#f3f3f3;padding:12px;border-radius:8px}
 a{color:#1a1a1a}.muted{color:#666;font-size:.85rem}"""
 
+def verified(s, t):
+    """Claude 解過一次才算驗證：packs/<科>/卷/<卷名>_解.json（{"日期", "解者", "結論"}）。沒有就是形式上的。"""
+    f = os.path.join(P, s, "卷", t + "_解.json")
+    try: return json.load(open(f)) if os.path.exists(f) else None
+    except Exception: return None
+
+def status(s, t):
+    v = verified(s, t)
+    return (f'已驗證｜{v.get("解者", "Claude")} {v.get("日期", "")} 解過一次：{v.get("結論", "")}' if v else
+            "形式上｜題目依機制自動掛到各站，還沒解過；等 Claude 解一次，才知道每站是不是真的派得上用場")
+
+def item_scenes(s, t):
+    """逐題最小場景（卷上每題最後一行），取自填好的 JSON 的「場景」。"""
+    f = os.path.join(P, s, "卷", t + "_filled.json")
+    if not os.path.exists(f): return []
+    d = json.load(open(f)); out = []
+    for x in d.get("items", []) + d.get("calc", []) + d.get("nonchoice", []):
+        if x.get("場景"): out.append((f"Q{x['n']:02d}" if isinstance(x["n"], int) else str(x["n"]), x["場景"]))
+    return out
+
 def paper_page(s, k, p):
     from scene_fmt import scene_for_paper, scene_code
     sp = scene_for_paper(k["最小場景"], R, s, p["名"]) if isinstance(k.get("最小場景"), dict) else None
     fx = os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt")
     paras = open(fx).read().strip().split("\n", 1)[1].strip().split("\n\n") if os.path.exists(fx) else []
     two = "".join(f'<div class="para">{E(x)}</div>' for x in paras) or '<p class="muted">兩段待寫：作答的人挑一個程式預測的錯配，先寫正解的增益，再寫錯配的後果。</p>'
-    body = (f'<h1>{E(p["名"])}｜考卷修飾現實</h1>'
+    body = (f'<h1>{E(p["名"])}｜考卷修飾現實</h1><p class="hint">{E(status(s, p["名"]))}</p>'
             f'<p class="hint">這一頁回答一件事：<b>這張卷在現實裡改變了什麼</b>。上面兩段挑一個程式預測的錯配，對照正解帶來的增益與錯配造成的後果；下面是這張卷全部的 @ 理想化互動，普通人只靠常識，訓練有素的人刷過題、會問 AI。</p>'
             f'<h2>一、正解的增益與錯配的後果</h2>{two}'
             f'<h2>二、這張卷全部的理想化互動</h2>' + (f'<pre class="code">{E(scene_code(sp))}</pre>' if sp else '<p class="muted">這張卷還沒有最小場景。</p>') +
@@ -52,9 +72,15 @@ def row(p, first, s=None, k=None):
     if s and isinstance((k or {}).get("最小場景"), dict):
         from scene_fmt import scene_for_paper, scene_code
         sp = scene_for_paper(k["最小場景"], R, s, p["名"])
+        v = verified(s, p["名"])
         if sp:
-            extra += (f'<details><summary>最小場景（理想化互動）｜這張卷｜{len(sp["站"])} 個 @ 模組</summary>'
+            extra += (f'<details><summary>最小場景（理想化互動）｜這張卷｜{len(sp["站"])} 個 @ 模組｜{"已驗證" if v else "形式上，待 Claude 解一次"}</summary>'
+                      f'<p class="muted">{E(status(s, p["名"]))}</p>'
                       f'<pre class="code">{E(scene_code(sp))}</pre><p class="muted">{E(sp["結果"])}</p></details>')
+        isc = item_scenes(s, p["名"])
+        if isc:
+            extra += (f'<details><summary>逐題最小場景｜{len(isc)} 題（卷上每題最後一行）</summary>'
+                      f'<pre class="code">{E(chr(10).join(f"{q}　{t}" for q, t in isc))}</pre></details>')
         paper_page(s, k, p)
         done = os.path.exists(os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt"))
         extra += f'<div class="ls"><a class="btn" href="{U(s + "/卷/" + p["名"] + "_修飾現實.html")}">考卷修飾現實（這張卷{"" if done else "，兩段待寫"}）</a></div>'
