@@ -38,4 +38,6 @@
 | [chem6_P2_02](chem6/卷/chem6_P2_02.pdf) | [答案](chem6/卷/chem6_P2_02_key.txt) | [json](chem6/卷/chem6_P2_02_filled.json) |
 | [chem6_P2_01](chem6/卷/chem6_P2_01.pdf) | [答案](chem6/卷/chem6_P2_01_key.txt) | [json](chem6/卷/chem6_P2_01_filled.json) |
 
-## 普化 Ch7–8｜（只有卷）
+## 普化 Ch7｜（只有卷）
+
+## 普化 Ch8｜（只有卷）

@@ -4,8 +4,8 @@ import datetime, html, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); P = os.path.join(R, "packs")
 E = html.escape; U = lambda p: urllib.parse.quote(p)
-NAME = {"bio": "普生", "chem6": "普化 Ch6", "chem78": "普化 Ch7–8", "calc": "微積分"}
-ORDER = ["bio", "chem6", "chem78", "calc"]
+NAME = {"bio": "普生", "chem6": "普化 Ch6", "chem7": "普化 Ch7", "chem8": "普化 Ch8", "calc": "微積分"}
+ORDER = ["bio", "chem6", "chem7", "chem8", "calc"]
 
 REG_P = os.path.join(P, "卷冊.json")
 REG = json.load(open(REG_P)) if os.path.exists(REG_P) else {"目前": {"學期": "?", "段考": "?"}, "卷": {}}

@@ -1,7 +1,7 @@
 # 重寫 packs/README.md：每科一個回跑包（pack.json）＋卷（卷 PDF、答案、填好的母版）
 import json, os, re, sys
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); P = os.path.join(R, "packs")
-NAME = {"bio": "普生", "chem6": "普化 Ch6", "chem78": "普化 Ch7–8", "calc": "微積分"}
+NAME = {"bio": "普生", "chem6": "普化 Ch6", "chem7": "普化 Ch7", "chem8": "普化 Ch8", "calc": "微積分"}
 L = ["# 多重回跑包", "", "拿卷請開[水龍頭](https://petrock4399.github.io/claude-rerun-pack/packs/)。", "", "原有兩包：[突變引擎 DLC｜七科 TTb](https://claude.ai/artifact/HVQtbmcEPWT34G1Ju8LPNh)、[普生四卷圖文](../index.html)。以下每科一包：pack.json 記母版、回跑虛擬碼、機會產量；卷/ 由驗收流程自動堆入。", "", "卷冊、最小場景跟著段考換、@ 紀錄與 AI 樣本的規則：見[卷冊與場景規則](卷冊與場景規則.md)。", ""]
 for s in sorted(d for d in os.listdir(P) if os.path.isdir(os.path.join(P, d))):
     pj = os.path.join(P, s, "pack.json"); k = json.load(open(pj)) if os.path.exists(pj) else None
