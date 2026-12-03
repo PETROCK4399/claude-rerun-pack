@@ -17,6 +17,25 @@ def calc(expr):
     if re.search(r"[^0-9eE.+\-*/() ,min]", e): raise ValueError(expr)
     return eval(e, {"__builtins__": {}}, {"min": min})
 
+# 試題卷每題四行（2026-12-03 起）：
+#   Qnn  @題("讀法前半", ["錨點"], …)／    "題幹核心 …"疑問詞？／    選項 ｜ 選項（微積分為 0–4 行通式）／    最小場景：…
+HEAD = re.compile(r'^\s*(Q?\d+|II-\d|計[一二])\s+@題\((?:"([^"]*)",\s*)?\[([^\]]*)\]((?:,\s*"[^"]*")*)\)\s*$')
+STEM = re.compile(r'^\s*"(.*)"([^"]*)$')
+
+def parse_items(Q):
+    """回傳 [{n, pre, anchors, rest, stem, tail, text}]，text 是這題全部行。"""
+    out = []
+    for ln in Q.splitlines():
+        m = HEAD.match(ln)
+        if m:
+            out.append(dict(n=m.group(1).lstrip("Q").lstrip("0") or "0", pre=m.group(2) or "", anchors=re.findall(r'"([^"]+)"', m.group(3)),
+                            rest=re.findall(r'"([^"]*)"', m.group(4)), stem=None, tail="", text=ln)); continue
+        if out:
+            out[-1]["text"] += "\n" + ln
+            sm = STEM.match(ln)
+            if sm and out[-1]["stem"] is None: out[-1]["stem"], out[-1]["tail"] = sm.group(1), sm.group(2).strip()
+    return out
+
 def full_of(Q, cfg):
     """標題有「全卷」就是全卷：認出用哪份母版，回傳 config.json 的 full[母版]。"""
     title = Q.strip().splitlines()[0] if Q.strip() else ""
@@ -30,7 +49,7 @@ def full_of(Q, cfg):
 
 def full_rules(Q):
     """全卷三條：區頭、zip、圖（格式照普生範本二）。"""
-    Q = re.sub(r"(?m)^(\s*Q?(?:\d+|計[一二]))\s*\n\s*(題Quiz｜)", r"\1 \2", Q)   # PDF 轉文字時題號會自成一行
+    Q = re.sub(r"(?m)^(\s*Q?(?:\d+|計[一二]))\s*\n\s*(@題\()", r"\1 \2", Q)   # PDF 轉文字時題號會自成一行
     lines = Q.splitlines(); zones, cur, pend = [], None, None
     for ln in lines:
         m = re.match(r"\s*# ─+ 區 ([^｜]+)｜[^｜]*｜for q in \[([^\]]*)\]", ln)
@@ -39,13 +58,13 @@ def full_rules(Q):
         m = re.match(r"\s*# for A, B in zip\(\[[^\]]*?Q?(\d+|計[一二])\], \[[^\]]*?Q?(\d+|計[一二])\]\)", ln)
         if m and cur is not None:
             pend = [m.group(1).lstrip("0"), m.group(2).lstrip("0"), len(cur["items"])]; cur["zips"].append(pend); continue
-        m = re.match(r"\s*Q?(\d+|計[一二])\s+題Quiz｜", ln)
+        m = re.match(r"\s*Q?(\d+|計[一二])\s+@題\(", ln)
         if m and cur is not None:
             cur["items"].append(dict(n=m.group(1).lstrip("0"), text=ln))
         elif cur is not None and cur["items"]:
             cur["items"][-1]["text"] += "\n" + ln
     R = []
-    loose = re.findall(r"(?:^|\n)\s*(?:Q?\d+)\s+題Quiz｜", Q.split(zones[0]["id"], 1)[0]) if zones else ["?"]
+    loose = re.findall(r"(?:^|\n)\s*(?:Q?\d+)\s+@題\(", Q.split(zones[0]["id"], 1)[0]) if zones else ["?"]
     badz = [z["id"] for z in zones if [x.lstrip("0") for x in z["listed"]] != [i["n"] for i in z["items"]]]
     R.append((12, "全卷：每題都在區裡，區頭 for q 依印出順序列題號", bool(zones) and not badz and not loose,
               "沒有區頭" if not zones else ("區頭前有題目" if loose else "、".join(badz))))
@@ -55,10 +74,11 @@ def full_rules(Q):
         for a, b, k in z["zips"]:
             pair = z["items"][k:k + 2]
             if [i["n"] for i in pair] != [a, b]: bad.append(f"zip Q{a}／Q{b} 沒有緊接在註解下"); continue
-            rd = [re.search(r'@題\("([^"]+)"', re.sub(r"\s*\n\s*", " ", i["text"])) for i in pair]
-            an = [re.search(r'@題\("[^"]+",\s*\[([^\]]*)\]', re.sub(r"\s*\n\s*", " ", i["text"])) for i in pair]
-            if not all(rd) or rd[0].group(1) != rd[1].group(1): bad.append(f"zip Q{a}／Q{b} 讀法不同")
-            elif all(an) and an[0].group(1) == an[1].group(1): bad.append(f"zip Q{a}／Q{b} 錨點一樣（要換一個變數）")
+            pi = [parse_items(i["text"]) for i in pair]
+            if not all(pi): bad.append(f"zip Q{a}／Q{b} 找不到 @題"); continue
+            A, B_ = pi[0][0], pi[1][0]
+            if (A["pre"], A["tail"]) != (B_["pre"], B_["tail"]): bad.append(f"zip Q{a}／Q{b} 讀法不同")
+            elif A["anchors"] == B_["anchors"]: bad.append(f"zip Q{a}／Q{b} 錨點一樣（要換一個變數）")
     R.append((13, "全卷：兩題以上的區都有 zip，zip 兩題緊接、讀法相同、錨點不同", not bad, "；".join(bad[:6])))
     figs = [i["n"] for z in zones for i in z["items"] if re.search(r"In the figure|如圖", i["text"])]
     R.append((14, "全卷：至少一題從判讀圖出（In the figure／如圖）", bool(figs), "沒有判讀圖題"))
@@ -80,15 +100,19 @@ def main(subj, quiz_path, ans_path):
 
     # 考卷
     flat = lambda t: re.sub(r"\s*\n\s*", " ", t).replace("\u2011", "-").replace("\u2010", "-")   # PDF 轉出的文字會斷行、換連字號
-    heads = re.findall(r'@題\("([^"]+)",\s*\[([^\]]*)\],\s*"([^"]*)",\s*"([^"]*)"\)', flat(Q))
+    its = parse_items(Q)
     need = cfg["n_choice"] + cfg["n_nonchoice"]
-    rule(1, f"考卷 @題 共 {need} 題", len(heads) == need, f"找到 {len(heads)} 題")
-    stems = len(re.findall(r"(?:^|\n)\s*(?:Q?\d+|II-\d)\s+題Quiz｜", Q))
-    rule(2, "每題都有 題Quiz｜ 引用句", stems == need, f"找到 {stems} 個")
-    badread = [h[0] for h in heads if not any(k in h[0] for k in INTERROG)]
-    rule(3, "讀法都是問法（不是主題名詞）", not badread, "、".join(badread[:6]))
-    badanc = [h[0] for h in heads if not 1 <= len(re.findall(r'"([^"]+)"', h[1])) <= 2]
-    rule(4, "每題錨點一到兩個", not badanc, "、".join(badanc[:6]))
+    rule(1, f"考卷 @題 共 {need} 題", len(its) == need, f"找到 {len(its)} 題")
+    nostem = [i["n"] for i in its if i["stem"] is None or re.search(r"_{3,}", i["stem"]) or re.search(r"[?？]\s*$", i["stem"])]
+    rule(2, "每題 @題 下一行是引號題幹（去頭去尾、無 ___、不是問句），疑問詞接在引號後", not nostem, "、".join(nostem[:8]))
+    badread = [i["n"] for i in its if not i["tail"] or not any(k in i["pre"] + i["tail"] for k in INTERROG)]
+    rule(3, "讀法 ＝ @題 前半＋引號後的疑問詞，是問法", not badread, "、".join(badread[:8]))
+    badanc = [i["n"] for i in its if not 1 <= len(i["anchors"]) <= 2
+              or (i["stem"] is not None and i["stem"].count("…") + i["stem"].count("⋯") != len(i["anchors"]))]
+    rule(4, "每題錨點一到兩個，題幹裡的 … 數 ＝ 錨點數", not badanc, "、".join(badanc[:8]))
+    old = re.findall(r"def 讀法|(?:^|\n)\s*[A-E]\) |｜\s*[A-E]\) |(?:^|\n)\s*(?:Q?\d+|II-\d|計[一二])\s+題Quiz｜", Q)
+    rule(15, "新版面：不印 def 讀法()、選項不加 A) B) 字母、題號後不寫 題Quiz｜", not old, f"找到 {len(old)} 處舊寫法")
+    heads = [(i["pre"], ", ".join(f'"{x}"' for x in i["anchors"])) for i in its]
     rule(5, "卷上沒有正解（無 \"答\":、∴）", '"答":' not in Q and "∴" not in Q)
 
     # 答案本

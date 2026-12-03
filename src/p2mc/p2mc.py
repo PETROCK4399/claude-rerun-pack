@@ -3,7 +3,7 @@
 import html, json, os, re, subprocess, sys
 E = html.escape; L = "ABCDE"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-ASK = re.compile(r"[？?]|幾|多少|什麼|哪|如何|怎麼|誰|是否")
+sys.path.insert(0, os.path.join(ROOT, "src")); import p2layout as PL
 
 def cfg(subj):
     return json.load(open(os.path.join(ROOT, "subjects", subj, "config.json")))
@@ -47,7 +47,8 @@ def check(subj, p):
         for f in ("母", "讀", "錨", "題", "選", "答"):
             if f not in x: e.append(f"缺 {f}")
         if e: err.append(f"Q{n}：" + "；".join(e)); continue
-        if not ASK.search(x["讀"]): e.append("讀法不是問句")
+        e += PL.ask_rules(x["讀"])
+        e += PL.core_rules(x, x["錨"])
         if not 1 <= len(x["錨"]) <= 2: e.append(f"錨點 {len(x['錨'])} 個（要 1–2 個）")
         for a in x["錨"]:
             if a not in x["題"]: e.append(f"錨點「{a}」不在題幹裡")
@@ -83,7 +84,7 @@ def order(z):
     return seq + [q for q in z["qs"] if q not in seq]
 
 def dig(x):
-    raw = x["題"]; an = sorted(x["錨"], key=raw.index)
+    raw = PL.core(x["題"], x["錨"], x.get("核")); an = sorted(x["錨"], key=raw.index)
     for a in an: raw = raw.replace(a, "\x00", 1)
     return E(raw).replace("\x00", "<b>…</b>"), an
 
@@ -99,34 +100,21 @@ def render(subj, p, out_dir, stem):
             x = byn[n]; st, an = dig(x)
             if n in zp:
                 zl = f"# for A, B in zip([Q{n:02d}], [Q{zp[n]:02d}])：同機制、換一個變數"; B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
-            at = f'@題("{x["讀"]}", [' + ", ".join(f'"{a}"' for a in an) + f'], "{x["母"]}")'
-            B.append(f'<div class="q"><div class="t"><b>Q{n:02d}</b>　<b>題Quiz</b>｜{st}</div><div class="c">{E(at)}<br><b>def</b> 讀法(): <b>yield</b> {{"值": "□"}}</div>'
-                     '<div class="o">' + "".join(f"<span>{L[i]}) {E(o)}</span>" for i, o in enumerate(x["選"])) + "</div></div>")
-            T += [f"Q{n:02d} 題Quiz｜" + html.unescape(re.sub("<[^>]+>", "", st)), at, "  ".join(f"{L[i]}) {o}" for i, o in enumerate(x["選"]))]
+            pre, tail = PL.split_ask(x["讀"])
+            at = PL.at_call(pre, an, x["母"])
+            B.append(f'<div class="q"><div class="c"><b>Q{n:02d}</b>　{E(at)}</div><div class="t">"{st}"{E(tail)}</div>'
+                     + PL.opts_html(x["選"], E) + PL.scene_html(x.get("場景"), E) + "</div>")
+            T += [f"Q{n:02d}  {at}", '     "' + html.unescape(re.sub("<[^>]+>", "", st)) + '"' + tail, "     " + PL.opts_txt(x["選"])]
+            if x.get("場景"): T.append("     最小場景：" + x["場景"])
             key.append((n, x["答"], x["選"][L.index(x["答"])], x["母"]))
     for c in p.get("nonchoice", []):
         if not B[-1].startswith('<div class="zh"># ─── 非選'): B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>')
-        B.append(f'<div class="q"><div class="t"><b>{E(str(c["n"]))}</b>　<b>題Quiz</b>｜{E(c["題"])}</div></div>'); T.append(f'{c["n"]} 題Quiz｜{c["題"]}')
-    css = '''@page{size:A4;margin:7mm 7mm 8mm}body{margin:0;font-family:"Noto Sans","Noto Sans CJK TC";color:#000}
-h1{font-family:"Noto Serif CJK TC";font-size:12.5pt;margin:0 0 .6mm;border-bottom:1pt solid #000;padding-bottom:.6mm}.sub{font-size:7pt;margin-bottom:1mm}
-.cols{column-count:2;column-gap:5mm;column-rule:.4pt solid #000}
-.zh{font-family:"Noto Sans Mono","Noto Sans CJK TC";font-weight:700;font-size:7.3pt;border-top:.8pt solid #000;padding:.4mm 0;margin-top:1.2mm;break-after:avoid}
-.zp{font-family:"Noto Sans Mono","Noto Sans CJK TC";font-size:7pt;margin-top:.6mm;break-after:avoid}.fig{break-after:avoid}
-.q{break-inside:avoid;padding:1.6mm 0 2.2mm;font-size:8.6pt;line-height:1.3}
-.t{font-family:"Noto Serif","Noto Serif CJK TC",serif}.t b{font-family:"Noto Sans Mono","Noto Sans CJK TC"}
-.c{font-family:"Noto Sans Mono","Noto Sans CJK TC",monospace;font-size:7.6pt}
-.o{font-size:8.4pt;margin-left:2mm}.o span{margin-right:2.6mm;display:inline-block}
-.foot{position:fixed;bottom:0;right:0;font-size:6.5pt}'''
-    sub = p.get("sub", "") + "題幹錨點挖成 …，依序填回 @題 方括號裡的原字；答案位置是 _____；作答只寫在計算紙。"
-    H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body><h1>{E(p["title"])}｜元語言考卷｜題Quiz</h1>'
+        B.append(f'<div class="q"><div class="c"><b>{E(str(c["n"]))}</b></div><div class="t">{E(c["題"])}</div>{PL.scene_html(c.get("場景"), E)}</div>')
+        T += [f'{c["n"]}  非選', "     " + c["題"]] + (["     最小場景：" + c["場景"]] if c.get("場景") else [])
+    sub = p.get("sub", "") + PL.SUB
+    H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{PL.CSS}</style></head><body><h1>{E(p["title"])}｜元語言考卷｜題Quiz</h1>'
          f'<div class="sub">{E(sub)}</div><div class="cols">{"".join(B)}</div><div class="foot">{E(p["title"])}｜元語言考卷</div></body></html>')
-    hp, pp = os.path.join(out_dir, stem + ".html"), os.path.join(out_dir, stem + ".pdf")
-    for zm in (1, 0.92, 1.08, 0.85, 1.16, 0.78):
-        open(hp, "w").write(H.replace("</style>", f".cols{{zoom:{zm}}}</style>", 1))
-        subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pp}", "file://" + hp], capture_output=True)
-        pages = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pp], capture_output=True, text=True).stdout).group(1))
-        if pages % 2 == 0: break
-    os.remove(hp)
+    pages = PL.print_pdf(H, out_dir, stem)
     ans = "".join(k[1] for k in sorted(key))
     open(os.path.join(out_dir, stem + ".txt"), "w").write("\n".join(T) + "\n")
     open(os.path.join(out_dir, stem + "_key.txt"), "w").write("答案串 " + " ".join(ans[i:i+5] for i in range(0, len(ans), 5)) + "\n\n" +
@@ -143,16 +131,19 @@ if __name__ == "__main__":
         fs = sorted(f for f in os.listdir(d) if re.fullmatch(r"p2_\d{2}\.json", f)) if os.path.isdir(d) else []
         for f in fs:
             raw = open(os.path.join(d, f), "rb").read()
-            try: p = json.loads(raw); err = check(subj, p)
-            except Exception as ex: err = [f"JSON 讀不進來：{ex}"]
             stem = f"{subj}_P2_{f[3:5]}"; od = os.path.join(R, "packs", subj, "卷"); sha = hashlib.sha1(raw).hexdigest()
             shaf = os.path.join(od, stem + ".sha")
+            if os.path.exists(shaf) and open(shaf).read().strip() == sha:   # 已印過的舊卷不再驗新規則
+                rep += [f"## ✓ {subj}/{f}", ""]; continue
+            try: p = json.loads(raw); err = check(subj, p)
+            except Exception as ex: err = [f"JSON 讀不進來：{ex}"]
             if err:
                 bad += 1; rep += [f"## ✗ {subj}/{f}", *[f"- {e}" for e in err], ""]; continue
             done = os.path.exists(shaf) and open(shaf).read().strip() == sha
             if not done: todo += 1
             if do and not done:
-                pg = render(subj, p, od, stem); open(shaf, "w").write(sha); open(os.path.join(od, stem + "_filled.json"), "wb").write(raw); rep += [f"## ✓ {subj}/{f}｜排版 {pg} 頁", ""]
+                pg = render(subj, p, od, stem); open(shaf, "w").write(sha); open(os.path.join(od, stem + "_filled.json"), "wb").write(raw)
+                note = PL.page_note(pg); bad += bool(note); rep += [f"## {'✗' if note else '✓'} {subj}/{f}｜排版 {pg} 頁" + (f"｜{note}" if note else ""), ""]
             else: rep += [f"## ✓ {subj}/{f}" + ("" if done else "｜待排版"), ""]
     if len(rep) == 4: rep.append("（還沒有 P₂ 資料）")
     os.makedirs(os.path.join(R, "reports"), exist_ok=True); open(os.path.join(R, "reports", "data_p2mc.md"), "w").write("\n".join(rep) + "\n")

@@ -1,16 +1,17 @@
-# 微積分 P₂｜元語言考卷（題Quiz，全非選）：讀一張卷的 JSON，印成 A4 直式雙欄 PDF；每題掛 0–4 行通式；無色塊、無淡灰線
+# 微積分 P₂｜元語言考卷（題Quiz，全非選）：讀一張卷的 JSON，印成 A4 直式雙欄 2 頁 PDF（文字 6.9 pt、數式 7.5 pt）；每題掛 0–4 行通式；無色塊、無淡灰線
 # 用法：python3 p2calc.py 卷.json 輸出資料夾 [檔名]
 import html, re, json, subprocess, os, sys, tempfile
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
+import p2layout as PL
 E = html.escape
 FAM = {"F1": "差商定義", "F2": "鏈鎖前提", "F3": "變底變指", "F4": "隱微分", "F5": "均值定理", "F6": "法則邊界",
        "F7": "∞−∞", "F8": "1^∞", "F9": "臨界數", "F10": "極值", "F11": "單調", "F12": "凹性", "F13": "漸近線", "F14": "法則改寫"}
 
-def tag(s): return s["n"] if isinstance(s["n"], str) else f'{s["n"]:02d}'
+def tag_(s): return s["n"] if isinstance(s["n"], str) else f'{s["n"]:02d}'
 def maths(t): return re.findall(r"\$(.+?)\$", t)
 
-def dig(s):  # 錨點挖成 …：$…$ 整段或含中文的字換成 …；數式內片段換成 ⋯
-    raw = s["題"]; shown = []
+def dig(s):  # 錨點挖成 …：$…$ 整段或含中文的字換成 …；數式內片段換成 ⋯（只挖去頭去尾後的題幹核心）
+    raw = PL.core(s["題"], s["錨"], s.get("核")); shown = []
     for a in sorted(s["錨"], key=lambda a: raw.index(a)):
         if a.startswith("$") or re.search(r"[一-鿿]", a):
             raw = raw.replace(a, "\x00", 1); shown.append(a)
@@ -78,12 +79,15 @@ def render(paper, out_dir, stem):
     def R(t):
         parts = re.split(r"\$(.+?)\$", t)
         return "".join(KX[p] if i % 2 else E(p).replace("\x00", "<b>…</b>") for i, p in enumerate(parts))
-    def qhtml(s):
+    def qitem(s):
         lines = "".join(f'<div class="l"><span class="k">{i}</span><span class="f">{R(x)}</span></div>' for i, x in enumerate(s["式"]))
-        return (f'<div class="q"><div class="t"><b>{qn(s["n"]) if (paper.get("全卷") or isinstance(paper["zones"][0], dict)) else tag(s)}</b>　<b>題Quiz</b>｜{R(s["挖"])}</div>'
-                f'<div class="c"><b>@題</b>("{E(s["讀"])}", [' + ", ".join(f'"{R(a)}"' for a in s["示"]) +
-                f'], "{s["族"]} {FAM[s["族"]]}", "{E(s["母"])}")<br><b>def</b> 讀法(): <b>yield</b> {{"值": "□"}}</div>'
-                f'<div class="d">{lines}</div></div>')
+        tag = qn(s["n"]) if (paper.get("全卷") or isinstance(paper["zones"][0], dict)) else tag_(s)
+        return PL.item(tag, s["讀"], s["示"], (f'{s["族"]} {FAM[s["族"]]}', s["母"]), R(s["挖"]), s["挖"].replace("\x00", "…"), E,
+                       scene=s.get("場景"), body_html=f'<div class="d">{lines}</div>', body_txt=[f"     {i}  {x}" for i, x in enumerate(s["式"])])
+    def qhtml(s):
+        h = qitem(s)[0]   # @題 方括號裡的錨點要經 KaTeX 排
+        for a in s["示"]: h = h.replace(E(f'"{a}"'), f'"{R(a)}"', 1)
+        return h
     B = []; byn = {s["n"]: s for s in paper["items"] + paper.get("calc", [])}; full = paper.get("全卷")
     mo = {"P1": "P₁", "TT": "TT", "TSn": "TSn"}.get(full, "")
     for z in zones_of(paper):
@@ -105,32 +109,15 @@ def render(paper, out_dir, stem):
     sub = (f"母版 {mo} 全卷：每題各出一題，區照母版；zip 兩題同機制、換一個變數；有圖的區從圖出。" if full else
            paper.get("sub", "") if zipmode else
            "母版 P₁ 7・TT 7・TSn 6，計算取自 TSn 計一、計二；第 n 格的族 ＝ TT 第 n 題的族，鎖沿公式鏈移一站。")
-    css = '''@page{size:A4;margin:7mm 7mm 8mm}body{margin:0;font-family:"Noto Sans","Noto Sans CJK TC";color:#000}
-h1{font-family:"Noto Serif CJK TC";font-size:14pt;margin:0 0 .6mm;border-bottom:1pt solid #000;padding-bottom:.6mm}.sub{font-size:8pt;margin-bottom:1mm;line-height:1.35}
-.cols{column-count:2;column-gap:6mm;column-rule:.5pt solid #000}
-.zh{font-family:"Noto Sans Mono","Noto Sans CJK TC";font-weight:700;font-size:8.2pt;border-top:.8pt solid #000;padding:.4mm 0;margin-top:1.4mm;break-after:avoid}
-.q{break-inside:avoid;padding:3.4mm 0 4.6mm;font-size:11pt;line-height:1.45}
-.t{font-family:"Noto Serif","Noto Serif CJK TC",serif}.t>b{font-family:"Noto Sans Mono","Noto Sans CJK TC"}
-.c{font-family:"Noto Sans Mono","Noto Sans CJK TC",monospace;font-size:8.6pt;margin-top:.6mm}
-.d{margin-top:1.4mm;font-size:10.6pt}.l{display:flex;align-items:baseline;margin:1.1mm 0}
-.k{font-family:"Noto Sans Mono",monospace;font-weight:700;width:4mm;flex:none}.f{flex:1}
-.zp{font-family:"Noto Sans Mono","Noto Sans CJK TC";font-size:7.8pt;margin-top:1mm;break-after:avoid}.fig{break-after:avoid}
-.katex{font-size:1.04em}.foot{position:fixed;bottom:0;right:0;font-size:6.5pt}'''
+    css = PL.CSS
     H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{KCSS}"><style>{css}</style></head><body>'
          f'<h1>{E(title)}｜元語言考卷｜題Quiz｜{head}</h1>'
          f'<div class="sub">{sub}'
-         '題幹錨點挖成 …（數式內為 ⋯），依序填回 @題 方括號裡的原字。每題 0–4 行只掛通式：在計算紙上逐行代入本題、算差商與導數，寫到第 4 行的 ∴。卷面不寫字。</div>'
+         '每題四行：@題（讀法只寫到疑問詞前）、引號裡是去頭去尾的題幹（… 是錨點，數式內為 ⋯，依序填回 @題 方括號裡的原字；疑問詞接在引號後）、0–4 行通式、最後一行最小場景。在計算紙上逐行代入本題、寫到第 4 行的 ∴；卷面不寫字。</div>'
          f'<div class="cols">{"".join(B)}</div><div class="foot">{E(title)}｜元語言考卷</div></body></html>')
     os.makedirs(out_dir, exist_ok=True)
     out_dir = os.path.abspath(out_dir)
-    hp, pp = os.path.join(out_dir, stem + ".html"), os.path.join(out_dir, stem + ".pdf")
-    for z in (1, 0.9, 1.1, 0.82, 1.2, 0.75):   # 頁數要偶數：奇數頁就縮放重排
-        open(hp, "w").write(H.replace("</style>", f".cols{{zoom:{z}}}</style>", 1))
-        subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", "--virtual-time-budget=4000",
-                        "--no-pdf-header-footer", f"--print-to-pdf={pp}", "file://" + hp], capture_output=True)
-        pages = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pp], capture_output=True, text=True).stdout).group(1))
-        if pages % 2 == 0: break
-    os.remove(hp)
+    pages = PL.print_pdf(H, out_dir, stem, ("--allow-file-access-from-files", "--virtual-time-budget=4000"))
     T = [f"{title}｜元語言考卷｜題Quiz｜{head}"]
     ZS = [(z, order(z)) for z in zones_of(paper)] + ([] if full or not paper.get("calc") else [(dict(id="計", 名="計算", zip=[], 圖=None), [c["n"] for c in paper["calc"]])])
     for z, seq in ZS:
@@ -139,9 +126,7 @@ h1{font-family:"Noto Serif CJK TC";font-size:14pt;margin:0 0 .6mm;border-bottom:
         zp = {a: b for a, b in z["zip"]}
         for s in (byn[n] for n in seq):
             if s["n"] in zp: T.append(f'# for A, B in zip([{(mo + " ") if mo else ""}{qn(s["n"])}], [{(mo + " ") if mo else ""}{qn(zp[s["n"]])}])：同機制、換一個變數')
-            T += [f'{qn(s["n"]) if full else tag(s)} 題Quiz｜' + s["挖"].replace("\x00", "…"),
-                  f'@題("{s["讀"]}", [' + ", ".join(f'"{x}"' for x in s["示"]) + f'], "{s["族"]}", "{s["母"]}")',
-                  'def 讀法(): yield {"值": "□"}'] + [f"  {i}  {x}" for i, x in enumerate(s["式"])]
+            T += qitem(s)[1]
     open(os.path.join(out_dir, stem + ".txt"), "w").write("\n".join(T) + "\n")
     return pages
 

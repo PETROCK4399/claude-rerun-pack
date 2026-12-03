@@ -1,6 +1,7 @@
-# 普化 Ch6 P₂｜zip 卷：每區一組 zip（原題＋只換一個變數的雙胞胎），區 III 有 P–V 圖；印成偶數頁
+# 普化 Ch6 P₂｜zip 卷：每區一組 zip（原題＋只換一個變數的雙胞胎），區 III 有 P–V 圖；印成 2 頁（文字 6.9 pt）
 import html, os, re, subprocess, sys, copy
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
+import p2layout as PL
 from p2ch6 import ZONES, S, NONCHOICE
 from figs6 import FIGS
 E = html.escape; L = "ABCDE"
@@ -55,15 +56,14 @@ for s in items:
         if a not in s["題"]: bad.append((s["n"], "錨不是字面", a))
 assert not bad, bad
 def dig(s):
-    raw = s["題"]
-    for a in sorted(s["錨"], key=lambda a: raw.index(a)): raw = raw.replace(a, "\x00", 1)
-    return E(raw).replace("\x00", "<b>…</b>").replace("___", "_____"), sorted(s["錨"], key=lambda a: s["題"].index(a))
-def qhtml(s, nc=False):
+    raw = PL.core(s["題"], s["錨"], s.get("核")); order = sorted(s["錨"], key=lambda a: raw.index(a))
+    for a in order: raw = raw.replace(a, "\x00", 1)
+    return E(raw).replace("\x00", "<b>…</b>"), order
+def qitem(s, nc=False):
     st, order = dig(s); tag = s["n"] if nc else f"Q{s['n']:02d}"
-    ops = "" if nc else '<div class="o">' + "".join(f"<span>{L[i]}) {E(x)}</span>" for i, x in enumerate(s["顯"])) + "</div>"
-    return (f'<div class="q"><div class="t"><b>{tag}</b>　<b>題Quiz</b>｜{st}</div>'
-            f'<div class="c"><b>@題</b>("{E(s["讀"])}", [' + ", ".join(f'"{E(a)}"' for a in order) + f'], "{s["面"]}", "{E(s["母"])}")<br>'
-            f'<b>def</b> 讀法(): <b>yield</b> {{"值": "□"}}</div>{ops}</div>')
+    return PL.item(tag, s["讀"], order, (s["面"], s["母"]), st, html.unescape(re.sub("<[^>]+>", "", st)), E,
+                   opts=None if nc else s["顯"], scene=s.get("場景"))
+def qhtml(s, nc=False): return qitem(s, nc)[0]
 B, T = [], ["普化 Ch6 P₂ zip 卷｜元語言考卷｜題Quiz｜選擇 32＋非選 2", ""]
 for zid, name, seq in zones:
     lst = ", ".join(f"Q{s['n']:02d}" for s in seq)
@@ -72,38 +72,19 @@ for zid, name, seq in zones:
     zl = f"# for A, B in zip([Q{seq[0]['n']:02d}], [Q{seq[1]['n']:02d}])：同機制、換一個變數"
     B.append(f'<div class="zp">{zl}</div>'); T.append(zl)
     for s in seq:
-        B.append(qhtml(s)); st, order = dig(s)
-        T += [f"Q{s['n']:02d} 題Quiz｜" + html.unescape(re.sub("<[^>]+>", "", st)),
-              f'@題("{s["讀"]}", [' + ", ".join(f'"{a}"' for a in order) + f'], "{s["面"]}", "{s["母"]}")', 'def 讀法(): yield {"值": "□"}',
-              "  ".join(f"{L[i]}) {x}" for i, x in enumerate(s["顯"]))]
+        h, t = qitem(s); B.append(h); T += t
 B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>'); B += [qhtml(c, True) for c in NONCHOICE]
-css = '''@page{size:A4;margin:7mm 7mm 8mm}body{margin:0;font-family:"Noto Sans","Noto Sans CJK TC";color:#000}
-h1{font-family:"Noto Serif CJK TC";font-size:12.5pt;margin:0 0 .6mm;border-bottom:1pt solid #000;padding-bottom:.6mm}.sub{font-size:7pt;margin-bottom:1mm}
-.cols{column-count:2;column-gap:5mm;column-rule:.4pt solid #000}
-.zh{font-family:"Noto Sans Mono","Noto Sans CJK TC";font-weight:700;font-size:7.3pt;border-top:.8pt solid #000;padding:.4mm 0;margin-top:1.2mm;break-after:avoid}
-.zp{font-family:"Noto Sans Mono","Noto Sans CJK TC";font-size:7pt;margin-top:.6mm;break-after:avoid}
-.fig{break-after:avoid;margin:.5mm 0}
-.q{break-inside:avoid;padding:1.6mm 0 2.2mm;font-size:8.6pt;line-height:1.3}
-.t{font-family:"Noto Serif","Noto Serif CJK TC",serif}.t b{font-family:"Noto Sans Mono","Noto Sans CJK TC"}
-.c{font-family:"Noto Sans Mono","Noto Sans CJK TC",monospace;font-size:7.6pt}
-.o{font-size:8.4pt;margin-left:2mm}.o span{margin-right:2.6mm;display:inline-block}
-.foot{position:fixed;bottom:0;right:0;font-size:6.5pt}'''
+css = PL.CSS
 H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>'
      '<h1>普化 Ch6 P₂ zip 卷｜元語言考卷｜題Quiz｜選擇 32＋非選 2</h1>'
-     '<div class="sub">每區一組 zip：兩題同一條公式、只換一個變數（母版號加 ′ 的是雙胞胎）。題幹錨點挖成 …，依序填回 @題 方括號裡的原字；答案位置是 _____；作答只寫在計算紙。'
+     '<div class="sub">每區一組 zip：兩題同一條公式、只換一個變數（母版號加 ′ 的是雙胞胎）。' + PL.SUB +
      '常數：R = 8.314 J/mol·K = 0.08206 L·atm/mol·K｜1 L·atm = 101.3 J｜c(水) = 4.18 J/g·°C</div>'
      f'<div class="cols">{"".join(B)}</div><div class="foot">普化 Ch6 P₂ zip 卷｜元語言考卷</div></body></html>')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
-hp, pp = os.path.join(OUT, "chem6_P2_zip_quiz.html"), os.path.join(OUT, "chem6_P2_zip_quiz.pdf")
-for z in (1, 0.92, 1.08, 0.85, 1.16, 0.78):
-    open(hp, "w").write(H.replace("</style>", f".cols{{zoom:{z}}}</style>", 1))
-    subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pp}", "file://" + hp], capture_output=True)
-    pages = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", pp], capture_output=True, text=True).stdout).group(1))
-    if pages % 2 == 0: break
-os.remove(hp)
+pages = PL.print_pdf(H, OUT, "chem6_P2_zip_quiz")
 ans = "".join(s["答"] for s in items)
-T += ["", "# 非選", *[f'{c["n"]} 題Quiz｜{c["題"]}' for c in NONCHOICE]]
+T += ["", "# 非選"] + [l for c in NONCHOICE for l in qitem(c, True)[1]]
 open(os.path.join(OUT, "chem6_P2_zip_quiz.txt"), "w").write("\n".join(T) + "\n")
 K = [f"Q{s['n']:02d} {s['答']}　{s['值']}　{s['母']}" for s in items] + [f'{c["n"]}　{c["答"]}' for c in NONCHOICE]
 open(os.path.join(OUT, "chem6_P2_zip_key.txt"), "w").write("答案串 " + " ".join(ans[i:i+5] for i in range(0, len(ans), 5)) + "\n\n" + "\n".join(K) + "\n")
-print("頁數", pages, "答案串", ans)
+print("頁數", pages, PL.page_note(pages), "答案串", ans)

@@ -3,6 +3,7 @@
 import json, os, re, sys, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import p2calc, calcdata
+sys.path.insert(0, os.path.dirname(HERE)); import p2layout as PL
 FULL = {"P1": calcdata.P1, "TT": calcdata.TT, "TSn": calcdata.TS}   # 全卷：一份母版全部題號各出一題
 PFX = {"P1": ("PR",), "TT": ("TTa", "TT"), "TSn": ("TSn", "TS")}
 SRC, ROOT = sys.argv[1], sys.argv[2]; RENDER = "--render" in sys.argv
@@ -16,8 +17,9 @@ def item_rules(x):
     for f in ("母", "讀", "錨", "題", "式", "答"):
         if f not in x: e.append(f"缺 {f}")
     if "選" in x: e.append("微積分不出選擇題：拿掉 選")
-    if x.get("讀") and not re.search(r"[？?]|幾|多少|什麼|哪", x["讀"]): e.append("讀法不是問句")
+    if x.get("讀"): e += PL.ask_rules(x["讀"])
     an = x.get("錨", [])
+    e += PL.core_rules(x, an)
     if not 1 <= len(an) <= 2: e.append(f"錨點 {len(an)} 個（要 1–2 個）")
     for a in an:
         if a not in x.get("題", ""): e.append(f"錨點「{a}」不在題幹裡")
@@ -101,8 +103,9 @@ def check(p):
         for f in ("族", "母", "讀", "錨", "題", "式", "答"):
             if f not in x: e.append(f"缺 {f}")
         if "選" in x: e.append("微積分不出選擇題：拿掉 選")
-        if x.get("讀") and not re.search(r"[？?]|幾|多少|什麼|哪", x["讀"]): e.append("讀法不是問句")
+        if x.get("讀"): e += PL.ask_rules(x["讀"])
         an = x.get("錨", [])
+        e += PL.core_rules(x, an)
         if not 1 <= len(an) <= 2: e.append(f"錨點 {len(an)} 個（要 1–2 個）")
         for a in an:
             if a not in x.get("題", ""): e.append(f"錨點「{a}」不在題幹裡")
@@ -122,20 +125,21 @@ files = sorted(f for f in os.listdir(D) if re.fullmatch(r"(p2|full_(?:P1|TT|TSn)
 if not files: L.append("還沒有卷：等 ChatGPT 放 data/calc/p2_01.json")
 for f in files:
     raw = open(os.path.join(D, f), "rb").read(); h = hashlib.sha256(raw).hexdigest()[:16]
-    try: p = json.loads(raw); err = check(p)
-    except Exception as ex: err = [f"JSON 讀不了：{ex}"]
     stem = "calc_" + (f[:-5].upper() if f.startswith("p2_") else f[:-5].replace("full_", "FULL_"))
-    if err:
-        bad_total += 1; L.append(f"- ✗ {f}"); L += [f"  - {x}" for x in err]; continue
     shaf = os.path.join(OUT, stem + ".sha")
     same = os.path.exists(shaf) and open(shaf).read().strip() == h and os.path.exists(os.path.join(OUT, stem + ".pdf"))
-    if same: L.append(f"- ✓ {f}　已印：packs/calc/卷/{stem}.pdf"); continue
-    todo.append((f, p, stem, h))
+    if same: L.append(f"- ✓ {f}　已印：packs/calc/卷/{stem}.pdf"); continue   # 已印過的舊卷不再驗新規則
+    try: p = json.loads(raw); err = check(p)
+    except Exception as ex: err = [f"JSON 讀不了：{ex}"]
+    if err:
+        bad_total += 1; L.append(f"- ✗ {f}"); L += [f"  - {x}" for x in err]; continue
+    todo.append((f, p, stem, h, raw))
     if not RENDER: L.append(f"- ✓ {f}　通過，等待排版")
-for f, p, stem, h in (todo if RENDER else []):
+for f, p, stem, h, raw in (todo if RENDER else []):
     pages = p2calc.render(p, OUT, stem)
     open(os.path.join(OUT, stem + ".sha"), "w").write(h + "\n"); open(os.path.join(OUT, stem + "_filled.json"), "wb").write(raw)
-    L.append(f"- ✓ {f}　已印：packs/calc/卷/{stem}.pdf（{pages} 頁{'' if pages % 2 == 0 else '，⚠ 奇數頁'}）")
+    note = PL.page_note(pages); bad_total += bool(note)
+    L.append(f"- {'✗' if note else '✓'} {f}　已印：packs/calc/卷/{stem}.pdf（{pages} 頁{('，' + note) if note else ''}）")
 L += ["", "全部通過" if not bad_total else f"{bad_total} 張卷要修"]
 open(os.path.join(REP, "data_calc.md"), "w").write("\n".join(L) + "\n")
 print("\n".join(L))

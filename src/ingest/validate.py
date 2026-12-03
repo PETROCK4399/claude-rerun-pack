@@ -1,5 +1,6 @@
 # 驗收 ChatGPT 餵來的資料：data/<科目>/meta.json + items.json。只讀資料、只寫 reports/。
 import json, os, re, sys, ast, operator as op
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import p2layout as PL
 SRC, OUT = sys.argv[1], sys.argv[2]          # SRC＝資料倉庫的 data/，OUT＝本倉庫 reports/
 OPS = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv, ast.Pow: op.pow, ast.USub: op.neg}
 def calc(s):                                   # 只准數字、四則、次方、括號、min/max
@@ -40,7 +41,7 @@ for subj in sorted(os.listdir(SRC)):
         if meta.get("require_formula") and it.get("式"):
             try: calc(it["式"])
             except Exception as e: err.append(f"式算不出來：{it['式']}")
-        if it.get("讀") and not re.search(r"[？?]|幾|多少|什麼|哪", it["讀"]): err.append("讀法不是問句")
+        if it.get("讀"): err += PL.ask_rules(it["讀"])
         bad += bool(err)
         L.append(("- ✗ " if err else "- ✓ ") + key + ("　" + "；".join(err) if err else ""))
     L += ["", "全部通過" if not bad else f"{bad} 題要修"]

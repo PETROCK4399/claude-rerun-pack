@@ -1,123 +1,97 @@
 普化 Ch6 P₂｜元語言考卷｜題Quiz｜選擇 26＋非選 2
 
 # ─── 區 I｜第一定律、功與狀態函數｜for q in [Q01–Q05] ───
-01 題Quiz｜A gas goes from state 1 to state 2 by …. Path I: q = +50 J, w = −20 J. Path II: …. The work w for path II is _____.
-@題("第二條路的 w 是多少？", ["two different paths", "q = +10 J"], "6A", "P₁ Q01")
-def 讀法(): yield {"值": "□"}
-A) −20 J  B) +40 J  C) +20 J  D) −40 J
-02 題Quiz｜A … has a kinetic energy of …. Its speed is _____.
-@題("速度是多少 m/s？", ["2.00-kg cart", "0.900 kJ"], "6A", "TTa Q02")
-def 讀法(): yield {"值": "□"}
-A) 0.949 m/s  B) 900 m/s  C) 108 m/s  D) 21.2 m/s  E) 30 m/s
-03 題Quiz｜A system … of heat while its internal energy …. The work done by the system on the surroundings is _____.
-@題("系統對外做了多少功？", ["absorbs 25 kJ", "rises by 10 kJ"], "6A", "TSn α03")
-def 讀法(): yield {"值": "□"}
-A) 35 kJ  B) 15 kJ  C) −15 kJ  D) 10 kJ
-04 題Quiz｜For … at …, ΔH − ΔE is _____ (R = 8.314 J/mol·K).
-@題("Δn(g) 是多少？ΔH − ΔE 是多少？", ["CO(g) + ½O₂(g) → CO₂(g)", "298 K"], "6B", "P₁ Q04")
-def 讀法(): yield {"值": "□"}
-A) +1.24 kJ  B) −2.48 kJ  C) 0 kJ  D) −1.24 kJ
-05 題Quiz｜A gas initially at … expands against a constant 1.50 atm until it has done …. Its final volume is _____ (1 L·atm = 101.3 J).
-@題("ΔV 是多少？還要加回什麼？", ["0.500 L", "304 J of work"], "6B", "TTa Q09")
-def 讀法(): yield {"值": "□"}
-A) 2.50 L  B) 2.00 L  C) 3.50 L  D) 203 L
+Q01  @題("第二條路的 w 是", ["two different paths", "q = +10 J"], "6A", "P₁ Q01")
+     "A gas goes from state 1 to state 2 by …. Path I: q = +50 J, w = −20 J. Path II: …."多少？
+     −20 J ｜ +40 J ｜ +20 J ｜ −40 J
+Q02  @題("速度是", ["2.00-kg cart", "0.900 kJ"], "6A", "TTa Q02")
+     "A … has a kinetic energy of …."多少 m/s？
+     0.949 m/s ｜ 900 m/s ｜ 108 m/s ｜ 21.2 m/s ｜ 30 m/s
+Q03  @題("系統對外做了", ["absorbs 25 kJ", "rises by 10 kJ"], "6A", "TSn α03")
+     "A system … of heat while its internal energy …."多少功？
+     35 kJ ｜ 15 kJ ｜ −15 kJ ｜ 10 kJ
+Q04  @題("Δn(g) 是", ["CO(g) + ½O₂(g) → CO₂(g)", "298 K"], "6B", "P₁ Q04")
+     "For … at … (R = 8.314 J/mol·K)."多少？ΔH − ΔE 是多少？
+     +1.24 kJ ｜ −2.48 kJ ｜ 0 kJ ｜ −1.24 kJ
+Q05  @題("ΔV 是", ["0.500 L", "304 J of work"], "6B", "TTa Q09")
+     "A gas initially at … expands against a constant 1.50 atm until it has done … (1 L·atm = 101.3 J)."多少？還要加回什麼？
+     2.50 L ｜ 2.00 L ｜ 3.50 L ｜ 203 L
 
 # ─── 區 II｜定容、赫斯與生成焓｜for q in [Q06–Q10] ───
-06 題Quiz｜In a …, ΔE for … is −393.5 kJ at 298 K. ΔH for the same reaction is _____.
-@題("Δn(g) 是多少？ΔH 和 ΔE 差多少？", ["bomb calorimeter", "C(s) + O₂(g) → CO₂(g)"], "6B", "P₁ Q06")
-def 讀法(): yield {"值": "□"}
-A) −396.0 kJ  B) −391.0 kJ  C) −393.5 kJ  D) +393.5 kJ
-07 題Quiz｜A → B, ΔH = +20 kJ; …; the step C → A …. ΔH for C → A is _____.
-@題("繞一圈的 ΣΔH 是多少？", ["B → C, ΔH = −50 kJ", "closes the cycle"], "6E", "P₁ Q07")
-def 讀法(): yield {"值": "□"}
-A) −30 kJ  B) +70 kJ  C) +30 kJ  D) 0 kJ
-08 題Quiz｜27.0 g of Al (…, M = 27.0 g/mol) at 100.0 °C is placed in … (c = 4.18 J/g·°C) at 20.0 °C. The final temperature is _____.
-@題("鋁有幾 mol？末溫靠近哪一邊？", ["molar heat capacity 24.0 J/mol·°C", "100.0 g of water"], "6C", "TTa Q30")
-def 讀法(): yield {"值": "□"}
-A) 60 °C  B) 68.6 °C  C) 95.7 °C  D) 24.3 °C
-09 題Quiz｜All the heat lost by … warms …. The specific heat of the metal is _____.
-@題("金屬的 m 和 ΔT 各是多少？", ["40.0 g of a metal cooling from 90.0 °C to 25.0 °C", "50.0 g of water by 5.00 °C"], "6C", "TSn α09")
-def 讀法(): yield {"值": "□"}
-A) 2.49 J/g·°C  B) 0.322 J/g·°C  C) 5.22 J/g·°C  D) 0.402 J/g·°C
-10 題Quiz｜The reaction … has ΔH = …. ΔH°f of H₂O(l) is _____.
-@題("生成式只生成幾 mol 水？", ["2H₂(g) + O₂(g) → 2H₂O(l)", "−571.6 kJ"], "6F", "P₁ Q10")
-def 讀法(): yield {"值": "□"}
-A) −571.6 kJ/mol  B) +285.8 kJ/mol  C) −1143 kJ/mol  D) −285.8 kJ/mol
+Q06  @題("Δn(g) 是", ["bomb calorimeter", "C(s) + O₂(g) → CO₂(g)"], "6B", "P₁ Q06")
+     "In a …, ΔE for … is −393.5 kJ at 298 K."多少？ΔH 和 ΔE 差多少？
+     −396.0 kJ ｜ −391.0 kJ ｜ −393.5 kJ ｜ +393.5 kJ
+Q07  @題("繞一圈的 ΣΔH 是", ["B → C, ΔH = −50 kJ", "closes the cycle"], "6E", "P₁ Q07")
+     "A → B, ΔH = +20 kJ; …; the step C → A …."多少？
+     −30 kJ ｜ +70 kJ ｜ +30 kJ ｜ 0 kJ
+Q08  @題("鋁有", ["molar heat capacity 24.0 J/mol·°C", "100.0 g of water"], "6C", "TTa Q30")
+     "27.0 g of Al (…, M = 27.0 g/mol) at 100.0 °C is placed in … (c = 4.18 J/g·°C) at 20.0 °C."幾 mol？末溫靠近哪一邊？
+     60 °C ｜ 68.6 °C ｜ 95.7 °C ｜ 24.3 °C
+Q09  @題("金屬的 m 和 ΔT 各是", ["40.0 g of a metal cooling from 90.0 °C to 25.0 °C", "50.0 g of water by 5.00 °C"], "6C", "TSn α09")
+     "All the heat lost by … warms …."多少？
+     2.49 J/g·°C ｜ 0.322 J/g·°C ｜ 5.22 J/g·°C ｜ 0.402 J/g·°C
+Q10  @題("生成式只生成", ["2H₂(g) + O₂(g) → 2H₂O(l)", "−571.6 kJ"], "6F", "P₁ Q10")
+     "The reaction … has ΔH = …."幾 mol 水？
+     −571.6 kJ/mol ｜ +285.8 kJ/mol ｜ −1143 kJ/mol ｜ −285.8 kJ/mol
 
 # ─── 區 III｜量熱與功｜for q in [Q11–Q15] ───
-11 題Quiz｜Water at … is mixed with 50.0 g of water at 20.0 °C (no heat loss) to reach a …. The mass of the hot water is _____.
-@題("兩邊 ΔT 各是多少？熱水要幾克？", ["80.0 °C", "final temperature of 60.0 °C"], "6C", "TTa Q34")
-def 讀法(): yield {"值": "□"}
-A) 100 g  B) 25 g  C) 50 g  D) 150 g
-12 題Quiz｜The heat needed to warm … of water from … (still liquid, c = 4.18 J/g·°C) is _____.
-@題("到 100 °C 之前要吸多少熱？", ["50.0 g", "30.0 °C to 100.0 °C"], "6C", "TSn α12")
-def 讀法(): yield {"值": "□"}
-A) 14.6 kJ  B) 20.9 kJ  C) 6.27 kJ  D) 1.46 × 10⁴ kJ
-13 題Quiz｜In the figure, the gas is … at a constant P_ext of …. The work is _____ (1 L·atm = 101.3 J).
-@題("ΔV 帶什麼號？w 是正還是負？", ["compressed from V₁ = 6.0 L to V₂ = 2.0 L", "1.5 atm"], "6B", "P₁ Q13")
-def 讀法(): yield {"值": "□"}
-A) −608 J  B) +608 J  C) +6 J  D) +405 J
-14 題Quiz｜A 2.00-g sample that releases 26.4 kJ/g is burned in a calorimeter holding … (c = 4.184 J/g·°C); the temperature …. The heat capacity of the empty calorimeter is _____.
-@題("總熱容量扣掉水，殼剩多少？", ["1.00 kg of water", "rises 10.0 °C"], "6C", "TTa Q44")
-def 讀法(): yield {"值": "□"}
-A) 5.28 kJ/°C  B) 4.18 kJ/°C  C) 52.8 kJ/°C  D) 1.10 kJ/°C
-15 題Quiz｜Adding 30.0 J of heat to a sample (…) raises its temperature by …. Its mass is _____.
-@題("m 要用哪三個量相除？", ["c = 0.600 J/g·°C", "5.00 °C"], "6C", "P₁ Q15")
-def 讀法(): yield {"值": "□"}
-A) 90 g  B) 0.100 g  C) 50 g  D) 10 g
+Q11  @題("兩邊 ΔT 各是", ["80.0 °C", "final temperature of 60.0 °C"], "6C", "TTa Q34")
+     "Water at … is mixed with 50.0 g of water at 20.0 °C (no heat loss) to reach a …."多少？熱水要幾克？
+     100 g ｜ 25 g ｜ 50 g ｜ 150 g
+Q12  @題("到 100 °C 之前要吸", ["50.0 g", "30.0 °C to 100.0 °C"], "6C", "TSn α12")
+     "The heat needed to warm … of water from … (still liquid."多少熱？
+     14.6 kJ ｜ 20.9 kJ ｜ 6.27 kJ ｜ 1.46 × 10⁴ kJ
+Q13  @題("ΔV 帶", ["compressed from V₁ = 6.0 L to V₂ = 2.0 L", "1.5 atm"], "6B", "P₁ Q13")
+     "In the figure, the gas is … at a constant P_ext of … (1 L·atm = 101.3 J)."什麼號？w 是正還是負？
+     −608 J ｜ +608 J ｜ +6 J ｜ +405 J
+Q14  @題("總熱容量扣掉水，殼剩", ["1.00 kg of water", "rises 10.0 °C"], "6C", "TTa Q44")
+     "A 2.00-g sample that releases 26.4 kJ/g is burned in a calorimeter holding … (c = 4.184 J/g·°C); the temperature …."多少？
+     5.28 kJ/°C ｜ 4.18 kJ/°C ｜ 52.8 kJ/°C ｜ 1.10 kJ/°C
+Q15  @題("m 要用", ["c = 0.600 J/g·°C", "5.00 °C"], "6C", "P₁ Q15")
+     "Adding 30.0 J of heat to a sample (…) raises its temperature by …."哪三個量相除？
+     90 g ｜ 0.100 g ｜ 50 g ｜ 10 g
 
 # ─── 區 IV｜反應熱計量｜for q in [Q16–Q19] ───
-16 題Quiz｜… and 25.0 mL of 1.00 M NaOH are mixed; ΔH = …. For 50.0 g of solution (c = 4.18 J/g·°C), the temperature rise is _____.
-@題("生成幾 mol 水？溶液升幾度？", ["25.0 mL of 1.00 M HCl", "−56.8 kJ per mole of water"], "6D", "P₁ Q16")
-def 讀法(): yield {"值": "□"}
-A) 3.40 °C  B) 6.79 °C  C) 13.6 °C  D) 0.00679 °C
-17 題Quiz｜C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l), …. The mass of ethanol (46.07 g/mol) that must burn to release … is _____.
-@題("要幾 mol 乙醇？再換成幾克？", ["ΔH = −1.37 × 10³ kJ", "274 kJ"], "6D", "TTa Q47")
-def 讀法(): yield {"值": "□"}
-A) 9.21 g  B) 0.200 g  C) 5 g  D) 230 g
-18 題Quiz｜Burning CH₄ releases 891 kJ/mol. The volume of CH₄ at … that must burn to release … is _____.
-@題("要幾 mol？在 25.0 °C 佔多少體積？", ["1.00 atm and 25.0 °C", "1.00 × 10³ kJ"], "6D", "TSn α18")
-def 讀法(): yield {"值": "□"}
-A) 25.1 L  B) 24.5 L  C) 27.5 L  D) 2.75 × 10⁴ L
-19 題Quiz｜C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l), …. With ΔH°f of CO₂(g) −393.5 and H₂O(l) −285.8 kJ/mol, … is _____.
-@題("移項後 x 是多少？", ["ΔH° = −1366.7 kJ", "ΔH°f of C₂H₅OH(l)"], "6F", "P₁ Q19")
-def 讀法(): yield {"值": "□"}
-A) +277.7 kJ/mol  B) −277.7 kJ/mol  C) −3011 kJ/mol  D) −1367 kJ/mol
+Q16  @題("生成", ["25.0 mL of 1.00 M HCl", "−56.8 kJ per mole of water"], "6D", "P₁ Q16")
+     "… and 25.0 mL of 1.00 M NaOH are mixed; ΔH = …. For 50.0 g of solution (c = 4.18 J/g·°C)."幾 mol 水？溶液升幾度？
+     3.40 °C ｜ 6.79 °C ｜ 13.6 °C ｜ 0.00679 °C
+Q17  @題("要", ["ΔH = −1.37 × 10³ kJ", "274 kJ"], "6D", "TTa Q47")
+     "C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l), …. The mass of ethanol (46.07 g/mol) that must burn to release …."幾 mol 乙醇？再換成幾克？
+     9.21 g ｜ 0.200 g ｜ 5 g ｜ 230 g
+Q18  @題("要", ["1.00 atm and 25.0 °C", "1.00 × 10³ kJ"], "6D", "TSn α18")
+     "Burning CH₄ releases 891 kJ/mol. The volume of CH₄ at … that must burn to release …."幾 mol？在 25.0 °C 佔多少體積？
+     25.1 L ｜ 24.5 L ｜ 27.5 L ｜ 2.75 × 10⁴ L
+Q19  @題("移項後 x 是", ["ΔH° = −1366.7 kJ", "ΔH°f of C₂H₅OH(l)"], "6F", "P₁ Q19")
+     "C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l), …. With ΔH°f of CO₂(g) −393.5 and H₂O(l) −285.8 kJ/mol, …."多少？
+     +277.7 kJ/mol ｜ −277.7 kJ/mol ｜ −3011 kJ/mol ｜ −1367 kJ/mol
 
 # ─── 區 V｜限量、赫斯與生成焓｜for q in [Q20–Q24] ───
-20 題Quiz｜… is mixed with …; H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, ΔH = −111.6 kJ. The heat released is _____.
-@題("誰是限量？ξ 是多少？", ["30.0 mL of 0.200 M H₂SO₄", "40.0 mL of 0.200 M KOH"], "6D", "TTa Q53")
-def 讀法(): yield {"值": "□"}
-A) 0.670 kJ  B) 0.893 kJ  C) 0.446 kJ  D) 446 kJ
-21 題Quiz｜2Na(s) + Cl₂(g) → 2NaCl(s), …. The heat released when … (58.44 g/mol) forms is _____.
-@題("NaCl 幾 mol？ξ 是它的幾分之幾？", ["ΔH = −822 kJ", "11.7 g of NaCl"], "6D", "TSn α21")
-def 讀法(): yield {"值": "□"}
-A) 165 kJ  B) 41.1 kJ  C) 82.3 kJ  D) 9.62 × 10³ kJ
-22 題Quiz｜Burning 0.500 g of glucose (180.16 g/mol) in a bomb calorimeter (…) raises the temperature by 0.950 °C. ΔE … is _____.
-@題("放熱多少？再除以幾 mol？", ["C = 8.20 kJ/°C", "per mole of glucose"], "6C", "P₁ Q22")
-def 讀法(): yield {"值": "□"}
-A) +2.81 × 10³ kJ/mol  B) −2.81 × 10³ kJ/mol  C) −15.6 kJ/mol  D) −7.79 kJ/mol
-23 題Quiz｜… of acetylene (…, 26.04 g/mol) and butane (−49.5 kJ/g, 58.12 g/mol) are burned. The ratio of heat released, acetylene to butane, is _____.
-@題("等質量時要不要乘莫耳質量？", ["Equal masses", "−49.9 kJ/g"], "6D", "TTa Q95")
-def 讀法(): yield {"值": "□"}
-A) 1.01  B) 0.452  C) 2.21  D) 0.992
-24 題Quiz｜Using 2A + B → C, −40 kJ; C → D + E, +25 kJ; …, the ΔH for … is _____.
-@題("目標是三式總和的反轉幾倍？", ["D → 2F, −15 kJ", "E + 2F → 2A + B"], "6E", "TSn α24")
-def 讀法(): yield {"值": "□"}
-A) −30 kJ  B) +60 kJ  C) +30 kJ  D) −80 kJ
+Q20  @題(["30.0 mL of 0.200 M H₂SO₄", "40.0 mL of 0.200 M KOH"], "6D", "TTa Q53")
+     "… is mixed with …; H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, ΔH = −111.6 kJ."誰是限量？ξ 是多少？
+     0.670 kJ ｜ 0.893 kJ ｜ 0.446 kJ ｜ 446 kJ
+Q21  @題("NaCl", ["ΔH = −822 kJ", "11.7 g of NaCl"], "6D", "TSn α21")
+     "2Na(s) + Cl₂(g) → 2NaCl(s), …. The heat released when … (58.44 g/mol) forms."幾 mol？ξ 是它的幾分之幾？
+     165 kJ ｜ 41.1 kJ ｜ 82.3 kJ ｜ 9.62 × 10³ kJ
+Q22  @題("放熱", ["C = 8.20 kJ/°C", "per mole of glucose"], "6C", "P₁ Q22")
+     "Burning 0.500 g of glucose (180.16 g/mol) in a bomb calorimeter (…) raises the temperature by 0.950 °C. ΔE …."多少？再除以幾 mol？
+     +2.81 × 10³ kJ/mol ｜ −2.81 × 10³ kJ/mol ｜ −15.6 kJ/mol ｜ −7.79 kJ/mol
+Q23  @題("等質量時", ["Equal masses", "−49.9 kJ/g"], "6D", "TTa Q95")
+     "… of acetylene (…, 26.04 g/mol) and butane (−49.5 kJ/g, 58.12 g/mol) are burned. The ratio of heat released, acetylene to butane."要不要乘莫耳質量？
+     1.01 ｜ 0.452 ｜ 2.21 ｜ 0.992
+Q24  @題("目標是三式總和的反轉", ["D → 2F, −15 kJ", "E + 2F → 2A + B"], "6E", "TSn α24")
+     "Using 2A + B → C, −40 kJ; C → D + E, +25 kJ; …, the ΔH for …."幾倍？
+     −30 kJ ｜ +60 kJ ｜ +30 kJ ｜ −80 kJ
 
 # ─── 區 VI｜燃料與赫斯｜for q in [Q25–Q26] ───
-25 題Quiz｜Burning CH₄ (16.04 g/mol) releases …. The mass of CH₄ that must burn to supply … is _____.
-@題("要幾 mol CH₄？再換成幾克？", ["890 kJ/mol", "1.00 × 10³ kJ"], "6G", "P₁ Q25")
-def 讀法(): yield {"值": "□"}
-A) 18.0 g  B) 1.12 g  C) 14.3 g  D) 0.0180 g
-26 題Quiz｜Given 2ClF + O₂ → Cl₂O + F₂O, 167.4 kJ; 2ClF₃ + 2O₂ → Cl₂O + 3F₂O, 341.4 kJ; 2F₂ + O₂ → 2F₂O, …. ΔH for … is _____.
-@題("目標是組合式的幾倍？要不要除 2？", ["−43.4 kJ", "2ClF + 2F₂ → 2ClF₃"], "6E", "TTa Q63")
-def 讀法(): yield {"值": "□"}
-A) −108.7 kJ  B) +217.4 kJ  C) −217.4 kJ  D) −130.6 kJ
+Q25  @題("要", ["890 kJ/mol", "1.00 × 10³ kJ"], "6G", "P₁ Q25")
+     "Burning CH₄ (16.04 g/mol) releases …. The mass of CH₄ that must burn to supply …."幾 mol CH₄？再換成幾克？
+     18.0 g ｜ 1.12 g ｜ 14.3 g ｜ 0.0180 g
+Q26  @題("目標是組合式的", ["−43.4 kJ", "2ClF + 2F₂ → 2ClF₃"], "6E", "TTa Q63")
+     "Given 2ClF + O₂ → Cl₂O + F₂O, 167.4 kJ; 2ClF₃ + 2O₂ → Cl₂O + 3F₂O, 341.4 kJ; 2F₂ + O₂ → 2F₂O, …. ΔH for …."幾倍？要不要除 2？
+     −108.7 kJ ｜ +217.4 kJ ｜ −217.4 kJ ｜ −130.6 kJ
 
 # ─── 非選 ───
-II-1 題Quiz｜Use (1) C₆H₆(l) + 15/2 O₂(g) → 6CO₂(g) + 3H₂O(l), …; (2) C(s) + O₂(g) → CO₂(g), −393.5 kJ; (3) H₂(g) + ½O₂(g) → H₂O(l), −285.8 kJ to find ΔH for …. Show each reversal and multiple. ΔH = _____.
-@題("三式各怎麼反轉、乘倍，才湊出目標式？", ["−3267.5 kJ", "6C(s) + 3H₂(g) → C₆H₆(l)"], "6E", "P₁ II-1")
-II-2 題Quiz｜… (65.38 g/mol) is added to excess HCl(aq) in a coffee-cup calorimeter; 100.0 g of solution warms from … (c = 4.18 J/g·°C). (a) q of the solution (b) moles of Zn (c) ΔH per mole of Zn with sign (d) one assumption. ΔH = _____.
-@題("溶液吸熱多少？Zn 幾 mol？ΔH 帶什麼號？", ["0.327 g of zinc", "22.0 °C to 25.6 °C"], "6D", "P₁ II-2")
+II-1  @題("三式各", ["−3267.5 kJ", "6C(s) + 3H₂(g) → C₆H₆(l)"], "6E", "P₁ II-1")
+     "Use (1) C₆H₆(l) + 15/2 O₂(g) → 6CO₂(g) + 3H₂O(l), …; (2) C(s) + O₂(g) → CO₂(g), −393.5 kJ; (3) H₂(g) + ½O₂(g) → H₂O(l), −285.8 kJ to find ΔH for …. Show each reversal and multiple."怎麼反轉、乘倍，才湊出目標式？
+II-2  @題("溶液吸熱", ["0.327 g of zinc", "22.0 °C to 25.6 °C"], "6D", "P₁ II-2")
+     "… (65.38 g/mol) is added to excess HCl(aq) in a coffee-cup calorimeter; 100.0 g of solution warms from … (c = 4.18 J/g·°C). (a) q of the solution (b) moles of Zn (c) ΔH per mole of Zn with sign (d) one assumption."多少？Zn 幾 mol？ΔH 帶什麼號？
