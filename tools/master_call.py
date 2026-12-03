@@ -61,7 +61,14 @@ if __name__ == "__main__":
          "題目依機制對應到站（微積分看族 F1–F14，普化看知識面 6A–6G 與題幹關鍵字，普生看章與關鍵字），題號由程式依最新一卷排好。", "",
          "== 一、總呼叫 ==", "", code, "", "偏序：" + M["偏序"]["說明"] + "。", "開場句（一個對話只展開一個 @）：" + M["開場句"], ""]
     if miss: T += ["沒有站的題（寫自動改版）：" + "、".join(miss), ""]
-    for i, (s, nm) in enumerate((("calc", "微積分"), ("chem6", "普化 Ch6"), ("bio", "普生")), 2):
+    T += ["== 敘述：每卷的最小場景（人類語言，論證一個程式預測錯配的後果）==", ""]
+    for s in ("calc", "chem6", "bio"):
+        p = os.path.join(R, "packs", s, "最小場景_敘述.txt")
+        if not os.path.exists(p): continue
+        txt = open(p).read().strip(); t, _ = latest(s)
+        if t and t not in txt.split("\n", 1)[0]: txt += f"\n（這段敘述寫的是舊卷；最新一卷是 {t}，待重寫）"
+        T += [txt, ""]
+    for i, (s, nm) in enumerate((("calc", "微積分"), ("chem6", "普化 Ch6"), ("bio", "普生")), 2):  # 程式碼版
         k = json.load(open(os.path.join(R, "packs", s, "pack.json"))); sc = k["最小場景"]
         T += [f"== {'二三四'[i-2]}、{nm}最小場景（子模組；每站的總呼叫：" + "、".join(sorted({st.get('總呼叫', '?') for st in sc['站']})) + "）==", "",
               scene_code(sc), "", "結果：" + sc["結果"]]
