@@ -1,0 +1,25 @@
+{
+ "subject": "chem78",
+ "name": "普化 Ch7–8（Zumdahl Ch7 原子結構與週期性、Ch8 化學鍵）",
+ "trace": "CEBDACCDDDAABDDBACBCCBACAC",
+ "作答串來源": "上一次大考的作答串（普化：Ch6 那次大考，同 subjects/chem6/config.json）",
+ "作答串史": [
+  {
+   "考試": "普化上一次大考（Ch6）",
+   "串": "CEBDACCDDDAABDDBACBCCBACAC"
+  }
+ ],
+ "n_choice": 32,
+ "n_nonchoice": 2,
+ "ring": [
+  "對象",
+  "方向",
+  "層級",
+  "條件",
+  "必要",
+  "手誤"
+ ],
+ "require_formula": true,
+ "說明": "第 n 題正解 ≙ 作答串第 n 個字母；題數超過串長就從頭循環。本次大考考完，把實考作答串加進 作答串史，並換成 trace，下一張卷就照新的串。",
+ "full": {}
+}

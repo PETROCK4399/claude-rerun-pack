@@ -6,7 +6,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from scene_fmt import scene_for_paper
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, ".."))
-NAME = {"bio": "普生", "chem6": "普化 Ch6", "chem7": "普化 Ch7", "calc": "微積分"}
+NAME = {"bio": "普生", "chem6": "普化 Ch6", "chem78": "普化 Ch7–8", "calc": "微積分"}
 
 def prev_paper(s):
     """最新一張有 _解.json（已驗證）的卷。"""

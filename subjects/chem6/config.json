@@ -32,5 +32,12 @@
       "n_nonchoice": 8,
       "trace": "CEBDACCDDDAABDDBACBCCBACAC"
     }
-  }
+  },
+  "作答串來源": "上一次大考的作答串",
+  "作答串史": [
+    {
+      "考試": "上一次大考",
+      "串": "CEBDACCDDDAABDDBACBCCBACAC"
+    }
+  ]
 }
