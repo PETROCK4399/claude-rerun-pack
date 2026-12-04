@@ -32,7 +32,7 @@
 | `bio` | 普生期末（Ch9、12、13、14、15、29、30） | [普生規格](subjects/bio/manifest.md) |
 | `chem6` | 普化 Ch6 熱化學（Zumdahl 6A–6G） | [第六章規格](subjects/chem6/manifest.md) |
 
-[水龍頭（拿卷）](https://petrock4399.github.io/claude-rerun-pack/packs/) · [掃碼入口](https://petrock4399.github.io/biology-rerun-pack/) · [Claude 分科版](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [交接給 ChatGPT](HANDOFF_ChatGPT.md) · [改版紀錄](改版紀錄.md)
+[水龍頭（拿卷）](https://petrock4399.github.io/claude-rerun-pack/packs/) · [掃碼入口](https://petrock4399.github.io/chatGPT-rerun-pack/) · [Claude 分科版](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [交接給 ChatGPT](HANDOFF_ChatGPT.md) · [改版紀錄](改版紀錄.md)
 
 ### 主結構：五件
 
@@ -232,7 +232,7 @@ P₂ 一律交資料、不交 PDF：普生、普化交 `data/<bio|chem6>/p2_NN.j
 - **圖**：母版那一區有圖規格，圖就畫在區標頭下，至少一題從圖出（英文寫 `In the figure of <縱軸原字>`，中文寫 `如圖`）；zip 兩題可以共用一張圖，用點 U／V 或曲線 U／V 區分。
 - 第 n 題正解照該母版的原鍵（P₁ 用實考作答串）。
 
-交卷檢查會自動認出標題裡的「全卷」，多查三條：區頭、zip、圖。微積分全卷用 JSON 交，見 [data/calc 說明](https://github.com/petrock4399/biology-rerun-pack/blob/main/data/README.md)。
+交卷檢查會自動認出標題裡的「全卷」，多查三條：區頭、zip、圖。微積分全卷用 JSON 交，見 [data/calc 說明](https://github.com/PETROCK4399/chatGPT-rerun-pack/blob/main/data/README.md)。
 
 ---
 
