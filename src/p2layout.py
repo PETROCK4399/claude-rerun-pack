@@ -1,5 +1,5 @@
 # P₂ 試題卷的共用版面：最小場景 → 引號題幹與讀法前半 → @題Quiz → 選項或通式。
-# @題Quiz 的三格是疑問片語、挖掉的原字、中文作答切入點。
+# @題Quiz 的三格是疑問片語、挖掉的原字、七字以內的中文概念。
 # 不印 def 讀法()。字級：文字 6.9 pt、數式 7.5 pt。試題卷固定 2 頁。
 import json, re, subprocess, os
 
@@ -10,6 +10,7 @@ ASKW = re.compile(
     re.IGNORECASE,
 )
 HAN = re.compile(r"[一-鿿]")
+IDEA_CONCEPT = re.compile(r"[㐀-䶿一-鿿豈-﫿]{1,7}")
 BLANK = re.compile(r"_{3,}")
 
 def split_ask(q):
@@ -25,9 +26,17 @@ def ask_rules(q):
     return ["讀法沒有疑問詞"]
 
 def idea_rules(idea):
-    if not isinstance(idea, str) or not HAN.search(idea) or len(idea.splitlines()) != 1:
-        return ["IDEA 要寫成一行中文，指出作答切入點"]
+    if not isinstance(idea, str) or not IDEA_CONCEPT.fullmatch(idea.strip()):
+        return ["IDEA 要寫成 1–7 個中文字的相關概念"]
     return []
+
+def idea_concept(idea, topic):
+    """舊卷取區名、題族或區名中完整的短概念。"""
+    topic = topic or ""
+    for concept in (idea, topic, *re.split(r"[、，｜／與和及的\s]+", topic)):
+        if not idea_rules(concept):
+            return concept.strip()
+    return "題幹條件"
 
 def _protect(t):
     keep = []
@@ -99,7 +108,7 @@ def item(tag, q, anchors, stem_html, stem_txt, esc, *,
     """把一題排成 HTML 和純文字。微積分在末尾排通式。"""
     pre, ask = split_ask(q)
     scene = "最小場景：" + (scene or "見題幹。")
-    idea = idea.strip() if idea else (f"從{topic}找作答判準" if topic else "依題幹條件確認所求")
+    idea = idea_concept(idea, topic)
 
     def quote(s):
         return json.dumps(s, ensure_ascii=False)
@@ -129,7 +138,7 @@ h1{{font-family:"Noto Serif CJK TC";font-size:{TEXT_PT}pt;font-weight:700;margin
 .katex{{font-size:{MATH_PT}pt}}
 .foot{{position:fixed;bottom:0;right:0;font-size:{TEXT_PT}pt}}'''
 
-ORDER = "每題依序讀最小場景、引號題幹、@題Quiz（疑問片語、錨點、中文切入點）。"
+ORDER = "每題依序讀最小場景、引號題幹、@題Quiz（疑問片語、錨點、七字以內的中文概念）。"
 SUB = ORDER + "選項排在最後，以「｜」分隔，依序對應答案本的 A–E。"
 
 def print_pdf(H, out_dir, stem, extra=()):
