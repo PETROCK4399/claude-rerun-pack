@@ -50,7 +50,7 @@ def status(s, t):
             "形式上｜題目依機制自動掛到各站，還沒解過；等 Claude 解一次，才知道每站是不是真的派得上用場")
 
 def item_scenes(s, t):
-    """逐題最小場景（卷上每題最後一行），取自填好的 JSON 的「場景」。"""
+    """逐題最小場景，取自填好的 JSON 的「場景」。"""
     f = os.path.join(P, s, "卷", t + "_filled.json")
     if not os.path.exists(f): return []
     d = json.load(open(f)); out = []
@@ -99,7 +99,7 @@ def row(p, first, s=None, k=None):
                       f'<pre class="code">{E(scene_code(sp))}</pre><p class="muted">{E(sp["結果"])}</p>{at_log(s)}</details>')
         isc = item_scenes(s, p["名"])
         if isc:
-            extra += (f'<details><summary>逐題最小場景｜{len(isc)} 題（卷上每題最後一行）</summary>'
+            extra += (f'<details><summary>逐題最小場景｜{len(isc)} 題</summary>'
                       f'<pre class="code">{E(chr(10).join(f"{q}　{t}" for q, t in isc))}</pre></details>')
         paper_page(s, k, p)
         done = os.path.exists(os.path.join(P, s, "卷", p["名"] + "_修飾現實.txt"))
