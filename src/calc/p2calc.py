@@ -1,4 +1,4 @@
-# 微積分 P₂｜元語言考卷（題Quiz，全非選）：讀一張卷的 JSON，印成 A4 直式雙欄 2 頁 PDF（文字 6.9 pt、數式 7.5 pt）；每題掛 0–4 行通式；無色塊、無淡灰線
+# 微積分 P₂｜元語言考卷（題Quiz，全非選）：A4 直式雙欄 2 頁，文字 6.9 pt、數式 7.5 pt。新卷每題印兩個關鍵通式與 ∴ 填答。
 # 用法：python3 p2calc.py 卷.json 輸出資料夾 [檔名]
 import html, re, json, subprocess, os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
@@ -80,11 +80,15 @@ def render(paper, out_dir, stem):
         parts = re.split(r"\$(.+?)\$", t)
         return "".join(KX[p] if i % 2 else E(p).replace("\x00", "<b>…</b>") for i, p in enumerate(parts))
     def qitem(s):
-        lines = "".join(f'<div class="l"><span class="k">{i}</span><span class="f">{R(x)}</span></div>' for i, x in enumerate(s["式"]))
+        formulas, conclusion = s["式"][:-1], s["式"][-1]
+        lines = "".join(f'<div class="l"><span class="k">{i}</span><span class="f">{R(x)}</span></div>'
+                        for i, x in enumerate(formulas, start=1))
+        lines += f'<div class="l"><span class="k"></span><span class="f">{R(conclusion)}</span></div>'
+        formula_text = [f"     {i}  {x}" for i, x in enumerate(formulas, start=1)]
         tag = qn(s["n"]) if (paper.get("全卷") or isinstance(paper["zones"][0], dict)) else tag_(s)
         return PL.item(tag, s["讀"], s["示"], R(s["挖"]), s["挖"].replace("\x00", "…"), E,
                        scene=s.get("場景"), idea=s.get("IDEA"), topic=FAM[s["族"]], anchor_html=R,
-                       body_html=f'<div class="d">{lines}</div>', body_txt=[f"     {i}  {x}" for i, x in enumerate(s["式"])])
+                       body_html=f'<div class="d">{lines}</div>', body_txt=[*formula_text, f"     {conclusion}"])
     B = []; byn = {s["n"]: s for s in paper["items"] + paper.get("calc", [])}; full = paper.get("全卷")
     mo = {"P1": "P₁", "TT": "TT", "TSn": "TSn"}.get(full, "")
     for z in zones_of(paper):
@@ -109,7 +113,7 @@ def render(paper, out_dir, stem):
     css = PL.CSS
     H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{KCSS}"><style>{css}</style></head><body>'
          f'<h1>{E(title)}｜元語言考卷｜題Quiz｜{head}</h1>'
-         f'<div class="sub">{sub}{PL.ORDER}最後依 0–4 行通式在計算紙上代入數值，寫到 ∴。</div>'
+         f'<div class="sub">{sub}{PL.ORDER}依題末通式在計算紙上推導並代入數值，寫到 ∴。</div>'
          f'<div class="cols">{"".join(B)}</div><div class="foot">{E(title)}｜元語言考卷</div></body></html>')
     os.makedirs(out_dir, exist_ok=True)
     out_dir = os.path.abspath(out_dir)
