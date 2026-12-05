@@ -21,6 +21,20 @@ jobs:
           fi
       - name: 字型與工具
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-core fonts-noto-mono poppler-utils
+      - name: 重畫微積分母版
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE_SHA"
+            if git diff --quiet "$BEFORE_SHA" HEAD -- src/calc/mother_calc.py src/calc/calcdata.py src/calc/katex_batch.js src/calc/pr5d_lib.py src/chem6/pr5d_lib.py; then
+              exit 0
+            fi
+          fi
+          (cd src/calc && npm install --no-save --silent katex)
+          calc_out=$(mktemp -d)
+          OUT="$calc_out" python3 src/calc/mother_calc.py
+          cp "$calc_out"/calc_template_{P1,TT,TSn}.pdf "$calc_out/calc_templates_all.txt" src/calc/pdf/
       - name: 重畫普化 Ch6（只寫白名單）
         run: if [ -f src/chem6/build.py ]; then python3 src/chem6/build.py; else echo "還沒有原料包，略過"; fi
       - name: 交卷檢查

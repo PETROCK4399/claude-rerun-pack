@@ -12,9 +12,11 @@ TT = "F1 F1 F2 F3 F4 F4 F5 F5 F7 F8 F8 F6 F9 F10 F10 F11 F11 F12 F13 F13".split(
 SRCN = {"PR": 7, "TT": 7, "TSn": 6}           # P₁、TT、TSn 輪流供題 7／7／6
 os.makedirs(REP, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 
-def item_rules(x):
+def item_rules(x, *, require_family=False):
     k = f"{x.get('n')}"; e = []
-    for f in ("母", "讀", "錨", "題", "式", "答"):
+    fields = ("母", "讀", "錨", "題", "式", "答")
+    if require_family: fields = ("族",) + fields
+    for f in fields:
         if f not in x: e.append(f"缺 {f}")
     if "選" in x: e.append("微積分不出選擇題：拿掉 選")
     if x.get("讀"): e += PL.ask_rules(x["讀"])
@@ -24,9 +26,13 @@ def item_rules(x):
     for a in an:
         if a not in x.get("題", ""): e.append(f"錨點「{a}」不在題幹裡")
     fs = x.get("式", [])
-    if len(fs) != 5: e.append(f"式要 0–4 共 5 行，現在 {len(fs)} 行")
-    elif not fs[4].startswith("∴"): e.append("第 4 行要以 ∴ 開頭")
-    if x.get("題", "").count("$") % 2 or any(f.count("$") % 2 for f in fs): e.append("$ 沒有成對")
+    if not isinstance(fs, list) or len(fs) != 3 or any(not isinstance(f, str) or not f.strip() for f in fs):
+        e.append("式要寫兩個關鍵通式與一行 ∴ 填答，共三行")
+    elif not fs[2].startswith("∴") or not PL.BLANK.search(fs[2]) or any(f.lstrip().startswith("∴") for f in fs[:2]):
+        e.append("前兩行放通式，第三行以 ∴ 開頭並保留答案空格")
+    elif any(f.count("$") % 2 for f in fs):
+        e.append("式的 $ 沒有成對")
+    if x.get("題", "").count("$") % 2: e.append("題的 $ 沒有成對")
     return [f"{k}：" + "；".join(e)] if e else []
 
 def check_full(p):  # 全卷三條：區照母版、zip、圖
@@ -99,21 +105,7 @@ def check(p):
     cnt = {k: sum(1 for x in it if re.match(k + r"\d", str(x.get("母", "")))) for k in SRCN}
     if cnt != SRCN: err.append(f"供題比例要 P₁ 7／TT 7／TSn 6（母 欄位寫 PR01、TT02、TSn08…），現在 {cnt}")
     for x in it + cc:
-        k = f"{x.get('n')}"; e = []
-        for f in ("族", "母", "讀", "錨", "題", "式", "答"):
-            if f not in x: e.append(f"缺 {f}")
-        if "選" in x: e.append("微積分不出選擇題：拿掉 選")
-        if x.get("讀"): e += PL.ask_rules(x["讀"])
-        an = x.get("錨", [])
-        e += PL.core_rules(x, an)
-        if not 1 <= len(an) <= 2: e.append(f"錨點 {len(an)} 個（要 1–2 個）")
-        for a in an:
-            if a not in x.get("題", ""): e.append(f"錨點「{a}」不在題幹裡")
-        fs = x.get("式", [])
-        if len(fs) != 5: e.append(f"式要 0–4 共 5 行，現在 {len(fs)} 行")
-        elif not fs[4].startswith("∴"): e.append("第 4 行要以 ∴ 開頭")
-        if x.get("題", "").count("$") % 2 or any(f.count("$") % 2 for f in fs): e.append("$ 沒有成對")
-        if e: err.append(f"{k}：" + "；".join(e))
+        err += item_rules(x, require_family=True)
     if not err:
         _, bad = p2calc.prepare(json.loads(json.dumps(p)))
         err += bad
