@@ -12,6 +12,7 @@
 
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
+| [bio_P2_03](bio/卷/bio_P2_03.pdf) | [答案](bio/卷/bio_P2_03_key.txt) | [json](bio/卷/bio_P2_03_filled.json) |
 | [bio_P2_02](bio/卷/bio_P2_02.pdf) | [答案](bio/卷/bio_P2_02_key.txt) | [json](bio/卷/bio_P2_02_filled.json) |
 | [bio_P2_01](bio/卷/bio_P2_01.pdf) | [答案](bio/卷/bio_P2_01_key.txt) | [json](bio/卷/bio_P2_01_filled.json) |
 | [bio_P1_full_20261202](bio/卷/bio_P1_full_20261202.pdf) | [答案](bio/卷/bio_P1_full_20261202_answers.pdf) | — |
@@ -23,6 +24,7 @@
 | 卷 | 答案 | 填好的母版 |
 |---|---|---|
 | [calc_P2_zip_20261202](calc/卷/calc_P2_zip_20261202.pdf) | [答案](calc/卷/calc_P2_zip_20261202_key.txt) | [json](calc/卷/calc_P2_zip_20261202_filled.json) |
+| [calc_P2_06](calc/卷/calc_P2_06.pdf) | — | [json](calc/卷/calc_P2_06_filled.json) |
 | [calc_P2_05](calc/卷/calc_P2_05.pdf) | — | [json](calc/卷/calc_P2_05_filled.json) |
 | [calc_P2_04](calc/卷/calc_P2_04.pdf) | — | [json](calc/卷/calc_P2_04_filled.json) |
 | [calc_P2_03](calc/卷/calc_P2_03.pdf) | — | [json](calc/卷/calc_P2_03_filled.json) |

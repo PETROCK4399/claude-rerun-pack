@@ -1,0 +1,52 @@
+答案串 ACECA BCBBE ACCCD BBECD DCBDC AABBC BDACB DAACC BBBAC AABBD
+
+Q01 A　cell A only　P₁ Q01
+Q02 C　shorter　TTa Q02
+Q03 E　48　TSn Q03
+Q04 C　remains low　P₁ Q04
+Q05 A　elevated cAMP　TTa Q05
+Q06 B　phosphorylated proteins　TSn Q06
+Q07 C　increases　P₁ Q07
+Q08 B　orderly fragmentation　TTa Q08
+Q09 B　12 and 24　TSn Q09
+Q10 E　G₁ → S　P₁ Q10
+Q11 A　spindle assembly　TSn Q11
+Q12 C　cell plate　TTa Q12
+Q13 C　anchorage dependence　P₁ Q13
+Q14 C　density-dependent inhibition　TTa Q14
+Q15 D　5 and 10　TSn Q15
+Q16 B　0　P₁ Q16
+Q17 B　5 and 5　TTa Q17
+Q18 E　32 and 1024　TSn Q18
+Q19 C　Aabb　P₁ Q19
+Q20 D　at fertilization　TTa Q20
+Q21 D　1/32　TSn Q21
+Q22 C　5/32　P₁ Q22
+Q23 B　1/16　TTa Q23
+Q24 D　1/4　TSn Q24
+Q25 C　5　P₁ Q25
+Q26 A　f from both　TSn Q26
+Q27 A　autosomal recessive　TSn Q27
+Q28 B　the heterozygote phenotype　P₁ Q28
+Q29 B　1/2　TTa Q29
+Q30 C　15%　TSn Q30
+Q31 B　25%　P₁ Q31
+Q32 D　paternal X only　TTa Q32
+Q33 A　n+1, n−1, n, n　TSn Q33
+Q34 C　translocation　P₁ Q34
+Q35 B　shared derived DNA　TTa Q35
+Q36 D　desiccation tolerance　TSn Q36
+Q37 A　embryo retention and nourishment　P₁ Q37
+Q38 A　mitosis　TTa Q38
+Q39 C　retained multicellular embryo　TSn Q39
+Q40 C　homospory　P₁ Q40
+Q41 B　xylem　TTa Q41
+Q42 B　phloem　TSn Q42
+Q43 B　Bb　P₁ Q43
+Q44 A　female gametophyte　TTa Q44
+Q45 C　insect-mediated pollen delivery　P₁ Q45
+Q46 A　primary endosperm nucleus　P₁ Q46
+Q47 A　zygote　TTa Q47
+Q48 B　pericarp　TTa Q48
+Q49 B　eudicot　TSn Q49
+Q50 D　fuel early growth　TTa Q50
