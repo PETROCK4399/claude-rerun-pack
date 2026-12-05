@@ -6,7 +6,7 @@
 
 ## ✓ bio/p2_02.json
 
-## ✓ bio/p2_03.json｜排版 2 頁
+## ✓ bio/p2_03.json
 
 ## ✓ chem6/p2_01.json
 
