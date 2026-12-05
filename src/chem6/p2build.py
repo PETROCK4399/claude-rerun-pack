@@ -41,7 +41,7 @@ for s in S:
     if s["題"].count("___") != 1: bad.append((n, "答案位置不是一個"))
     for a in s["錨"]:
         if a not in s["題"]: bad.append((n, f"錨不是字面：{a}"))
-    if not any(k in s["讀"] for k in ["何", "哪", "幾", "多少", "什麼", "怎麼", "要不要", "是正", "誰"]): bad.append((n, "讀法不是問法"))
+    bad.extend((n, e) for e in PL.ask_rules(s["讀"]))
 for c in NONCHOICE:
     v = eval(c["式"]); a = float(re.sub(r"[^0-9.\-−+]", "", c["答"]).replace("−", "-"))
     if abs(v - a) > 0.01 * abs(a): bad.append((c["n"], f"式 {v:.4g} ≠ 答 {a}"))
@@ -59,19 +59,18 @@ def dig(s):
     return E(raw).replace("\x00", "<b>…</b>"), order
 
 # ── 元語言考卷 ──
-def qitem(s, nc=False):
+def qitem(s, nc=False, topic=None):
     st, order = dig(s)
     tag = s["n"] if nc else f"Q{s['n']:02d}"
-    return PL.item(tag, s["讀"], order, (s["面"], s["母"]), st, re.sub(r"<[^>]+>", "", html.unescape(st)), E,
-                   opts=None if nc else s["顯"], scene=s.get("場景"))
-def qhtml(s, nc=False): return qitem(s, nc)[0]
+    return PL.item(tag, s["讀"], order, st, html.unescape(re.sub(r"<[^>]+>", "", st)), E,
+                   opts=None if nc else s["顯"], scene=s.get("場景"), idea=s.get("IDEA"), topic=topic)
 B = []
 for zid, name, a, b in ZONES:
     B.append(f'<div class="zh"># ─── 區 {zid}｜{name}｜for q in [Q{a:02d}–Q{b:02d}] ───</div>')
     if zid == "III": B.append(f'<div class="fig">{FIGS["III"]}</div>')
-    B += [qhtml(s) for s in S if a <= s["n"] <= b]
+    B += [qitem(s, topic=name)[0] for s in S if a <= s["n"] <= b]
 B.append('<div class="zh"># ─── 非選｜zip 放大題｜寫出算式、終值、單位、正負號 ───</div>')
-B += [qhtml(c, True) for c in NONCHOICE]
+B += [qitem(c, True)[0] for c in NONCHOICE]
 css = PL.CSS
 H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>'
      '<h1>普化 Ch6 P₂｜元語言考卷｜題Quiz｜選擇 26＋非選 2</h1>'
@@ -122,7 +121,7 @@ for src, dst in [("quiz", "Ch6_P2_quiz"), ("ans", "Ch6_P2_answers")]:
 T = ["普化 Ch6 P₂｜元語言考卷｜題Quiz｜選擇 26＋非選 2"]
 for zid, name, a, b in ZONES:
     T.append(f"\n# ─── 區 {zid}｜{name}｜for q in [Q{a:02d}–Q{b:02d}] ───")
-    for s in [x for x in S if a <= x["n"] <= b]: T += qitem(s)[1]
+    for s in [x for x in S if a <= x["n"] <= b]: T += qitem(s, topic=name)[1]
 T.append("\n# ─── 非選 ───")
 for c in NONCHOICE: T += qitem(c, True)[1]
 open(f"{P2}/Ch6_P2_quiz.txt", "w").write("\n".join(T))

@@ -79,16 +79,12 @@ def render(paper, out_dir, stem):
     def R(t):
         parts = re.split(r"\$(.+?)\$", t)
         return "".join(KX[p] if i % 2 else E(p).replace("\x00", "<b>…</b>") for i, p in enumerate(parts))
-    zset = {n for z in zones_of(paper) for pr in z["zip"] for n in pr}
     def qitem(s):
         lines = "".join(f'<div class="l"><span class="k">{i}</span><span class="f">{R(x)}</span></div>' for i, x in enumerate(s["式"]))
         tag = qn(s["n"]) if (paper.get("全卷") or isinstance(paper["zones"][0], dict)) else tag_(s)
-        return PL.item(tag, s["讀"], s["示"], (f'{s["族"]} {FAM[s["族"]]}', s["母"]), R(s["挖"]), s["挖"].replace("\x00", "…"), E,
-                       scene=s.get("場景"), zipped=s["n"] in zset, body_html=f'<div class="d">{lines}</div>', body_txt=[f"     {i}  {x}" for i, x in enumerate(s["式"])])
-    def qhtml(s):
-        h = qitem(s)[0]   # @題 方括號裡的錨點要經 KaTeX 排
-        for a in s["示"]: h = h.replace(E(f'"{a}"'), f'"{R(a)}"', 1)
-        return h
+        return PL.item(tag, s["讀"], s["示"], R(s["挖"]), s["挖"].replace("\x00", "…"), E,
+                       scene=s.get("場景"), idea=s.get("IDEA"), topic=FAM[s["族"]], anchor_html=R,
+                       body_html=f'<div class="d">{lines}</div>', body_txt=[f"     {i}  {x}" for i, x in enumerate(s["式"])])
     B = []; byn = {s["n"]: s for s in paper["items"] + paper.get("calc", [])}; full = paper.get("全卷")
     mo = {"P1": "P₁", "TT": "TT", "TSn": "TSn"}.get(full, "")
     for z in zones_of(paper):
@@ -97,11 +93,11 @@ def render(paper, out_dir, stem):
         if z["圖"]: B.append(f'<div class="fig">{figsvg(z["圖"])}</div>')
         zp = {a: b for a, b in z["zip"]}
         for n in seq:
-            if n in zp: B.append(f'<div class="zp">{E(PL.zip_line((mo + " " if mo else "") + qn(n), (mo + " " if mo else "") + qn(zp[n]), byn[n]["讀"]))}</div>')
-            B.append(qhtml(byn[n]))
+            if n in zp: B.append(f'<div class="zp">{E(PL.zip_line((mo + " " if mo else "") + qn(n), (mo + " " if mo else "") + qn(zp[n])))}</div>')
+            B.append(qitem(byn[n])[0])
     if paper.get("calc") and not full:
         B.append('<div class="zh"># ─── 計算｜分小題寫出推導與判定依據 ───</div>')
-        B += [qhtml(c) for c in paper["calc"]]
+        B += [qitem(c)[0] for c in paper["calc"]]
     KCSS = "file://" + os.path.join(HERE, "node_modules/katex/dist/katex.min.css")
     title = paper.get("title", "微積分 P₂")
     nq = len(paper["items"]) + (len(paper.get("calc", [])) if full else 0)
@@ -113,8 +109,7 @@ def render(paper, out_dir, stem):
     css = PL.CSS
     H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{KCSS}"><style>{css}</style></head><body>'
          f'<h1>{E(title)}｜元語言考卷｜題Quiz｜{head}</h1>'
-         f'<div class="sub">{sub}'
-         '每題四行：@題（讀法只寫到疑問詞前）、引號裡是去頭去尾的題幹（… 是錨點，數式內為 ⋯，依序填回 @題 方括號裡的原字；疑問詞接在引號後）、0–4 行通式、最後一行最小場景。在計算紙上逐行代入本題、寫到第 4 行的 ∴；卷面不寫字。</div>'
+         f'<div class="sub">{sub}{PL.ORDER}最後依 0–4 行通式在計算紙上代入數值，寫到 ∴。</div>'
          f'<div class="cols">{"".join(B)}</div><div class="foot">{E(title)}｜元語言考卷</div></body></html>')
     os.makedirs(out_dir, exist_ok=True)
     out_dir = os.path.abspath(out_dir)
@@ -126,7 +121,7 @@ def render(paper, out_dir, stem):
         if z["圖"]: T.append(f'# 圖：縱軸 {z["圖"].get("y", "")}｜橫軸 ' + "、".join(z["圖"].get("x", [])))
         zp = {a: b for a, b in z["zip"]}
         for s in (byn[n] for n in seq):
-            if s["n"] in zp: T.append(PL.zip_line((mo + " " if mo else "") + qn(s["n"]), (mo + " " if mo else "") + qn(zp[s["n"]]), s["讀"]))
+            if s["n"] in zp: T.append(PL.zip_line((mo + " " if mo else "") + qn(s["n"]), (mo + " " if mo else "") + qn(zp[s["n"]])))
             T += qitem(s)[1]
     open(os.path.join(out_dir, stem + ".txt"), "w").write("\n".join(T) + "\n")
     return pages
