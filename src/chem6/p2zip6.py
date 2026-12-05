@@ -59,25 +59,24 @@ def dig(s):
     raw = PL.core(s["題"], s["錨"], s.get("核")); order = sorted(s["錨"], key=lambda a: raw.index(a))
     for a in order: raw = raw.replace(a, "\x00", 1)
     return E(raw).replace("\x00", "<b>…</b>"), order
-def qitem(s, nc=False, zipped=False):
+def qitem(s, nc=False, topic=None):
     st, order = dig(s); tag = s["n"] if nc else f"Q{s['n']:02d}"
-    return PL.item(tag, s["讀"], order, (s["面"], s["母"]), st, html.unescape(re.sub("<[^>]+>", "", st)), E,
-                   opts=None if nc else s["顯"], scene=s.get("場景"), zipped=zipped)
-def qhtml(s, nc=False): return qitem(s, nc)[0]
+    return PL.item(tag, s["讀"], order, st, html.unescape(re.sub("<[^>]+>", "", st)), E,
+                   opts=None if nc else s["顯"], scene=s.get("場景"), idea=s.get("IDEA"), topic=topic)
 B, T = [], ["普化 Ch6 P₂ zip 卷｜元語言考卷｜題Quiz｜選擇 32＋非選 2", ""]
 for zid, name, seq in zones:
     lst = ", ".join(f"Q{s['n']:02d}" for s in seq)
     B.append(f'<div class="zh"># ─── 區 {zid}｜{name}｜for q in [{lst}] ───</div>'); T.append(f"# ─── 區 {zid}｜{name}｜for q in [{lst}] ───")
     if zid == "III": B.append(f'<div class="fig">{FIGS["III"]}</div>'); T.append("# 圖：P_ext (atm)–V (L)")
-    zl = PL.zip_line(f"Q{seq[0]['n']:02d}", f"Q{seq[1]['n']:02d}", seq[0]["讀"]); zset = {seq[0]["n"], seq[1]["n"]}
+    zl = PL.zip_line(f"Q{seq[0]['n']:02d}", f"Q{seq[1]['n']:02d}")
     B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
     for s in seq:
-        h, t = qitem(s, zipped=s["n"] in zset); B.append(h); T += t
-B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>'); B += [qhtml(c, True) for c in NONCHOICE]
+        h, t = qitem(s, topic=name); B.append(h); T += t
+B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>'); B += [qitem(c, True)[0] for c in NONCHOICE]
 css = PL.CSS
 H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>'
      '<h1>普化 Ch6 P₂ zip 卷｜元語言考卷｜題Quiz｜選擇 32＋非選 2</h1>'
-     '<div class="sub">每區一組 zip：兩題同一條公式、只換一個變數（母版號加 ′ 的是雙胞胎）。' + PL.SUB +
+     '<div class="sub">每區一組 zip：兩題同一條公式、只換一個變數。' + PL.SUB +
      '常數：R = 8.314 J/mol·K = 0.08206 L·atm/mol·K｜1 L·atm = 101.3 J｜c(水) = 4.18 J/g·°C</div>'
      f'<div class="cols">{"".join(B)}</div><div class="foot">普化 Ch6 P₂ zip 卷｜元語言考卷</div></body></html>')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
