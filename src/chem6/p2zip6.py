@@ -72,7 +72,7 @@ for zid, name, seq in zones:
     B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
     for s in seq:
         h, t = qitem(s, topic=name); B.append(h); T += t
-B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>'); B += [qitem(c, True)[0] for c in NONCHOICE]
+B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>'); B += [qitem(c, True, "反應焓")[0] for c in NONCHOICE]
 css = PL.CSS
 H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>'
      '<h1>普化 Ch6 P₂ zip 卷｜元語言考卷｜題Quiz｜選擇 32＋非選 2</h1>'
@@ -82,7 +82,7 @@ H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></he
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 pages = PL.print_pdf(H, OUT, "chem6_P2_zip_quiz")
 ans = "".join(s["答"] for s in items)
-T += ["", "# 非選"] + [l for c in NONCHOICE for l in qitem(c, True)[1]]
+T += ["", "# 非選"] + [l for c in NONCHOICE for l in qitem(c, True, "反應焓")[1]]
 open(os.path.join(OUT, "chem6_P2_zip_quiz.txt"), "w").write("\n".join(T) + "\n")
 K = [f"Q{s['n']:02d} {s['答']}　{s['值']}　{s['母']}" for s in items] + [f'{c["n"]}　{c["答"]}' for c in NONCHOICE]
 open(os.path.join(OUT, "chem6_P2_zip_key.txt"), "w").write("答案串 " + " ".join(ans[i:i+5] for i in range(0, len(ans), 5)) + "\n\n" + "\n".join(K) + "\n")

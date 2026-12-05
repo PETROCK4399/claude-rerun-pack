@@ -70,7 +70,7 @@ for zid, name, a, b in ZONES:
     if zid == "III": B.append(f'<div class="fig">{FIGS["III"]}</div>')
     B += [qitem(s, topic=name)[0] for s in S if a <= s["n"] <= b]
 B.append('<div class="zh"># ─── 非選｜zip 放大題｜寫出算式、終值、單位、正負號 ───</div>')
-B += [qitem(c, True)[0] for c in NONCHOICE]
+B += [qitem(c, True, "反應焓")[0] for c in NONCHOICE]
 css = PL.CSS
 H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>'
      '<h1>普化 Ch6 P₂｜元語言考卷｜題Quiz｜選擇 26＋非選 2</h1>'
@@ -123,7 +123,7 @@ for zid, name, a, b in ZONES:
     T.append(f"\n# ─── 區 {zid}｜{name}｜for q in [Q{a:02d}–Q{b:02d}] ───")
     for s in [x for x in S if a <= x["n"] <= b]: T += qitem(s, topic=name)[1]
 T.append("\n# ─── 非選 ───")
-for c in NONCHOICE: T += qitem(c, True)[1]
+for c in NONCHOICE: T += qitem(c, True, "反應焓")[1]
 open(f"{P2}/Ch6_P2_quiz.txt", "w").write("\n".join(T))
 
 # 答案本純文字（check.py 讀這份）
