@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.di
 import p2layout as PL
 E = html.escape
 FAM = {"F1": "差商定義", "F2": "鏈鎖前提", "F3": "變底變指", "F4": "隱微分", "F5": "均值定理", "F6": "法則邊界",
-       "F7": "∞−∞", "F8": "1^∞", "F9": "臨界數", "F10": "極值", "F11": "單調", "F12": "凹性", "F13": "漸近線", "F14": "法則改寫"}
+       "F7": "無窮差不定型", "F8": "一的無窮次方", "F9": "臨界數", "F10": "極值", "F11": "單調", "F12": "凹性", "F13": "漸近線", "F14": "法則改寫"}
 
 def tag_(s): return s["n"] if isinstance(s["n"], str) else f'{s["n"]:02d}'
 def maths(t): return re.findall(r"\$(.+?)\$", t)
