@@ -59,6 +59,8 @@ def check(subj, p):
         if x["答"] not in L[:len(x["選"])]: e.append(f"答 {x['答']} 不在選項裡")
         if trace and isinstance(n, int) and n <= len(trace) and x["答"] != trace[n - 1]: e.append(f"答 {x['答']} ≠ 作答串第 {n} 個 {trace[n-1]}")
         if e: err.append(f"Q{n}：" + "；".join(e))
+    for x in p.get("nonchoice", []):
+        if "IDEA" in x: err.extend(f"{x['n']}：{e}" for e in PL.idea_rules(x["IDEA"]))
     return err
 
 # ── 判讀圖：類別橫軸＋折線（第二條起虛線），或給 f(x) 畫曲線 ──
@@ -84,8 +86,11 @@ def order(z):
     seq = [n for pr in z.get("zip", []) for n in pr[:2]]
     return seq + [q for q in z["qs"] if q not in seq]
 
-def dig(x):
-    raw = PL.core(x["題"], x["錨"], x.get("核")); an = sorted(x["錨"], key=raw.index)
+def dig(x, full_stem=False):
+    anchors = x.get("錨", [])
+    # 非選題的完整題幹含反應式和各小問。
+    raw = re.sub(r"\s*=\s*_{3,}|_{3,}", "", x["題"]) if full_stem else PL.core(x["題"], anchors, x.get("核"))
+    an = sorted(anchors, key=raw.index)
     for a in an: raw = raw.replace(a, "\x00", 1)
     return E(raw).replace("\x00", "<b>…</b>"), an
 
@@ -100,15 +105,20 @@ def render(subj, p, out_dir, stem):
         for n in seq:
             x = byn[n]; st, an = dig(x)
             if n in zp:
-                zl = PL.zip_line(f"Q{n:02d}", f"Q{zp[n]:02d}", x["讀"]); B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
-            h, t = PL.item(f"Q{n:02d}", x["讀"], an, (x["母"],), st, html.unescape(re.sub("<[^>]+>", "", st)), E,
-                           opts=x["選"], scene=x.get("場景"), zipped=n in zp or n in zp.values())
+                zl = PL.zip_line(f"Q{n:02d}", f"Q{zp[n]:02d}"); B.append(f'<div class="zp">{E(zl)}</div>'); T.append(zl)
+            h, t = PL.item(f"Q{n:02d}", x["讀"], an, st, html.unescape(re.sub("<[^>]+>", "", st)), E,
+                           opts=x["選"], scene=x.get("場景"), idea=x.get("IDEA"), topic=z["名"])
             B.append(h); T += t
             key.append((n, x["答"], x["選"][L.index(x["答"])], x["母"]))
-    for c in p.get("nonchoice", []):
-        if not B[-1].startswith('<div class="zh"># ─── 非選'): B.append('<div class="zh"># ─── 非選｜寫出算式、終值、單位、正負號 ───</div>')
-        B.append(f'<div class="q"><div class="c"><b>{E(str(c["n"]))}</b></div><div class="t">{E(c["題"])}</div>{PL.scene_html(c.get("場景"), E)}</div>')
-        T += [f'{c["n"]}  非選', "     " + c["題"]] + (["     最小場景：" + c["場景"]] if c.get("場景") else [])
+    if p.get("nonchoice"):
+        header = "# ─── 非選｜寫出算式、終值、單位、正負號 ───"
+        B.append(f'<div class="zh">{E(header)}</div>'); T.append(header)
+        topics = {z["id"]: z["名"] for z in p["zones"]}
+        for c in p["nonchoice"]:
+            st, an = dig(c, full_stem=True)
+            h, t = PL.item(c["n"], c.get("讀", "要求出什麼量？"), an, st, html.unescape(re.sub("<[^>]+>", "", st)), E,
+                           scene=c.get("場景"), idea=c.get("IDEA"), topic=topics.get(c.get("區")))
+            B.append(h); T += t
     sub = p.get("sub", "") + PL.SUB
     H = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{PL.CSS}</style></head><body><h1>{E(p["title"])}｜元語言考卷｜題Quiz</h1>'
          f'<div class="sub">{E(sub)}</div><div class="cols">{"".join(B)}</div><div class="foot">{E(p["title"])}｜元語言考卷</div></body></html>')
