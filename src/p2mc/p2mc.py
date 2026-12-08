@@ -8,6 +8,35 @@ sys.path.insert(0, os.path.join(ROOT, "src")); import p2layout as PL
 def cfg(subj):
     return json.load(open(os.path.join(ROOT, "subjects", subj, "config.json")))
 
+# ── zip 配方（andOnlyIf）：一組 zip 只在下面幾條都成立時才算乾淨的對照 ──
+# 1 讀法相同、錨不同（check 裡會擋）
+# 2–3 題幹除了錨以外一字不差：唯一的差別就是 @題 的錨
+# 4 換了錨，正解跟著翻（兩題正解的選項文字不同）
+# 5 捷徑：zip 第三格寫 {"捷徑": "...", "界線": "..."}——一條在其中一題剛好答對、另一題翻車的錯誤理論，與它成立的範圍
+# 2–5 先當提醒，不退件（舊卷照收）；之後要轉成退件，只要把它們搬進 check。
+def _masked(x):
+    t = PL.core(x.get("題", ""), x.get("錨", []), x.get("核"))
+    for a in sorted(x.get("錨", []), key=len, reverse=True): t = t.replace(a, "…")
+    return re.sub(r"\s+", " ", t).strip()
+
+def zip_notes(p):
+    byn = {x.get("n"): x for x in p.get("items", [])}; notes = []; n5 = 0; tot = 0
+    for z in p.get("zones", []):
+        for pr in z.get("zip", []):
+            a, b = pr[:2]; A, B = byn.get(a), byn.get(b)
+            if not A or not B: continue
+            tot += 1
+            if _masked(A) != _masked(B): notes.append(f"zip {a}／{b}：題幹除了錨還有別處不同（一組 zip 只換一個變數）")
+            try:
+                if A["選"][L.index(A["答"])] == B["選"][L.index(B["答"])]: notes.append(f"zip {a}／{b}：換了錨，正解沒有翻")
+            except (KeyError, ValueError, IndexError): pass
+            ex = pr[2] if len(pr) > 2 and isinstance(pr[2], dict) else {}
+            if ex.get("捷徑") and ex.get("界線"): n5 += 1
+    if tot: notes.append(f"捷徑＋界線：{n5}／{tot} 組 zip 有寫")
+    return notes
+
+ALIAS = {"chem78": "chem7"}   # ChatGPT 交在 data/chem78 的 Ch7–8 合卷，用 chem7 的設定驗收、印進 packs/chem7
+
 # ── 驗收 ──
 def check(subj, p):
     C = cfg(subj); err = []
@@ -134,25 +163,30 @@ if __name__ == "__main__":
     import hashlib
     D, R = sys.argv[1], os.path.abspath(sys.argv[2]); do = "--render" in sys.argv
     rep = ["# 資料驗收｜選擇題科目 P₂（data/<bio|chem6|chem7|chem8>/p2_NN.json）", "", "每張都要有區、zip、圖；區頭、zip 註解行、圖由 Claude 的排版程式畫出。", ""]; todo = 0; bad = 0
-    for subj in ("bio", "chem6", "chem7", "chem8"):
-        d = os.path.join(D, subj)
+    for folder in ("bio", "chem6", "chem7", "chem8", "chem78"):
+        subj = ALIAS.get(folder, folder); d = os.path.join(D, folder)
         fs = sorted(f for f in os.listdir(d) if re.fullmatch(r"p2_\d{2}\.json", f)) if os.path.isdir(d) else []
         for f in fs:
             raw = open(os.path.join(d, f), "rb").read()
             stem = f"{subj}_P2_{f[3:5]}"; od = os.path.join(R, "packs", subj, "卷"); sha = hashlib.sha1(raw).hexdigest()
             shaf = os.path.join(od, stem + ".sha")
+            if folder != subj and os.path.exists(os.path.join(D, subj, f)):
+                rep += [f"## ✗ {folder}/{f}｜{subj}/{f} 已有同號卷，請改交 data/{subj}/ 並換號", ""]; bad += 1; continue
+            try: zn = zip_notes(json.loads(raw))
+            except Exception: zn = []
+            zn = [f"- 提醒｜{e}" for e in zn]
             if os.path.exists(shaf) and open(shaf).read().strip() == sha:   # 已印過的舊卷不再驗新規則
-                rep += [f"## ✓ {subj}/{f}", ""]; continue
+                rep += [f"## ✓ {folder}/{f}", *zn, ""]; continue
             try: p = json.loads(raw); err = check(subj, p)
             except Exception as ex: err = [f"JSON 讀不進來：{ex}"]
             if err:
-                bad += 1; rep += [f"## ✗ {subj}/{f}", *[f"- {e}" for e in err], ""]; continue
+                bad += 1; rep += [f"## ✗ {folder}/{f}", *[f"- {e}" for e in err], ""]; continue
             done = os.path.exists(shaf) and open(shaf).read().strip() == sha
             if not done: todo += 1
             if do and not done:
                 pg = render(subj, p, od, stem); open(shaf, "w").write(sha); open(os.path.join(od, stem + "_filled.json"), "wb").write(raw)
-                note = PL.page_note(pg); bad += bool(note); rep += [f"## {'✗' if note else '✓'} {subj}/{f}｜排版 {pg} 頁" + (f"｜{note}" if note else ""), ""]
-            else: rep += [f"## ✓ {subj}/{f}" + ("" if done else "｜待排版"), ""]
+                note = PL.page_note(pg); bad += bool(note); rep += [f"## {'✗' if note else '✓'} {folder}/{f}｜排版 {pg} 頁" + (f"｜{note}" if note else ""), *zn, ""]
+            else: rep += [f"## ✓ {folder}/{f}" + ("" if done else "｜待排版"), *zn, ""]
     if len(rep) == 4: rep.append("（還沒有 P₂ 資料）")
     os.makedirs(os.path.join(R, "reports"), exist_ok=True); open(os.path.join(R, "reports", "data_p2mc.md"), "w").write("\n".join(rep) + "\n")
     print("\n".join(rep)); print(f"TODO={todo}")
