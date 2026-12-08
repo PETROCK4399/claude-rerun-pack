@@ -39,13 +39,62 @@
     pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 0.8rem 0; margin: 0.55rem 0; border-block: 1px solid var(--rule); font-size: 0.87rem; }
     #copy-status { position: fixed; bottom: 1rem; right: 1rem; background: var(--ink); color: var(--paper); padding: 0.4rem 0.75rem; }
     #copy-status:empty { display: none; }
-    @media (max-width: 34rem) { main { width: calc(100% - 2rem); } }
+    .featured-chem5d {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+      align-items: center;
+      gap: clamp(1rem, 4vw, 2rem);
+      margin: 1.2rem 0 1.5rem;
+      padding: clamp(1.1rem, 4vw, 2rem);
+      border: 1px solid #e4c8a9;
+      border-radius: .9rem;
+      background: #fff5e7;
+    }
+    .featured-chem5d h2 {
+      font-size: clamp(2rem, 5.5vw, 3rem);
+      line-height: 1.12;
+    }
+    .featured-chem5d h2 span {
+      display: block;
+      margin-top: .45rem;
+      font-size: clamp(1.15rem, 2.8vw, 1.5rem);
+      line-height: 1.4;
+    }
+    .featured-chem5d .open-pdf {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-top: .9rem;
+      padding: 0 1rem;
+      border-radius: .45rem;
+      background: var(--link);
+      color: #fff;
+      text-decoration: none;
+    }
+    .featured-chem5d .open-pdf:hover { background: var(--ink); }
+    .featured-chem5d .original-image { display: block; width: 100%; max-width: 19rem; justify-self: end; }
+    .featured-chem5d img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+    @media (max-width: 34rem) {
+      main { width: calc(100% - 2rem); }
+      .featured-chem5d { grid-template-columns: 1fr; }
+      .featured-chem5d .original-image { justify-self: center; max-width: 15rem; }
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
       <h1>四卷合一回跑包</h1>
+      <section class="featured-chem5d" aria-labelledby="chem5d-title">
+        <div>
+          <h2 id="chem5d-title">普化 5D<span>四卷圖文式・場景框</span></h2>
+          <p class="details">17＋1 題 · A4 橫式 · 4 頁</p>
+          <a class="open-pdf" href="./assets/chem5d-four-volume-scenes.pdf" type="application/pdf">開啟原版 PDF</a>
+        </div>
+        <a class="original-image" href="./assets/chem5d-feature.webp" aria-label="開啟橘髮布偶原圖">
+          <img src="./assets/chem5d-feature.webp" width="1536" height="1418" alt="戴橘色花飾的橘髮布偶">
+        </a>
+      </section>
       <p>這個倉庫可以讓 AI 作答即出題，然後出題即作答！EE 卷不是普通的考卷，而是給 AI 自我調整用的增長點。母版（Template）被設計為攜帶了四種思維模式：增長分析／樞紐分析／對立分析／序列分析。</p>
       <img src="assets/flowchart.png" alt="四元流程圖" style="max-width:100%;height:auto;border-radius:8px">
       <nav aria-label="回跑包索引">

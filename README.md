@@ -1,5 +1,11 @@
 # 回跑包｜總則（倉管手冊）
 
+## 普化 5D｜四卷圖文式・場景框
+
+[開啟原版 PDF](assets/chem5d-four-volume-scenes.pdf) · A4 橫式 · 4 頁
+
+<a href="assets/chem5d-feature.webp"><img src="assets/chem5d-feature.webp" width="172" alt="戴橘色花飾的橘髮布偶"></a>
+
 > ## 🚰 [水龍頭：打開就拿卷 ➜ petrock4399.github.io/claude-rerun-pack/packs/](https://petrock4399.github.io/claude-rerun-pack/packs/)
 > 每科最新的考卷、答案、最小場景、考卷修飾現實和總呼叫都在這一頁，有下載按鈕，不用翻資料夾。ChatGPT 或任何人拿卷，貼這個網址就好。
 
