@@ -151,7 +151,11 @@ for s in ORDER + sorted(set(os.listdir(P)) - set(ORDER)):
     tpl = f'<p class="tp">母版：{tpl}</p>' if tpl else ""
     if k.get("回跑包頁"): tpl += f'<p class="tp">回跑包（點開作答）：<a class="btn main" href="{E(k["回跑包頁"])}">打開回跑包</a>' + (f' <a class="btn dl" href="{U(s + "/" + os.path.basename(k["QR封面"]))}" download>QR 封面</a>' if k.get("QR封面") else "") + '</p>'
     if os.path.exists(os.path.join(P, s, "前卷差距.md")): tpl += f'<p class="tp">出下一張卷前先讀：<a class="btn" href="{U(s + "/前卷差距.md")}">前卷差距</a></p>'
-    cards.append(f'<section>{head}<ul>{lst or "<li class=muted>還沒有卷</li>"}</ul>{more}{tpl}'
+    attachments = "".join(
+        f'<p class="tp"><a class="btn" href="{U(s + "/" + paper["檔"])}">{E(paper["名"])} PDF</a></p>'
+        for paper in k.get("附卷", [])
+    )
+    cards.append(f'<section id="{E(s)}">{head}{attachments}<ul>{lst or "<li class=muted>還沒有卷</li>"}</ul>{more}{tpl}'
                  f'<p class="muted"><a href="{U(s + "/README.md")}">這一包的說明</a></p></section>')
 
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
