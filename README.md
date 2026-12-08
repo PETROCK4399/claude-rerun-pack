@@ -1,6 +1,6 @@
 # 回跑包｜總則（倉管手冊）
 
-## 普化 5D｜四卷圖文式・場景框
+## 普化 5D｜代碼無敵版・四支柱試作
 
 [開啟原版 PDF](assets/chem5d-four-volume-scenes.pdf) · A4 橫式 · 4 頁
 
