@@ -1,11 +1,13 @@
 name: 驗收 ChatGPT 的資料（唯讀資料倉庫，只寫 reports/ 與 P₂ 卷）
 on:
-  schedule:
-    - cron: '17 * * * *'
+  # 只在使用者點名指令時才跑（2026-12-09 改版：不再每小時、不再 push 就全部重產）
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['src/ingest/**', 'src/calc/**', 'src/p2mc/**', 'subjects/*/config.json', 'packs/*/pack.json', 'tools/**', '.github/workflows/ingest.yml']
+    inputs:
+      cmd:
+        description: '要跑的指令'
+        required: true
+        type: choice
+        options: [驗收, 場景, 總呼叫, 前卷差距, 水龍頭, 全部]
 permissions:
   contents: write
 concurrency: ingest
@@ -17,36 +19,40 @@ jobs:
       - name: 讀資料倉庫（唯讀，不需要權限）
         run: git clone --depth 1 https://github.com/PETROCK4399/biology-rerun-pack /tmp/src
       - name: 驗收 data/<科目>/
+        if: inputs.cmd == '驗收' || inputs.cmd == '全部'
         run: python3 src/ingest/validate.py /tmp/src/data reports || echo "有題目要修，見 reports/"
       - name: 微積分 P₂：驗收 data/calc/p2_NN.json
         id: calc
+        if: inputs.cmd == '驗收' || inputs.cmd == '全部'
         run: |
           (cd src/calc && npm install --no-save --silent katex)
           python3 src/calc/validate_calc.py /tmp/src/data . | tee /tmp/calc.log || true
           echo "todo=$(grep -oP 'TODO=\K\d+' /tmp/calc.log || echo 0)" >> "$GITHUB_OUTPUT"
       - name: 普生、普化 P₂：驗收 data/<bio|chem6>/p2_NN.json（區、zip、圖）
         id: mc
+        if: inputs.cmd == '驗收' || inputs.cmd == '全部'
         run: |
           python3 src/p2mc/p2mc.py /tmp/src/data . | tee /tmp/mc.log || true
           echo "todo=$(grep -oP 'TODO=\K\d+' /tmp/mc.log || echo 0)" >> "$GITHUB_OUTPUT"
       - name: 有新卷才裝字型、排版
-        if: steps.calc.outputs.todo != '0' || steps.mc.outputs.todo != '0'
+        if: (inputs.cmd == '驗收' || inputs.cmd == '全部') && (steps.calc.outputs.todo != '0' || steps.mc.outputs.todo != '0')
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-core fonts-noto-mono poppler-utils
           python3 src/calc/validate_calc.py /tmp/src/data . --render || true
           python3 src/p2mc/p2mc.py /tmp/src/data . --render || true
       - name: 守門並提交（只准 reports/ 與 packs/）
         run: |
-          python3 src/ingest/scenes.py /tmp/src/data . || true   # 作答即出場景
+          C='${{ inputs.cmd }}'
+          if [ "$C" = 場景 ] || [ "$C" = 全部 ]; then python3 src/ingest/scenes.py /tmp/src/data . || true; fi   # 作答即出場景
           python3 tools/check_pack.py . /tmp/src || echo "回跑包形式有誤，見 reports/packs.md"
           python3 tools/packs_index.py .
-          python3 tools/master_call.py . || echo "總呼叫有題沒對上，見 packs/總呼叫.md"
-          python3 tools/gap.py . || true   # 前卷差距：下一張卷的取材起點
-          python3 tools/tap.py .   # 水龍頭：packs/index.html
+          if [ "$C" = 總呼叫 ] || [ "$C" = 全部 ]; then python3 tools/master_call.py . || echo "總呼叫有題沒對上，見 packs/總呼叫.md"; fi
+          if [ "$C" = 前卷差距 ] || [ "$C" = 全部 ]; then python3 tools/gap.py . || true; fi   # 前卷差距
+          if [ "$C" = 水龍頭 ] || [ "$C" = 全部 ]; then python3 tools/tap.py .; fi   # 水龍頭
           git add reports packs 2>/dev/null || git add reports
           if git -c core.quotepath=false diff --cached --name-only | grep -vE '^(reports/|packs/)'; then echo "守門失敗"; exit 1; fi
           git config user.name "claude-build[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
-          git commit -m "資料驗收報告" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          git commit -m "指令：${{ inputs.cmd }}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
           git pull --rebase --autostash -q && git push
