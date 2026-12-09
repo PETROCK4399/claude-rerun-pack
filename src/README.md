@@ -18,3 +18,6 @@
 - 改 `src/chem6/` 裡的資料或程式，推上 main ≙ GitHub Actions 自動重畫 PDF、跑 `tools/check.py chem6`、守門、提交。
 - Claude 沒有 git 權限時，把原料打包成 `claude-inbox.zip` 放在倉庫根目錄（只能含 src/ 與 .gitignore），Actions 會自動解開再建置。
 - 本機：`python3 src/chem6/build.py`（需要 google-chrome、poppler-utils、Noto CJK 字型）。
+
+## 四支柱（各科共用）
+`src/四支柱.py`：for-zip、if-elif-andOnlyIf、for x in 軸、@dataclass（題、對照、模組、回報）。同一份資料兩個用途：生成人類考卷（對照的五條 assert 過了才准出卷，轉P2() 交給 p2mc），以及生產最小場景（模組＋讀數交給子代理，交回 回報）。`python3 src/test_四支柱.py` 跑普化、普生各一組與擋下的例子。
