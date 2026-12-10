@@ -55,7 +55,7 @@
 
 ## 3　五個欄位（2026-12-01 定案）
 
-使用者用 Popper《Conjectures and Refutations》第 2 章的畢達哥拉斯晷針（gnōmōn）定出五種思維模式，並按 P₁ ≙ TT ≙ EE ≙ P₂ 排進出題碼的每一區：
+使用者用 Popper《Conjectures and Refutations》第 2 章的畢達哥拉斯晷針（gnōmōn）定出五種可比的智力物件，並按 P₁ ≙ TT ≙ EE ≙ P₂ 排進出題碼的每一區：
 
 | 位置 | 欄位 | 晷針 |
 |---|---|---|
